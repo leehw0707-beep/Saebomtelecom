@@ -4343,7 +4343,8 @@ section[id], span[id] { scroll-margin-top: var(--scroll-offset); }
   .tm-item::before { margin: 0 13px; }
   .ct-grid { grid-template-columns: minmax(0, 1fr); }
   .ct-actions .btn { flex: 1 1 60%; }
-  .lg-table th, .lg-table td { padding: 8px 10px; font-size: 12.5px; }
+  .lg-table { min-width: 540px; }
+  .lg-table th, .lg-table td { padding: 8px 10px; font-size: 12.5px; word-break: keep-all; }
   .regions-more { padding: 16px; }
   .footer-identity { gap: 8px; }
   .fi-owner { font-size: 12px; }
