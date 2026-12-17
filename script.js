@@ -1121,3 +1121,71 @@
   window.addEventListener('hashchange', sync);
   sync();
 })();
+
+/* ==== 2026-12-18 closeout: /centers 권역 필터 + 검색 ==== */
+(function () {
+  'use strict';
+
+  var root = document.querySelector('[data-centerfilter]');
+  if (!root) return;
+
+  var cards = Array.prototype.slice.call(document.querySelectorAll('[data-center]'));
+  var input = root.querySelector('[data-ct-input]');
+  var chips = Array.prototype.slice.call(root.querySelectorAll('[data-ct-grp]'));
+  var countEl = root.querySelector('[data-ct-count]');
+  var emptyEl = document.querySelector('[data-ct-empty]');
+  var resetEl = root.querySelector('[data-ct-reset]');
+  var grp = 'all';
+
+  var hay = cards.map(function (card) {
+    return (card.textContent + ' ' + (card.getAttribute('data-kw') || ''))
+      .toLowerCase().replace(/\s+/g, ' ');
+  });
+
+  function tokens() {
+    return (input && input.value ? input.value : '')
+      .toLowerCase().replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  }
+
+  function apply() {
+    var words = tokens();
+    var shown = 0;
+    cards.forEach(function (card, i) {
+      var hit = grp === 'all' || card.getAttribute('data-grp') === grp;
+      if (hit) {
+        for (var w = 0; w < words.length; w++) {
+          if (hay[i].indexOf(words[w]) === -1) { hit = false; break; }
+        }
+      }
+      card.classList.toggle('is-hidden', !hit);
+      if (hit) shown += 1;
+    });
+    if (countEl) countEl.textContent = String(shown);
+    if (emptyEl) emptyEl.hidden = shown !== 0;
+    chips.forEach(function (chip) {
+      chip.setAttribute('aria-pressed', chip.getAttribute('data-ct-grp') === grp ? 'true' : 'false');
+    });
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      grp = chip.getAttribute('data-ct-grp');
+      apply();
+    });
+  });
+
+  if (input) {
+    input.addEventListener('input', apply);
+    input.addEventListener('search', apply);
+  }
+
+  if (resetEl) {
+    resetEl.addEventListener('click', function () {
+      grp = 'all';
+      if (input) input.value = '';
+      apply();
+    });
+  }
+
+  apply();
+})();

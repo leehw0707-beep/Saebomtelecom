@@ -46,3 +46,13 @@
 # 파트너 복제 데모
 /dealers/sample          /dealers/sample.html       200
 /dealers/sample/         /dealers/sample.html       200
+
+# 약관·정책 · 전국지점 (2026-12-18)
+/centers               /centers.html           200
+/centers/              /centers.html           200
+/terms                 /terms.html             200
+/terms/                /terms.html             200
+/privacy               /privacy.html           200
+/privacy/              /privacy.html           200
+/refund                /refund.html            200
+/refund/               /refund.html            200
