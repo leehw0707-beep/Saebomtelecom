@@ -748,7 +748,7 @@
     if (!li) return;
     var strong = li.querySelector('strong');
     if (!strong) return;
-    strong.textContent = (from < 10 ? '0' : '') + Math.floor(from / 60) + ':' + pad(from % 60) +
+    strong.textContent = pad(Math.floor(from / 60)) + ':' + pad(from % 60) +
       ' ~ ' + pad(Math.floor(to / 60)) + ':' + pad(to % 60);
     strong.classList.toggle('sg-ok', ok);
     strong.classList.toggle('sg-no', !ok);
