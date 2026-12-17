@@ -497,3 +497,224 @@
 
   apply('all');
 })();
+
+/* =========================================================
+   개통 자격진단 신청 폼 (#qualify)
+   선택 내용을 문자(sms:) 본문으로 자동 정리합니다.
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var form = document.querySelector('[data-qualify]');
+  if (!form) return;
+
+  var bodyEl = document.getElementById('qpBody');
+  var sendEl = document.getElementById('qpSend');
+  var copyEl = document.getElementById('qpCopy');
+  var filledEl = document.getElementById('qpFilled');
+  var resetEl = document.getElementById('qpReset');
+  var nameEl = document.getElementById('qfName');
+  var regionEl = document.getElementById('qfRegion');
+  var PHONE = '01077034456';
+  var GROUPS = [
+    { name: 'qCarrier', label: '현재 통신사' },
+    { name: 'qCert', label: '간편인증서' },
+    { name: 'qMsafer', label: '엠세이퍼 제한' },
+    { name: 'qUnpaid', label: '미납·스패머' },
+    { name: 'qTime', label: '연락 시간' }
+  ];
+  var TOTAL = GROUPS.length + 2;
+  var COPY_LABEL = '📋 카톡 복사용 요약 복사';
+
+  function picked(name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+
+  function buildText() {
+    var name = nameEl ? nameEl.value.trim() : '';
+    var region = regionEl ? regionEl.value.trim() : '';
+    var lines = ['[새봄통신 개통 자격진단]'];
+    lines.push('이름: ' + (name || '미입력'));
+    lines.push('지역: ' + (region || '미입력'));
+    GROUPS.forEach(function (g) {
+      lines.push(g.label + ': ' + (picked(g.name) || '미선택'));
+    });
+    lines.push('');
+    lines.push('지금 조건으로 개통 가능한지 확인 부탁드립니다.');
+    return lines.join('\n');
+  }
+
+  function update() {
+    var text = buildText();
+    if (bodyEl) bodyEl.textContent = text;
+    if (sendEl) sendEl.setAttribute('href', 'sms:' + PHONE + '?body=' + encodeURIComponent(text));
+
+    var n = 0;
+    if (nameEl && nameEl.value.trim()) n++;
+    if (regionEl && regionEl.value.trim()) n++;
+    GROUPS.forEach(function (g) { if (picked(g.name)) n++; });
+    if (filledEl) filledEl.textContent = n + ' / ' + TOTAL + ' 항목 입력';
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', 'readonly');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function flash(message) {
+    if (!copyEl) return;
+    copyEl.textContent = message;
+    window.setTimeout(function () { copyEl.textContent = COPY_LABEL; }, 2200);
+  }
+
+  if (copyEl) {
+    copyEl.addEventListener('click', function () {
+      var text = bodyEl ? bodyEl.textContent : buildText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          flash('✅ 복사했어요 — 카톡에 붙여넣기');
+        }, function () {
+          flash(legacyCopy(text) ? '✅ 복사했어요 — 카톡에 붙여넣기' : '⚠️ 길게 눌러 직접 복사해 주세요');
+        });
+      } else {
+        flash(legacyCopy(text) ? '✅ 복사했어요 — 카톡에 붙여넣기' : '⚠️ 길게 눌러 직접 복사해 주세요');
+      }
+    });
+  }
+
+  if (resetEl) {
+    resetEl.addEventListener('click', function () {
+      form.reset();
+      update();
+      if (nameEl) nameEl.focus();
+    });
+  }
+
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  update();
+})();
+
+/* =========================================================
+   파트너 수입 시뮬레이터 (#simulator)
+   현금형(개통 정산) vs 요금형(유지 정산) — 모두 가정치
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var box = document.querySelector('[data-sim]');
+  if (!box) return;
+
+  var pkg = parseInt(box.getAttribute('data-pkg'), 10) || 1160000;
+  var MAX_MONTH = 300;
+  var PERIODS = [1, 12, 24, 36];
+
+  var count = document.getElementById('simCount');
+  var charge = document.getElementById('simCharge');
+  var rate = document.getElementById('simRate');
+  var keep = document.getElementById('simKeep');
+  if (!count || !charge || !rate || !keep) return;
+
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function num(n) { return Math.round(n).toLocaleString('ko-KR'); }
+
+  function paintFill(el) {
+    var min = parseFloat(el.min);
+    var max = parseFloat(el.max);
+    var v = parseFloat(el.value);
+    var pct = max > min ? (v - min) / (max - min) * 100 : 0;
+    el.style.setProperty('--fill', pct.toFixed(2) + '%');
+  }
+
+  function paybackOf(series) {
+    for (var i = 0; i < series.length; i++) {
+      if (series[i] >= pkg) return i + 1;
+    }
+    return null;
+  }
+
+  function render() {
+    var n = parseFloat(count.value);
+    var c = parseFloat(charge.value);
+    var rateVal = parseFloat(rate.value);
+    var r = rateVal / 100;
+    var keepVal = parseFloat(keep.value);
+    var k = keepVal / 100;
+
+    var monthlyCash = n * c * r;
+    var base = 0;
+    var cashSum = 0;
+    var feeSum = 0;
+    var cashSeries = [];
+    var feeSeries = [];
+
+    for (var m = 1; m <= MAX_MONTH; m++) {
+      base = base * k + n;
+      cashSum += monthlyCash;
+      feeSum += base * c * r;
+      cashSeries.push(cashSum);
+      feeSeries.push(feeSum);
+    }
+
+    var feeMonth = feeSeries[MAX_MONTH - 1] - (feeSeries[MAX_MONTH - 2] || 0);
+
+    var oCount = document.getElementById('simCountOut');
+    var oCharge = document.getElementById('simChargeOut');
+    var oRate = document.getElementById('simRateOut');
+    var oKeep = document.getElementById('simKeepOut');
+    if (oCount) oCount.textContent = n + '건';
+    if (oCharge) oCharge.textContent = num(c) + '원';
+    if (oRate) oRate.textContent = (rateVal % 1 === 0 ? rateVal : rateVal.toFixed(1)) + '%';
+    if (oKeep) oKeep.textContent = keepVal + '%';
+
+    var cashMonthEl = document.getElementById('simCashMonth');
+    var feeMonthEl = document.getElementById('simFeeMonth');
+    if (cashMonthEl) cashMonthEl.textContent = num(monthlyCash);
+    if (feeMonthEl) feeMonthEl.textContent = num(feeMonth);
+
+    PERIODS.forEach(function (p) {
+      var cashCell = document.getElementById('simCash' + p);
+      var feeCell = document.getElementById('simFee' + p);
+      var cashVal = cashSeries[p - 1];
+      var feeVal = feeSeries[p - 1];
+      if (cashCell) cashCell.textContent = won(cashVal);
+      if (feeCell) feeCell.textContent = won(feeVal);
+
+      var rowMax = Math.max(cashVal, feeVal);
+      var barCash = document.getElementById('simBarCash' + p);
+      var barFee = document.getElementById('simBarFee' + p);
+      if (barCash) barCash.style.width = (rowMax > 0 ? Math.max(cashVal / rowMax * 100, cashVal > 0 ? 2 : 0) : 0).toFixed(1) + '%';
+      if (barFee) barFee.style.width = (rowMax > 0 ? Math.max(feeVal / rowMax * 100, feeVal > 0 ? 2 : 0) : 0).toFixed(1) + '%';
+    });
+
+    var payCash = paybackOf(cashSeries);
+    var payFee = paybackOf(feeSeries);
+    var payCashEl = document.getElementById('simPayCash');
+    var payFeeEl = document.getElementById('simPayFee');
+    if (payCashEl) payCashEl.textContent = payCash ? payCash + '개월째' : '300개월 내 어려움';
+    if (payFeeEl) payFeeEl.textContent = payFee ? payFee + '개월째' : '300개월 내 어려움';
+
+    paintFill(count);
+    paintFill(charge);
+    paintFill(rate);
+    paintFill(keep);
+  }
+
+  [count, charge, rate, keep].forEach(function (el) {
+    el.addEventListener('input', render);
+    el.addEventListener('change', render);
+  });
+
+  render();
+})();
