@@ -1,0 +1,499 @@
+/* =========================================================
+   새봄통신 — interactions
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var KAKAO = 'https://pf.kakao.com/_DBGeX/chat';
+  var OPEN = 'https://www.n-telecom.co.kr/saebom';
+  var MSAFER = 'https://www.msafer.or.kr';
+
+  /* ---------- header & mobile bar state ---------- */
+  var header = document.getElementById('siteHeader');
+  var mobileBar = document.getElementById('mobileBar');
+
+  function onScroll() {
+    var y = window.scrollY || window.pageYOffset || 0;
+    if (header) header.classList.toggle('is-scrolled', y > 8);
+    if (mobileBar) mobileBar.classList.toggle('is-visible', y > 300);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    Array.prototype.forEach.call(revealEls, function (el) { io.observe(el); });
+  } else {
+    Array.prototype.forEach.call(revealEls, function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- tabs (usim + plans) ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[role="tablist"]'), function (list) {
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+
+    function activate(tab) {
+      tabs.forEach(function (t) {
+        var selected = t === tab;
+        t.classList.toggle('is-active', selected);
+        t.setAttribute('aria-selected', selected ? 'true' : 'false');
+        t.setAttribute('tabindex', selected ? '0' : '-1');
+
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) {
+          panel.hidden = !selected;
+          panel.classList.toggle('is-active', selected);
+        }
+      });
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { activate(tab); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (e.key === 'Home') next = tabs[0];
+        if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) {
+          e.preventDefault();
+          next.focus();
+          activate(next);
+        }
+      });
+    });
+  });
+
+  /* ---------- 30-second pre-check ---------- */
+  var form = document.getElementById('checkForm');
+  if (form) {
+    var inputs = Array.prototype.slice.call(form.querySelectorAll('input[data-check]'));
+    var ring = document.getElementById('ring');
+    var ringNum = document.getElementById('ringNum');
+    var label = document.getElementById('resultLabel');
+    var title = document.getElementById('resultTitle');
+    var desc = document.getElementById('resultDesc');
+    var list = document.getElementById('resultList');
+    var cta = document.getElementById('resultCta');
+    var card = document.getElementById('resultCard');
+
+    var ITEMS = {
+      id: {
+        label: '신분증 원본',
+        hint: '실물 주민등록증이나 운전면허증이 필요합니다. 사본·화면 캡처는 인정되지 않습니다.'
+      },
+      auth: {
+        label: '본인 명의 간편인증서',
+        hint: '카카오·토스·PASS·KB국민·신한 중 1개와 안면인증용 카메라가 필요합니다.'
+      },
+      usim: {
+        label: '통신망에 맞는 유심',
+        hint: 'KT망은 KT 바로유심, LG망은 모두의 원칩(각 8,800원)을 준비하세요.'
+      },
+      msafer: {
+        label: '엠세이퍼 가입제한 해제',
+        hint: '가입제한이 있으면 본인이 09:00~22:00에 먼저 해제해야 합니다.'
+      }
+    };
+
+    var ALMOST = {
+      id: '실물 신분증만 준비되면 바로 접수할 수 있습니다. 사본이나 사진은 인정되지 않습니다.',
+      auth: '본인 명의 간편인증서 1개만 있으면 됩니다. 없다면 발급 방법부터 안내해 드립니다.',
+      usim: '유심만 구매하면 접수 준비가 끝납니다. KT망은 바로유심, LG망은 모두의 원칩입니다.',
+      msafer: '엠세이퍼 가입제한만 해제하면 됩니다. 본인만 해제할 수 있고 09:00~22:00에 가능합니다.'
+    };
+
+    function checkedKeys() {
+      return inputs.filter(function (i) { return i.checked; })
+        .map(function (i) { return i.getAttribute('data-check'); });
+    }
+
+    function missingKeys() {
+      return inputs.filter(function (i) { return !i.checked; })
+        .map(function (i) { return i.getAttribute('data-check'); });
+    }
+
+    function setCta(text, href, blank) {
+      cta.textContent = text;
+      cta.setAttribute('href', href);
+      if (blank) {
+        cta.setAttribute('target', '_blank');
+        cta.setAttribute('rel', 'noopener');
+      } else {
+        cta.removeAttribute('target');
+        cta.removeAttribute('rel');
+      }
+    }
+
+    function render() {
+      var done = checkedKeys();
+      var missing = missingKeys();
+      var n = done.length;
+      var pct = Math.round((n / 4) * 100);
+
+      ring.style.setProperty('--p', pct);
+      ringNum.textContent = String(n);
+      card.classList.toggle('is-ready', n === 4);
+
+      if (n === 4) {
+        label.textContent = '개통 가능';
+        title.textContent = '지금 바로 셀프개통할 수 있습니다';
+        desc.textContent = '네 가지가 모두 준비됐습니다. 개통 페이지에서 망(KT/LG)과 신규·번호이동만 맞춰 접수하세요.';
+        list.innerHTML =
+          '<li>유심은 <b>개통 완료를 확인한 뒤</b>에 장착하고 2~3번 재부팅하세요.</li>' +
+          '<li><b>당일 안에 첫 충전</b>을 마쳐야 회선이 정지되지 않습니다.</li>';
+        setCta('비대면 개통 페이지로 이동', OPEN, true);
+        return;
+      }
+
+      label.textContent = n === 0 ? '준비 시작' : '준비 중';
+
+      if (n === 0) {
+        title.textContent = '준비물부터 하나씩 확인해 보세요';
+        desc.textContent = '준비된 항목만 눌러 주세요. 네 가지가 모두 채워지면 개통 페이지에서 바로 접수할 수 있습니다.';
+      } else if (n === 3) {
+        title.textContent = '한 가지만 더 준비하면 됩니다';
+        desc.textContent = ALMOST[missing[0]] || '한 가지만 더 준비하면 바로 접수할 수 있습니다.';
+      } else if (n === 2) {
+        title.textContent = '절반을 준비하셨습니다';
+        desc.textContent = '남은 항목을 채우면 셀프개통까지 5분이면 충분합니다. 순서가 헷갈리면 카카오톡으로 상황만 알려 주세요.';
+      } else {
+        title.textContent = '한 가지는 준비되었습니다';
+        desc.textContent = '나머지 준비물을 하나씩 채워 보세요. 무엇부터 해야 할지 모르겠다면 카카오톡이 가장 빠릅니다.';
+      }
+
+      list.innerHTML = missing.slice(0, 2).map(function (key) {
+        return '<li><span><b>' + ITEMS[key].label + '</b> — ' + ITEMS[key].hint + '</span></li>';
+      }).join('');
+
+      if (n === 3 && missing[0] === 'usim') {
+        setCta('유심 구매처와 번호 입력 팁 보기', '#usim', false);
+      } else if (n === 3 && missing[0] === 'msafer') {
+        setCta('엠세이퍼에서 가입제한 확인하기', MSAFER, true);
+      } else {
+        setCta('카톡으로 상황 먼저 확인하기', KAKAO, true);
+      }
+    }
+
+    inputs.forEach(function (input) {
+      input.addEventListener('change', render);
+    });
+    render();
+  }
+
+  /* ---------- FAQ accordion ---------- */
+  var accordion = document.getElementById('accordion');
+  if (accordion) {
+    var buttons = Array.prototype.slice.call(accordion.querySelectorAll('.acc-btn'));
+
+    function close(btn) {
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      btn.setAttribute('aria-expanded', 'false');
+      btn.parentElement.classList.remove('is-open');
+      if (panel) panel.hidden = true;
+    }
+
+    function open(btn) {
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      btn.setAttribute('aria-expanded', 'true');
+      btn.parentElement.classList.add('is-open');
+      if (panel) panel.hidden = false;
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var isOpen = btn.getAttribute('aria-expanded') === 'true';
+        buttons.forEach(close);
+        if (!isOpen) open(btn);
+      });
+    });
+  }
+
+  /* ---------- 10초 개통 자가진단기 ---------- */
+  var SMS_DEFAULT = 'sms:01077034456?body=' + encodeURIComponent(
+    '[새봄통신 개통예약]\n이름:\n지역:\n방식(셀프/방문):\n통신망(KT/LG):'
+  );
+
+  var KAKAO_BTN = { label: '💬 카톡 상담', href: KAKAO, blank: true, style: 'outline' };
+  var SMS_BTN = { label: '📱 문자 10초 예약', href: SMS_DEFAULT, blank: false, style: 'outline' };
+  var OPEN_BTN = { label: '⚡ 셀프개통 바로가기', href: OPEN, blank: true, style: 'primary' };
+  var MSAFER_BTN = { label: '🔎 엠세이퍼에서 확인하기', href: MSAFER, blank: true, style: 'primary' };
+
+  function judge(a, smsHref) {
+    var cert = a.cert === 'yes';
+    var keep = a.keep === 'keep';
+
+    if (a.limit === 'msafer') {
+      return {
+        verdict: '해제 먼저', cls: 'v-cond',
+        title: '엠세이퍼 가입제한을 먼저 풀어야 합니다',
+        desc: '가입제한이 걸린 상태에서는 셀프개통 화면에서 본인확인 단계가 막힙니다. 해제는 본인만 할 수 있고 09:00~22:00에 가능합니다.',
+        why: [
+          '해제 경로는 엠세이퍼(msafer.or.kr) · PASS 앱 · 카카오뱅크 앱 세 곳입니다.',
+          '해제 후 다시 접수하면 됩니다. 반영까지 시간이 걸릴 수 있습니다.',
+          keep
+            ? '번호를 유지하려면 가입제한과 함께 <b>미납 여부</b>도 확인해야 합니다.'
+            : '새 번호 신규개통은 해제 후 바로 접수할 수 있습니다.'
+        ],
+        actions: [MSAFER_BTN, SMS_BTN, KAKAO_BTN]
+      };
+    }
+
+    if (a.limit === 'unpaid' && keep) {
+      return {
+        verdict: '조건부 가능', cls: 'v-cond',
+        title: '번호 유지(번호이동)는 미납 완납이 먼저입니다',
+        desc: '미납이 남은 번호는 그대로는 번호이동이 되지 않습니다. 기존 회선을 먼저 해지하면 되돌릴 수 없는 경우가 있으니 해지는 가장 마지막에 하세요.',
+        why: [
+          '미납 완납 → 이동 가능 여부 확인 → 접수 순서로 진행합니다.',
+          '번호이동 접수는 <b>월~토 10:00~19:50</b>이고, 일요일·명절 당일은 접수되지 않습니다.',
+          '완납이 어렵다면 새 번호 선불개통으로 방향을 바꿀 수 있습니다.'
+        ],
+        actions: [
+          { label: '📱 문자로 미납·번호 상태 보내기', href: smsHref || SMS_DEFAULT, blank: false, style: 'primary' },
+          KAKAO_BTN
+        ]
+      };
+    }
+
+    if (a.limit === 'unpaid') {
+      if (!cert) return needCert();
+      return {
+        verdict: '셀프개통 가능', cls: 'v-go',
+        title: '오늘 새 번호로 선불 개통할 수 있습니다',
+        desc: '선불폰은 요금을 먼저 충전하는 방식이라 후불 심사와 확인 기준이 다릅니다. 타사 통신비 미납·정지 상태에서도 본인 명의 새 번호 신규개통이 되는 경우가 많습니다.',
+        why: [
+          '앤텔레콤 자사 미납, 명의도용 가입제한, 최근 180일 내 3회선 초과는 제한될 수 있습니다.',
+          '신규 접수는 <b>매일 08:00~21:50</b>입니다.',
+          '유심(8,800원)은 <b>개통 완료를 확인한 뒤</b> 장착하고, 당일 안에 첫 충전을 마치세요.'
+        ],
+        actions: [OPEN_BTN, SMS_BTN]
+      };
+    }
+
+    if (a.limit === 'unknown') {
+      return {
+        verdict: '확인 필요', cls: 'v-check',
+        title: '세 가지만 확인하면 판정이 끝납니다',
+        desc: '미납과 가입제한은 앱에서 바로 확인할 수 있습니다. 확인한 결과를 문자로 보내주시면 가능한 방법을 정리해 회신드립니다.',
+        why: [
+          '미납: 쓰던 통신사 앱의 요금 조회에서 확인합니다.',
+          '가입제한: 엠세이퍼(msafer.or.kr)에서 <b>09:00~22:00</b>에 확인·해제합니다.',
+          '간편인증서: 카카오·토스·PASS·KB국민·신한 앱에서 3~5분이면 발급됩니다.'
+        ],
+        actions: [SMS_BTN, KAKAO_BTN, MSAFER_BTN]
+      };
+    }
+
+    if (!cert) return needCert();
+
+    if (keep) {
+      return {
+        verdict: '셀프개통 가능', cls: 'v-go',
+        title: '번호는 그대로, 요금만 낮추는 번호이동이 가능합니다',
+        desc: '기존 회선을 먼저 해지하지 마세요. 번호이동 접수는 월~토 10:00~19:50이고, 일요일·명절 당일은 접수되지 않습니다.',
+        why: [
+          '접수 전까지 기존 회선은 <b>그대로 두는 것</b>이 안전합니다.',
+          '번호이동 사전동의 문자를 받았다면 내용과 유효기간을 확인하세요.',
+          '개통 완료를 확인한 뒤 기존 회선을 정리합니다.'
+        ],
+        actions: [OPEN_BTN, SMS_BTN]
+      };
+    }
+
+    return {
+      verdict: '셀프개통 가능', cls: 'v-go',
+      title: '지금 바로 10분 안에 셀프개통할 수 있습니다',
+      desc: '본인 명의 간편인증서가 있고 가입제한이 없다면, 유심만 준비됐을 때 비대면 셀프개통으로 끝납니다.',
+      why: [
+        '유심: KT망은 <b>KT 바로유심</b>, LG망은 <b>모두의 원칩</b> (각 8,800원)',
+        '신규 접수는 <b>매일 08:00~21:50</b>입니다.',
+        '개통 완료 확인 → 유심 장착 → 재부팅 2~3회 → 당일 첫 충전 순서로 진행하세요.'
+      ],
+      actions: [OPEN_BTN, SMS_BTN]
+    };
+  }
+
+  function needCert() {
+    return {
+      verdict: '조건부 가능', cls: 'v-cond',
+      title: '간편인증서 1개만 있으면 셀프개통됩니다',
+      desc: '비대면 개통은 본인 명의 간편인증서와 안면인증으로 본인확인을 합니다. 카카오·토스·PASS·KB국민·신한 중 1개를 3~5분이면 발급할 수 있습니다.',
+      why: [
+        '발급: 카카오톡 인증서 · 토스 · PASS · KB국민 · 신한 앱',
+        '발급 후 셀프개통 화면에서 5분이면 접수됩니다.',
+        '인증이 계속 막히면 <b>오류 문구를 그대로</b> 문자로 보내주세요. 화면마다 원인이 다릅니다.'
+      ],
+      actions: [
+        { label: '💬 카톡으로 발급 안내 받기', href: KAKAO, blank: true, style: 'primary' },
+        SMS_BTN
+      ]
+    };
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-diag]'), function (diag) {
+    var steps = Array.prototype.slice.call(diag.querySelectorAll('.diag-step'));
+    var result = diag.querySelector('.diag-result');
+    var bars = Array.prototype.slice.call(diag.querySelectorAll('.diag-bars i'));
+    var counter = diag.querySelector('.diag-count');
+    var smsHref = diag.getAttribute('data-sms') || SMS_DEFAULT;
+    var answers = {};
+    var idx = 0;
+
+    function paintBars() {
+      bars.forEach(function (bar, i) {
+        bar.classList.toggle('on', i <= idx);
+      });
+      if (counter) counter.textContent = idx < steps.length ? (idx + 1) + ' / ' + steps.length : '결과';
+    }
+
+    function showStep(n) {
+      idx = n;
+      steps.forEach(function (step, i) { step.hidden = i !== n; });
+      result.hidden = true;
+      paintBars();
+    }
+
+    function smsFor(btn) {
+      if (btn.href !== SMS_DEFAULT) return btn;
+      var copy = {};
+      for (var k in btn) if (Object.prototype.hasOwnProperty.call(btn, k)) copy[k] = btn[k];
+      copy.href = smsHref;
+      return copy;
+    }
+
+    function showResult() {
+      var out = judge({ cert: answers.cert, limit: answers.limit, keep: answers.keep }, smsHref);
+      steps.forEach(function (step) { step.hidden = true; });
+      result.hidden = false;
+
+      var badge = document.createElement('span');
+      badge.className = 'diag-verdict ' + out.cls;
+      badge.textContent = out.verdict;
+
+      var title = document.createElement('h3');
+      title.tabIndex = -1;
+      title.textContent = out.title;
+
+      var desc = document.createElement('p');
+      desc.className = 'diag-desc';
+      desc.textContent = out.desc;
+
+      var list = document.createElement('ul');
+      list.className = 'diag-why';
+      out.why.forEach(function (line) {
+        var li = document.createElement('li');
+        li.innerHTML = line;
+        list.appendChild(li);
+      });
+
+      var actions = document.createElement('div');
+      actions.className = 'diag-actions';
+      out.actions.forEach(function (btn) {
+        btn = smsFor(btn);
+        var a = document.createElement('a');
+        a.className = 'btn ' + (btn.style === 'primary' ? 'btn-primary' : btn.style === 'sms' ? 'btn-sms' : 'btn-outline');
+        a.href = btn.href;
+        a.textContent = btn.label;
+        if (btn.blank) {
+          a.target = '_blank';
+          a.rel = 'noopener';
+        }
+        actions.appendChild(a);
+      });
+
+      var reset = document.createElement('button');
+      reset.type = 'button';
+      reset.className = 'diag-reset';
+      reset.textContent = '다시 진단하기';
+      reset.addEventListener('click', function () {
+        answers = {};
+        result.innerHTML = '';
+        showStep(0);
+        var first = steps[0].querySelector('.diag-opt');
+        if (first) first.focus();
+      });
+
+      result.innerHTML = '';
+      result.appendChild(badge);
+      result.appendChild(title);
+      result.appendChild(desc);
+      result.appendChild(list);
+      result.appendChild(actions);
+      result.appendChild(reset);
+
+      paintBars();
+      if (counter) counter.textContent = '결과';
+      title.focus({ preventScroll: true });
+    }
+
+    Array.prototype.forEach.call(diag.querySelectorAll('.diag-opt'), function (opt) {
+      opt.addEventListener('click', function () {
+        var q = opt.getAttribute('data-q');
+        var stepIndex = steps.indexOf(opt.closest('.diag-step'));
+        answers[q] = opt.getAttribute('data-v');
+
+        if (stepIndex === steps.length - 1) {
+          showResult();
+          return;
+        }
+        showStep(stepIndex + 1);
+      });
+    });
+
+    Array.prototype.forEach.call(diag.querySelectorAll('[data-back]'), function (back) {
+      back.addEventListener('click', function () {
+        var stepIndex = steps.indexOf(back.closest('.diag-step'));
+        showStep(Math.max(0, stepIndex - 1));
+      });
+    });
+
+    showStep(0);
+  });
+})();
+
+/* =========================================================
+   BLOG — 카테고리 필터 (/blog)
+   data-filter="all" | 카테고리 슬러그
+   카드에는 data-cats="self-open fee" 처럼 공백으로 구분해 넣습니다.
+   ========================================================= */
+(function () {
+  var bar = document.querySelector('[data-blog-filter]');
+  if (!bar) return;
+
+  var chips = Array.prototype.slice.call(bar.querySelectorAll('.bchip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('[data-cats]'));
+  var count = document.querySelector('[data-blog-count]');
+  var empty = document.querySelector('[data-blog-empty]');
+
+  function apply(filter) {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var cats = (card.getAttribute('data-cats') || '').split(/\s+/);
+      var hit = filter === 'all' || cats.indexOf(filter) !== -1;
+      card.classList.toggle('is-hidden', !hit);
+      if (hit) shown += 1;
+    });
+    chips.forEach(function (chip) {
+      chip.setAttribute('aria-pressed', chip.getAttribute('data-filter') === filter ? 'true' : 'false');
+    });
+    if (count) count.textContent = shown;
+    if (empty) empty.hidden = shown !== 0;
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      apply(chip.getAttribute('data-filter'));
+    });
+  });
+
+  apply('all');
+})();
