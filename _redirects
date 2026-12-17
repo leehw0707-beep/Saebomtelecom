@@ -32,3 +32,11 @@
 /blog/post-02-number-move/      /blog/post-02-number-move.html       200
 /blog/post-01-convenience-usim  /blog/post-01-convenience-usim.html  200
 /blog/post-01-convenience-usim/ /blog/post-01-convenience-usim.html  200
+
+# 실화면 13단계 가이드
+/guide/self-open         /guide/self-open.html      200
+/guide/self-open/        /guide/self-open.html      200
+
+# 파트너 복제 데모
+/dealers/sample          /dealers/sample.html       200
+/dealers/sample/         /dealers/sample.html       200

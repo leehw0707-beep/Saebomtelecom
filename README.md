@@ -19,6 +19,8 @@ saebom-telecom-site/
 ├── gimpo.html          # /gimpo     (구래·장기·풍무·사우)
 ├── eunpyeong.html      # /eunpyeong (연신내·불광·응암·구산)
 ├── partner.html        # 파트너(대리점 창업) 안내 페이지 — Netlify에서 /partner 로 연결
+├── guide/self-open.html # 실화면 13단계 셀프개통 가이드 — /guide/self-open 로 연결
+├── dealers/sample.html  # 파트너 복제 시스템 데모 — /dealers/sample 로 연결
 ├── blog.html           # 블로그 허브 — /blog 로 연결 (카테고리 필터 + 글 카드 6장)
 ├── blog/               # 글 상세 6편 — /blog/<슬러그> 로 연결
 │   ├── notice-self-open.html          # 셀프개통 따라하기 (공지)
@@ -27,17 +29,18 @@ saebom-telecom-site/
 │   ├── post-04-cost.html              # 선불폰 첫 달 비용
 │   ├── post-02-number-move.html       # 번호이동 사전동의
 │   └── post-01-convenience-usim.html  # 편의점 유심 셀프개통
-├── sitemap.xml         # 16개 URL (홈·파트너·거점 7·블로그 허브·글 6)
+├── sitemap.xml         # 18개 URL (홈·파트너·거점 7·블로그 허브·글 6·가이드·복제 데모)
 ├── robots.txt          # 전체 허용 + sitemap 위치
-├── _redirects          # 거점·파트너 + /blog·/blog/<슬러그> → 200 리라이트
+├── _redirects          # 거점·파트너 + /blog·/blog/<슬러그> + /guide/self-open·/dealers/sample → 200 리라이트
 ├── styles.css          # 디자인 시스템 (진한 초록 #0B462B · 민트 #1B7F5C · 크림 #F4FAF7)
-├── script.js           # 10초 개통 자가진단, 30초 준비물 점검, 자격진단 문자 생성, 파트너 수입 시뮬레이터, 탭, 아코디언, 스크롤 리빌
+├── script.js           # 10초 개통 자가진단, 30초 준비물 점검, 자격진단 문자 생성, 파트너 수입 시뮬레이터, 가이드 접수시간 표시, 복제 데모 입력 반영, 탭, 아코디언, 스크롤 리빌
 ├── assets/
 │   ├── hero-usim.webp/png       # 히어로 이미지 (원본: saebom/post-01-thumb.png)
 │   ├── usim-compare.webp/png    # K망·L망 유심 비교 (원본: saebom/post-01-usim.png)
 │   ├── checklist.webp/png       # 개통 전 체크리스트 (원본: saebom/post-01-checklist.png)
 │   ├── cta-banner.webp/png      # 상담·개통 안내 배너 (원본: saebom/post-01-cta.png)
-│   └── blog/                    # 블로그 이미지 (cover-·card-·본문) — webp 전용
+│   ├── blog/                    # 블로그 이미지 (cover-·card-·본문) — webp 전용
+│   └── guide/                   # 실화면 13단계 캡처 13장 (step-01~13, webp 1100px · 합계 362KB)
 └── README.md
 ```
 
@@ -216,3 +219,29 @@ saebom-telecom-site/
 - 유심 가격·이벤트: `#usim` 섹션의 `.price-tag`, `.callout.event` 내용을 수정합니다.
 - 상담 링크를 바꿀 때는 `index.html`의 모든 카카오 링크와 `script.js`의 `KAKAO` 상수를 함께 바꿔야 30초 점검 위젯의 버튼도 같이 바뀝니다.
 - 이미지 교체 시 `assets/`에 같은 파일명(webp·png)으로 넣으면 마크업 수정이 필요 없습니다.
+
+## 실화면 13단계 가이드 (`/guide/self-open`)
+
+`guide/self-open.html` — 새봄통신 전용 개통 페이지(`n-telecom.co.kr/saebom`)의 **실제 화면 13장**을 순서대로 붙인 안내 페이지입니다.
+
+- **13단계 캡처**: 첫 화면 → KT·LG 선택 → 개통절차 4단계 → 안면인증 안내 → 유심 보유 확인 → 접수 시간 → 개통 전 확인 → 유의사항 → 가입유형(1/4) → KT 입력 → LG 입력 → 본인인증 → 사기 개통 팝업. 각 단계에 `할 일` 체크리스트 + `주의` + **CTA 3종(셀프개통·문자 10초 예약·카톡)** 을 둡니다.
+- **원본**: `saebom/notice-self-open-steps/step-*.png` (1200px PNG) → `assets/guide/step-*.webp` (1100px, quality 80, 합계 362KB).
+- **13단계 이후 카드(`#after`)**: 본인인증 뒤는 개인정보 입력이 필요해 캡처하지 않았고, 화면 안내 문구만 옮겼습니다. 이 사실을 카드 안에 명시합니다(추측으로 채우지 않음).
+- **지금 접수 카드**: `script.js`의 `[data-open-clock]` 블록이 **한국 시간(Asia/Seoul)** 기준으로 신규(08:00~21:50)·번호이동(월~토 10:00~19:50) 접수 여부를 계산해 30초마다 갱신합니다.
+- **표 섹션**: `#hours`(접수 시간), `#stuck`(막혔을 때 확인) — `.compare` 표 재사용.
+- **연결**: `index.html` `#how`의 버튼 + 푸터, `blog.html` 목록 상단 배너, `blog/notice-self-open.html` 본문, `partner.html` 푸터.
+
+## 파트너 복제 데모 (`/dealers/sample`)
+
+`dealers/sample.html` — 파트너가 되면 사이트가 어떻게 복제되는지 **직접 체험**하는 페이지입니다.
+
+- **데모 위젯**: 이름·담당 지역·문자 번호를 입력하면 미리보기(브라우저 프레임 목업)의 **상호(`○○통신` → `행복통신`)·인사말·표 행·`sms:` 링크 본문**이 즉시 바뀝니다(`script.js`의 `[data-dealer-demo]`). `예시로 채워보기`(행복 / 파주 금촌 / 010-1234-5678), `초기화` 버튼 포함.
+- **개인정보**: 입력값은 서버로 보내지 않고 DOM에만 씁니다. 번호를 비우면 `sms:01077034456`(새봄통신)으로 연결됩니다.
+- **정직성 문구**: “이 화면은 미리보기입니다. 실제 복제 사이트는 상담 후 제작”, “사이트만으로 고객이 오지는 않습니다”, “어떤 수익도 보장하지 않습니다”를 본문·FAQ·푸터에 반복해 둡니다.
+- **연결**: `partner.html`의 `#clone` 배너 + 푸터, `index.html` 푸터, 가이드 푸터.
+
+## 검증 스크립트
+
+- `saebom/verify-guide-dealer.py` — 두 신규 페이지 × 1280/390: 콘솔·페이지 에러 0, 가로 넘침 0, `tel:` 0, 이미지 13/13 로드, 13단계 구조(이미지·CTA 3종), 목차 앵커, JSON-LD 파싱, 지금 접수 문구, 데모 입력→상호·지역·`sms:` 반영·초기화, 내부 링크 무결성, `_redirects`·`sitemap` 반영. (**통과**)
+- `saebom/verify-site-regress.py` — 기존 10페이지 회귀(128회 진단·탭·아코디언·`sms:` 72개·이미지·링크). (**통과**)
+- `saebom/verify-qualify-sim.py` — 인증 메타 2종·거점 7곳·블로그 6편·`tel:` 0·sitemap 18 URL. (**통과**)

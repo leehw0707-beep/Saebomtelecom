@@ -718,3 +718,195 @@
 
   render();
 })();
+
+/* =========================================================
+   2026-12-18 추가 — 셀프개통 가이드 (/guide/self-open)
+   지금 시각으로 접수 가능 여부를 표시합니다.
+   기준: 신규 08:00~21:50 / 번호이동 월~토 10:00~19:50 (개통 화면 안내)
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var card = document.querySelector('[data-open-clock]');
+  if (!card) return;
+
+  var stateEl = card.querySelector('[data-live-state]');
+  var subEl = card.querySelector('[data-live-sub]');
+  var newEl = document.getElementById('liveNew');
+  var moveEl = document.getElementById('liveMove');
+
+  var NEW_OPEN = 8 * 60;
+  var NEW_CLOSE = 21 * 60 + 50;
+  var MOVE_OPEN = 10 * 60;
+  var MOVE_CLOSE = 19 * 60 + 50;
+
+  function inRange(t, from, to) {
+    return t >= from && t < to;
+  }
+
+  function setRow(li, ok, from, to) {
+    if (!li) return;
+    var strong = li.querySelector('strong');
+    if (!strong) return;
+    strong.textContent = (from < 10 ? '0' : '') + Math.floor(from / 60) + ':' + pad(from % 60) +
+      ' ~ ' + pad(Math.floor(to / 60)) + ':' + pad(to % 60);
+    strong.classList.toggle('sg-ok', ok);
+    strong.classList.toggle('sg-no', !ok);
+  }
+
+  function pad(n) {
+    return (n < 10 ? '0' : '') + n;
+  }
+
+  function render() {
+    var parts = kstParts();
+    var t = parts.t;
+    var day = parts.day; /* 0 = 일요일 */
+    var okNew = inRange(t, NEW_OPEN, NEW_CLOSE);
+    var okMove = inRange(t, MOVE_OPEN, MOVE_CLOSE) && day !== 0;
+
+    setRow(newEl, okNew, NEW_OPEN, NEW_CLOSE);
+    setRow(moveEl, okMove, MOVE_OPEN, MOVE_CLOSE);
+
+    if (stateEl) {
+      stateEl.textContent = (okNew || okMove) ? '지금 접수 가능' : '지금은 접수 시간 아님';
+      stateEl.classList.toggle('is-closed', !(okNew || okMove));
+    }
+
+    if (subEl) {
+      var msg;
+      if (okNew && okMove) {
+        msg = '지금 시각 기준 신규개통·번호이동 모두 접수 가능합니다.';
+      } else if (okNew && day === 0) {
+        msg = '일요일은 번호이동 접수가 없습니다. 지금은 신규개통만 접수됩니다.';
+      } else if (okNew) {
+        msg = '지금은 신규개통만 접수됩니다. 번호이동은 10:00부터 접수됩니다.';
+      } else if (t < NEW_OPEN) {
+        msg = '지금은 접수 시간이 아닙니다. 신규개통은 오늘 08:00부터 접수됩니다.';
+      } else {
+        msg = '지금은 접수 시간이 아닙니다. 신규개통은 내일 08:00부터 접수됩니다.';
+      }
+      subEl.textContent = msg + ' (한국 시간 기준 · 문자·카톡 상담은 시간과 상관없이 접수됩니다.)';
+    }
+  }
+
+  /* 방문자 시간대와 상관없이 한국 시간(Asia/Seoul) 기준으로 계산합니다. */
+  function kstParts() {
+    try {
+      var fmt = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Seoul', hour12: false,
+        weekday: 'short', hour: '2-digit', minute: '2-digit'
+      });
+      var bag = {};
+      fmt.formatToParts(new Date()).forEach(function (part) {
+        bag[part.type] = part.value;
+      });
+      var days = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      var hour = parseInt(bag.hour, 10) % 24;
+      return { t: hour * 60 + parseInt(bag.minute, 10), day: days[bag.weekday] };
+    } catch (e) {
+      var d = new Date();
+      return { t: d.getHours() * 60 + d.getMinutes(), day: d.getDay() };
+    }
+  }
+
+  render();
+  window.setInterval(render, 30000);
+})();
+
+/* =========================================================
+   2026-12-18 추가 — 파트너 복제 데모 (/dealers/sample)
+   이름·지역·번호를 넣으면 미리보기와 sms: 링크가 즉시 바뀝니다.
+   입력값은 서버로 보내지 않습니다.
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var root = document.querySelector('[data-dealer-demo]');
+  if (!root) return;
+
+  var nameEl = root.querySelector('[data-dl-name]');
+  var regionEl = root.querySelector('[data-dl-region]');
+  var phoneEl = root.querySelector('[data-dl-phone]');
+  var brandEl = root.querySelector('[data-dl-brand]');
+  var nameOuts = root.querySelectorAll('[data-dl-name-out], [data-dl-name-out2]');
+  var regionOuts = root.querySelectorAll('[data-dl-region-out], [data-dl-region-out2]');
+  var smsEl = root.querySelector('[data-dl-sms]');
+  var fillBtn = root.querySelector('[data-dl-fill]');
+  var resetBtn = root.querySelector('[data-dl-reset]');
+
+  var DEFAULT_TEL = '01077034456';
+
+  function clean(value, max) {
+    return (value || '').replace(/\s+/g, ' ').trim().slice(0, max);
+  }
+
+  function digitsOf(value) {
+    return (value || '').replace(/[^0-9]/g, '').slice(0, 11);
+  }
+
+  function brandOf(name) {
+    if (!name) return '○○통신';
+    return /(통신|텔레콤|모바일|폰)$/.test(name) ? name : name + '통신';
+  }
+
+  function render() {
+    var name = clean(nameEl.value, 12);
+    var region = clean(regionEl.value, 16);
+    var tel = digitsOf(phoneEl.value);
+    var useTel = tel.length >= 10 ? tel : DEFAULT_TEL;
+
+    if (brandEl) brandEl.textContent = brandOf(name);
+
+    Array.prototype.forEach.call(nameOuts, function (el) {
+      el.textContent = name || '○○○';
+    });
+    Array.prototype.forEach.call(regionOuts, function (el) {
+      el.textContent = region || '○○';
+    });
+
+    if (smsEl) {
+      var body = '[새봄통신 개통예약]\n' +
+        '지역:' + region + '\n' +
+        '방식(셀프/방문):\n' +
+        '통신망(KT/LG):';
+      smsEl.setAttribute('href', 'sms:' + useTel + '?body=' + encodeURIComponent(body));
+      smsEl.textContent = tel.length >= 10 ? '📱 문자로 개통예약' : '📱 문자로 개통예약 (번호 입력 전)';
+    }
+  }
+
+  function formatPhone() {
+    var d = digitsOf(phoneEl.value);
+    if (d.length === 11) phoneEl.value = d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    else if (d.length === 10) phoneEl.value = d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+  }
+
+  [nameEl, regionEl, phoneEl].forEach(function (el) {
+    el.addEventListener('input', render);
+    el.addEventListener('change', render);
+  });
+  phoneEl.addEventListener('blur', function () {
+    formatPhone();
+    render();
+  });
+
+  if (fillBtn) {
+    fillBtn.addEventListener('click', function () {
+      nameEl.value = '행복';
+      regionEl.value = '파주 금촌';
+      phoneEl.value = '010-1234-5678';
+      render();
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      nameEl.value = '';
+      regionEl.value = '';
+      phoneEl.value = '';
+      render();
+    });
+  }
+
+  render();
+})();

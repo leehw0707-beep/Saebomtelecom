@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>파트너 복제 시스템 데모 | 내 이름·지역으로 바뀌는 사이트 · 새봄통신</title>
+<meta name="description" content="새봄통신 파트너가 되면 받게 되는 전용 사이트를 미리 체험해 보세요. 이름·담당 지역·문자번호를 넣으면 인사말과 문자 예약 버튼이 즉시 바뀝니다. 116만 원 진입 패키지에 포함되는 사이트 구성과 복제 절차를 공개합니다." />
+<meta name="theme-color" content="#0B462B" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://saebomtelecom.netlify.app/dealers/sample" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="파트너 복제 시스템 데모 | 내 이름·지역으로 바뀌는 사이트" />
+<meta property="og:description" content="이름·지역·문자번호를 넣어 보면 파트너 전용 사이트가 어떻게 바뀌는지 바로 확인할 수 있습니다." />
+<meta property="og:url" content="https://saebomtelecom.netlify.app/dealers/sample" />
+<meta property="og:locale" content="ko_KR" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B462B'/%3E%3Cpath d='M32 47V29' stroke='%23A7E7C8' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 31c0-8 5.6-13 14-13 0 8-5.6 13-14 13z' fill='%23A7E7C8'/%3E%3Cpath d='M32 38c-7.4 0-12-4.4-12-11 7.4 0 12 4.4 12 11z' fill='%231B7F5C'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="../styles.css" />
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "새봄통신", "item": "https://saebomtelecom.netlify.app/" },
+    { "@type": "ListItem", "position": 2, "name": "파트너 안내", "item": "https://saebomtelecom.netlify.app/partner" },
+    { "@type": "ListItem", "position": 3, "name": "파트너 복제 데모", "item": "https://saebomtelecom.netlify.app/dealers/sample" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "복제 사이트는 진짜 제 사이트가 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 파트너 이름과 담당 지역, 문자 번호가 들어간 사이트를 따로 세팅해 드립니다. 다만 이 페이지는 미리보기용 데모이고, 실제 제작 범위와 일정은 상담에서 정합니다." } },
+    { "@type": "Question", "name": "문자는 제 번호로 오나요?", "acceptedAnswer": { "@type": "Answer", "text": "파트너 사이트의 문자 버튼은 파트너님 번호로 연결됩니다. 이 데모에서는 입력한 번호로 바뀌는 모습만 보여 주고, 번호는 서버로 전송되지 않습니다." } },
+    { "@type": "Question", "name": "지역 페이지는 어떻게 정하나요?", "acceptedAnswer": { "@type": "Answer", "text": "담당 지역을 기준으로 거점 페이지를 세팅합니다. 새봄통신은 현재 파주 금촌·운정·교하, 일산, 고양, 김포, 은평 7개 거점 페이지를 운영하고 있어 그 틀을 그대로 씁니다." } },
+    { "@type": "Question", "name": "사이트만 받으면 고객이 오나요?", "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 사이트는 상담 동선의 도착지일 뿐이고, 고객은 블로그·클립·지역 접점에서 옵니다. 그래서 복제와 함께 콘텐츠 운영과 상담 기준을 같이 익히는 것을 권합니다. 어떤 수익도 보장하지 않습니다." } }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="새봄통신 홈으로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="25" height="25" fill="none">
+          <path d="M16.6 27c-.5-7.6 3.2-13.2 9.4-14 .9 8.2-3.2 13.6-9.4 14z" fill="currentColor"/>
+          <path d="M15.4 27c.5-6.4-2.7-11.2-8.4-11.9-.8 7 2.7 11.6 8.4 11.9z" fill="currentColor" opacity=".5"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>새봄통신</strong>
+        <em>앤텔레콤 인증 온라인 판매점</em>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="파트너 데모 메뉴">
+      <a href="../partner.html">파트너 안내</a>
+      <a href="../partner.html#cost">116만 원 구성</a>
+      <a href="../partner.html#simulator">수입 계산</a>
+      <a class="is-active" href="sample.html" aria-current="page">복제 데모</a>
+      <a href="../guide/self-open.html">개통 가이드</a>
+      <a href="../blog.html">블로그</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn-sms btn-sm" href="sms:01077034456?body=%5B%EC%83%88%EB%B4%84%ED%86%B5%EC%8B%A0%20%ED%8C%8C%ED%8A%B8%EB%84%88%20%EB%AC%B8%EC%9D%98%5D%0A%EC%9D%B4%EB%A6%84%3A%0A%EC%A7%80%EC%97%AD%3A%0A%EC%9A%B4%EC%98%81%20%EC%B1%84%EB%84%90%28%EB%A7%A4%EC%9E%A5%2F%EB%B8%94%EB%A1%9C%EA%B7%B8%2F%EA%B8%B0%ED%83%80%29%3A%0A%EA%B6%81%EA%B8%88%ED%95%9C%20%EC%A0%90%3A">📱 문자 예약</a>
+      <a class="btn btn-primary btn-sm" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.4-9.4 7.6 0 2.7 1.7 5 4.2 6.4l-1 3.3c-.1.3.2.6.5.4l3.9-2.4c.6.1 1.2.1 1.8.1 5.2 0 9.4-3.4 9.4-7.8S17.2 3.2 12 3.2z" fill="currentColor"/></svg>
+        창업 문의
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <nav class="crumbs" aria-label="현재 위치">
+        <ol>
+          <li><a href="../index.html">새봄통신</a></li>
+          <li><a href="../partner.html">파트너 안내</a></li>
+          <li><span aria-current="page">복제 데모</span></li>
+        </ol>
+      </nav>
+
+      <p class="eyebrow" style="margin-top:18px">
+        <span class="dot" aria-hidden="true"></span>
+        DEALER CLONE · LIVE DEMO
+      </p>
+      <h1>
+        합류하면,<br />
+        <span class="hl">당신 이름으로</span><br /> 복제됩니다
+      </h1>
+      <p class="hero-sub">
+        지금 보고 계신 새봄통신 사이트와 <strong>같은 틀</strong>에 파트너님 이름·담당 지역·문자 번호를 넣은
+        전용 사이트를 만들어 드립니다.<br class="pc" />
+        아래에 <strong>이름·지역·번호를 넣어 보세요.</strong> 파트너 사이트 미리보기가 바로 바뀝니다.
+      </p>
+
+      <ul class="badge-row" aria-label="복제 구성 요약">
+        <li class="badge">진입 패키지 <b>116만 원</b></li>
+        <li class="badge">거점 페이지 <b>7곳</b></li>
+        <li class="badge">블로그 <b>6편</b></li>
+        <li class="badge">실화면 가이드 <b>13단계</b></li>
+      </ul>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#demo">🧩 내 이름으로 바꿔보기</a>
+        <a class="btn btn-outline btn-lg" href="../partner.html#cost">116만 원 구성 보기</a>
+      </div>
+      <p class="hero-note">상담은 무료입니다. 데모를 보시고 “이게 뭐지?” 싶은 부분만 물어보셔도 됩니다.</p>
+    </div>
+
+    <div class="hero-visual">
+      <div class="p-card">
+        <div class="p-card-head">
+          <span class="p-card-tag">복제되는 것</span>
+          <span class="live-dot">데모 동작</span>
+        </div>
+        <p class="p-card-title">파트너 전용 사이트 구성</p>
+        <ul class="p-list">
+          <li class="is-key"><span>진입 패키지</span><strong>116만 원</strong></li>
+          <li><span>첫 화면 · 자격진단</span><strong>그대로</strong></li>
+          <li><span>거점 페이지</span><strong>담당 지역</strong></li>
+          <li><span>문자 버튼</span><strong>파트너 번호</strong></li>
+        </ul>
+        <p class="p-card-note">이름·지역·번호만 바꾸면 되는 구조입니다. 실제 제작 범위와 일정은 상담에서 정합니다.</p>
+        <a class="p-card-cta" href="#demo">데모 열어보기 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 데모 ============ -->
+<section class="section" id="demo" style="background:linear-gradient(180deg,#fff 0%,#F9FDFB 55%,#fff 100%);">
+  <div class="wrap dl-wrap">
+    <div class="section-head">
+      <p class="eyebrow">TRY IT</p>
+      <h2>이름·지역·번호를 넣으면 사이트가 바뀝니다</h2>
+      <p class="section-sub">칸을 채우면 <strong>파트너 사이트 미리보기</strong>의 상호·인사말·문자 버튼이 그 자리에서 바뀝니다(휴대폰에서는 미리보기가 입력 칸 아래에 나옵니다). 입력값은 서버로 가지 않고 브라우저 안에서만 쓰입니다.</p>
+    </div>
+
+    <div class="dl-demo" data-dealer-demo>
+      <div class="dl-form">
+        <h3>내 정보 넣어보기</h3>
+        <p>지금 쓰시는 이름과 담당 지역, 상담받을 번호를 넣어 보세요.</p>
+
+        <div class="dl-fields">
+          <div class="dl-field">
+            <label for="dlName">이름 (상호)</label>
+            <input id="dlName" type="text" maxlength="12" autocomplete="off" placeholder="예: 새봄 / 김새봄" data-dl-name />
+            <p class="dl-hint">‘통신’을 붙이지 않아도 됩니다. 자동으로 붙습니다.</p>
+          </div>
+          <div class="dl-field">
+            <label for="dlRegion">담당 지역</label>
+            <input id="dlRegion" type="text" maxlength="16" autocomplete="off" placeholder="예: 파주 금촌" data-dl-region />
+            <p class="dl-hint">거점 페이지와 인사말에 들어갑니다.</p>
+          </div>
+          <div class="dl-field">
+            <label for="dlPhone">문자 받을 번호</label>
+            <input id="dlPhone" type="tel" maxlength="13" inputmode="numeric" autocomplete="off" placeholder="예: 010-0000-0000" data-dl-phone />
+            <p class="dl-hint">사이트의 문자 버튼이 이 번호로 연결됩니다.</p>
+          </div>
+        </div>
+
+        <div class="dl-actions">
+          <button class="btn btn-outline" type="button" data-dl-fill>예시로 채워보기</button>
+          <button class="btn btn-outline" type="button" data-dl-reset>초기화</button>
+        </div>
+        <p class="dl-privacy">입력한 내용은 전송·저장되지 않습니다. 이 화면을 새로고침하면 사라집니다.</p>
+      </div>
+
+      <div class="dl-preview">
+        <div class="dl-bar">
+          <span class="dl-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="dl-url">saebomtelecom.netlify.app · <b>파트너 사이트 미리보기</b></span>
+          <span class="dl-demo-tag">DEMO</span>
+        </div>
+
+        <div class="dl-site">
+          <div class="dl-site-brand">
+            <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">
+              <path d="M16.6 27c-.5-7.6 3.2-13.2 9.4-14 .9 8.2-3.2 13.6-9.4 14z" fill="currentColor"/>
+              <path d="M15.4 27c.5-6.4-2.7-11.2-8.4-11.9-.8 7 2.7 11.6 8.4 11.9z" fill="currentColor" opacity=".5"/>
+            </svg>
+            <div>
+              <strong data-dl-brand>○○통신</strong>
+              <em>앤텔레콤 인증 온라인 판매점 · 새봄통신 파트너</em>
+            </div>
+          </div>
+
+          <div class="dl-site-hero">
+            <h4>
+              <mark data-dl-region-out>○○</mark>에서<br /><mark data-dl-name-out>○○○</mark>님이 직접 상담합니다
+            </h4>
+            <p>KT·LG 선불폰·알뜰폰 · 신규개통·번호이동 · 미납·정지 상담 · 외국인 개통</p>
+          </div>
+
+          <div class="dl-site-cta">
+            <a class="btn btn-sms" href="sms:01077034456?body=%5B%EC%83%88%EB%B4%84%ED%86%B5%EC%8B%A0%20%EA%B0%9C%ED%86%B5%EC%98%88%EC%95%BD%5D%0A%EC%A7%80%EC%97%AD%3A%0A%EB%B0%A9%EC%8B%9D%28%EC%85%80%ED%94%84%2F%EB%B0%A9%EB%AC%B8%29%3A%0A%ED%86%B5%EC%8B%A0%EB%A7%9D%28KT%2FLG%29%3A" data-dl-sms>📱 문자로 개통예약</a>
+            <a class="btn btn-kakao" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">💬 카톡 상담</a>
+            <a class="btn btn-open" href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">⚡ 셀프개통</a>
+          </div>
+
+          <dl class="dl-site-rows">
+            <div><dt>담당 지역</dt><dd data-dl-region-out2>○○</dd></div>
+            <div><dt>상담 방식</dt><dd>문자 · 카톡</dd></div>
+            <div><dt>개통 접수</dt><dd>신규 08:00~21:50</dd></div>
+            <div><dt>파트너</dt><dd data-dl-name-out2>○○○</dd></div>
+          </dl>
+
+          <p class="dl-site-foot">10초 진단 · 자격진단 폼 · 거점 페이지 · 블로그 6편 · 셀프개통 13단계 가이드 · 파트너 안내까지 그대로 복제됩니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="dl-disclaimer">
+      <b>이 화면은 미리보기입니다.</b> 실제 복제 사이트는 상담 후 파트너님 도메인으로 제작합니다. 제작 범위·일정·비용은 상담과 계약 안내에서 확인해 주세요. 이름·지역·번호 입력값은 서버로 전송되지 않으며 어떤 수익도 보장하지 않습니다.
+    </p>
+  </div>
+</section>
+
+<!-- ============ 복제되는 것 ============ -->
+<section class="section" id="what">
+  <div class="wrap dl-wrap">
+    <div class="section-head">
+      <p class="eyebrow">WHAT YOU GET</p>
+      <h2>그대로 복제되는 여섯 가지</h2>
+      <p class="section-sub">새봄통신이 2주 동안 만들고 고친 것들을 <strong>다시 만들 필요 없이</strong> 받는 구조입니다. 틀은 같고, 이름·지역·번호만 다릅니다.</p>
+    </div>
+
+    <div class="dl-grid">
+      <article class="dl-card">
+        <span class="dl-card-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none"><rect x="3.2" y="4.2" width="17.6" height="15.6" rx="2.6" stroke="currentColor" stroke-width="1.9"/><path d="M3.2 9.2h17.6M7 6.6h.01M9.6 6.6h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </span>
+        <h3>첫 화면 + 10초 진단</h3>
+        <p>“내가 개통될까?”를 10초에 판정하는 진단과 <b>자격진단 신청 폼</b>까지. 고객이 첫 화면에서 바로 움직입니다.</p>
+      </article>
+
+      <article class="dl-card">
+        <span class="dl-card-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none"><path d="M12 21s7-5.4 7-11a7 7 0 10-14 0c0 5.6 7 11 7 11z" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.9"/></svg>
+        </span>
+        <h3>거점 페이지 7곳</h3>
+        <p>파주 금촌·운정·교하, 일산, 고양, 김포, 은평. 파트너 담당 지역 페이지를 <b>같은 틀</b>로 세팅합니다.</p>
+      </article>
+
+      <article class="dl-card">
+        <span class="dl-card-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none"><rect x="4" y="3.4" width="16" height="17.2" rx="2.4" stroke="currentColor" stroke-width="1.9"/><path d="M8 8.2h8M8 12.2h8M8 16.2h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </span>
+        <h3>블로그 6편</h3>
+        <p>셀프개통·번호이동 사전동의·개통 비용·투폰·엠세이퍼 등 <b>검색으로 들어오는 글</b>. 내 상담 동선으로 연결됩니다.</p>
+      </article>
+
+      <article class="dl-card">
+        <span class="dl-card-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none"><rect x="3" y="4.4" width="18" height="13.2" rx="2.2" stroke="currentColor" stroke-width="1.9"/><path d="M8 21h8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M8.4 11.2l2.6 2.6 4.6-4.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h3>셀프개통 13단계 가이드</h3>
+        <p>실제 개통 화면 13장에 주의점과 바로가기를 붙인 페이지. <b>“어디서 멈췄냐”는 질문</b>을 크게 줄입니다.</p>
+      </article>
+
+      <article class="dl-card">
+        <span class="dl-card-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none"><path d="M4.5 19.5h15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M7 16V9.5M12 16v-4M17 16v-9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </span>
+        <h3>파트너 안내 + 수입 계산기</h3>
+        <p>116만 원 구성과 운영 방식, 개통 건수·정산율을 직접 움직여 보는 <b>월 수입 시뮬레이터</b>까지.</p>
+      </article>
+
+      <article class="dl-card">
+        <span class="dl-card-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none"><path d="M4.6 5.8h14.8v9.4H12l-3.6 3v-3H4.6z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+        </span>
+        <h3>상담 동선 세팅</h3>
+        <p>모든 버튼이 <b>문자·카톡·개통</b> 세 갈래로 정리돼 있습니다. 전화번호(tel:) 없이 문자와 카톡으로만 받는 구조입니다.</p>
+      </article>
+    </div>
+
+    <div class="callout notice" style="margin-top:20px">
+      <h4>사이트는 “도착지”입니다</h4>
+      <p>사이트를 받는다고 고객이 저절로 오지는 않습니다. 고객은 <strong>블로그·클립·지역 접점</strong>에서 오고, 사이트는 그 사람이 판단을 끝내는 자리입니다. 그래서 복제와 함께 <strong>콘텐츠 운영과 상담 기준</strong>을 같이 익히는 것을 권합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 진행 순서 ============ -->
+<section class="section" id="how" style="background:var(--cream);">
+  <div class="wrap dl-wrap">
+    <div class="section-head">
+      <p class="eyebrow">HOW IT WORKS</p>
+      <h2>복제는 네 단계로 진행됩니다</h2>
+      <p class="section-sub">데모에서 보신 것처럼, 결정해야 할 것은 <strong>이름·지역·번호 세 가지</strong>뿐입니다.</p>
+    </div>
+
+    <div class="dl-steps">
+      <div class="dl-step">
+        <h3>상담 · 지역 확인</h3>
+        <p>지금 하는 일과 고객 접점, 담당하고 싶은 지역을 확인합니다. 매장이 없어도 됩니다.</p>
+      </div>
+      <div class="dl-step">
+        <h3>이름 · 번호 전달</h3>
+        <p>사이트에 박을 상호, 담당 지역, 상담받을 문자 번호를 정합니다. 카톡 채널은 따로 개설합니다.</p>
+      </div>
+      <div class="dl-step">
+        <h3>사이트 세팅</h3>
+        <p>같은 틀에 파트너 정보를 넣고 도메인을 연결합니다. 제작 범위와 일정은 상담에서 정합니다.</p>
+      </div>
+      <div class="dl-step">
+        <h3>동선 점검 · 교육</h3>
+        <p>문자·카톡·개통 버튼이 제대로 연결됐는지 확인하고, 전산·상담 실무를 함께 익힙니다.</p>
+      </div>
+    </div>
+
+    <div class="compare-wrap" style="margin-top:22px">
+      <table class="compare">
+        <caption class="sr-only">직접 만들 때와 복제받을 때 비교</caption>
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col">혼자 만들 때</th><th scope="col" class="is-us">복제받을 때</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">페이지</th><td>첫 화면·거점·블로그·가이드를 각각 기획</td><td class="is-us">같은 틀에 이름·지역만 교체</td></tr>
+          <tr><th scope="row">글</th><td>키워드 찾고 6편을 직접 작성</td><td class="is-us">검증된 6편이 그대로 들어감</td></tr>
+          <tr><th scope="row">상담 동선</th><td>문자·카톡·개통 링크를 직접 연결</td><td class="is-us">세 갈래로 이미 정리됨</td></tr>
+          <tr><th scope="row">문의 전화</th><td>tel: 링크·전화 응대 준비</td><td class="is-us">문자·카톡으로만 받는 구조</td></tr>
+          <tr><th scope="row">손이 가는 일</th><td>제작·수정·검수를 처음부터</td><td class="is-us">상호·지역·번호 결정</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tiny" style="margin-top:10px">위 비교는 운영 방식의 차이를 정리한 것입니다. 제작 기간·비용·지원 범위는 상담과 계약 안내를 기준으로 확인해 주세요.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section-faq" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="section-head">
+      <p class="eyebrow">FAQ</p>
+      <h2>복제 시스템에 대해 많이 묻는 것</h2>
+      <p class="section-sub">더 궁금한 점은 카톡에 <strong>‘창업 문의’</strong> 한 줄로 남겨주세요.</p>
+    </div>
+
+    <div class="accordion" id="accordion">
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false" aria-controls="dacc1" id="daccb1">
+          <span>복제 사이트는 진짜 제 사이트가 되나요?</span>
+          <span class="acc-icon" aria-hidden="true"></span>
+        </button>
+        <div class="acc-panel" id="dacc1" role="region" aria-labelledby="daccb1" hidden>
+          <p>네. 파트너님 상호와 담당 지역, 문자 번호가 들어간 사이트를 따로 세팅합니다. 다만 <strong>이 페이지는 미리보기용 데모</strong>이고, 실제 제작 범위와 일정은 상담에서 정합니다.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false" aria-controls="dacc2" id="daccb2">
+          <span>문자는 제 번호로 오나요?</span>
+          <span class="acc-icon" aria-hidden="true"></span>
+        </button>
+        <div class="acc-panel" id="dacc2" role="region" aria-labelledby="daccb2" hidden>
+          <p>파트너 사이트의 문자 버튼은 <strong>파트너님 번호</strong>로 연결됩니다. 이 데모에서는 입력한 번호로 바뀌는 모습만 보여 주고, <strong>번호는 서버로 전송되지 않습니다.</strong></p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false" aria-controls="dacc3" id="daccb3">
+          <span>지역 페이지는 어떻게 정하나요?</span>
+          <span class="acc-icon" aria-hidden="true"></span>
+        </button>
+        <div class="acc-panel" id="dacc3" role="region" aria-labelledby="daccb3" hidden>
+          <p>담당 지역을 기준으로 세팅합니다. 새봄통신은 현재 <strong>파주 금촌·운정·교하, 일산, 고양, 김포, 은평 7개 거점 페이지</strong>를 운영하고 있어 그 틀을 그대로 씁니다. 목록에 없는 지역도 비대면 상담은 가능합니다.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false" aria-controls="dacc4" id="daccb4">
+          <span>사이트만 받으면 고객이 오나요?</span>
+          <span class="acc-icon" aria-hidden="true"></span>
+        </button>
+        <div class="acc-panel" id="dacc4" role="region" aria-labelledby="daccb4" hidden>
+          <p>아닙니다. 사이트는 <strong>상담 동선의 도착지</strong>일 뿐이고, 고객은 블로그·클립·지역 접점에서 옵니다. 그래서 복제와 함께 콘텐츠 운영과 상담 기준을 같이 익히는 것을 권합니다. <strong>어떤 수익도 보장하지 않습니다.</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 마무리 ============ -->
+<section class="section-partner-cta">
+  <div class="wrap">
+    <div class="partner-final reveal">
+      <div>
+        <p class="final-eyebrow">ONE LAST THING</p>
+        <h2>내 이름으로 바뀌는 걸 봤다면, 다음은 숫자입니다</h2>
+        <p>116만 원에 무엇이 들어 있는지, 수익이 언제 어떻게 발생하는지까지 파트너 안내에 그대로 공개해 두었습니다. 데모를 보시고 결정은 천천히 하셔도 됩니다.</p>
+      </div>
+      <div class="final-actions">
+        <a class="btn btn-primary btn-lg" href="../partner.html">파트너 구조 보기</a>
+        <a class="btn btn-sms btn-lg" href="sms:01077034456?body=%5B%EC%83%88%EB%B4%84%ED%86%B5%EC%8B%A0%20%ED%8C%8C%ED%8A%B8%EB%84%88%20%EB%AC%B8%EC%9D%98%5D%0A%EC%9D%B4%EB%A6%84%3A%0A%EC%A7%80%EC%97%AD%3A%0A%EC%9A%B4%EC%98%81%20%EC%B1%84%EB%84%90%28%EB%A7%A4%EC%9E%A5%2F%EB%B8%94%EB%A1%9C%EA%B7%B8%2F%EA%B8%B0%ED%83%80%29%3A%0A%EA%B6%81%EA%B8%88%ED%95%9C%20%EC%A0%90%3A">📱 문자 10초 예약</a>
+        <a class="btn btn-outline btn-lg" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">💬 카톡 창업 문의</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="25" height="25" fill="none">
+          <path d="M16.6 27c-.5-7.6 3.2-13.2 9.4-14 .9 8.2-3.2 13.6-9.4 14z" fill="currentColor"/>
+          <path d="M15.4 27c.5-6.4-2.7-11.2-8.4-11.9-.8 7 2.7 11.6 8.4 11.9z" fill="currentColor" opacity=".5"/>
+        </svg>
+      </span>
+      <div>
+        <strong>새봄통신</strong>
+        <p>새로운 연결, 새로운 시작</p>
+        <p class="footer-brand-sub">앤텔레콤 인증 온라인 판매점</p>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>바로 연결</h4>
+      <ul>
+        <li><a href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">카카오톡 1:1 상담 <span class="tiny">(새봄모바일)</span></a></li>
+        <li><a href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">비대면 개통 페이지</a></li>
+        <li><a href="sms:01077034456?body=%5B%EC%83%88%EB%B4%84%ED%86%B5%EC%8B%A0%20%ED%8C%8C%ED%8A%B8%EB%84%88%20%EB%AC%B8%EC%9D%98%5D%0A%EC%9D%B4%EB%A6%84%3A%0A%EC%A7%80%EC%97%AD%3A%0A%EC%9A%B4%EC%98%81%20%EC%B1%84%EB%84%90%28%EB%A7%A4%EC%9E%A5%2F%EB%B8%94%EB%A1%9C%EA%B7%B8%2F%EA%B8%B0%ED%83%80%29%3A%0A%EA%B6%81%EA%B8%88%ED%95%9C%20%EC%A0%90%3A">📱 문자 10초 예약</a></li>
+        <li><a href="../partner.html">파트너 안내</a></li>
+        <li><a href="../guide/self-open.html">셀프개통 13단계 가이드</a></li>
+        <li><a href="../blog.html">홈페이지 블로그</a></li>
+        <li><a href="../index.html">새봄통신 홈</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>파트너 안내</h4>
+      <ul class="plain">
+        <li>초기 진입 패키지 116만 원</li>
+        <li>대리점 전산 · KT / LG</li>
+        <li>매장 없이 온라인 운영 가능</li>
+        <li>상담 · 문자·카톡 접수</li>
+        <li>회신 · 확인 순서대로</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <p class="disclaimer">
+      이 페이지의 비용·지원 범위·수익 기준은 2026년 12월 기준으로 정리한 안내입니다. 실제 제공 범위와 계약 조건은 상담과 계약 안내를 기준으로 하며, 수익은 고객의 실제 개통·충전과 앤텔레콤의 공식 정산 기준에 따라 발생합니다. 어떤 수익도 보장하지 않습니다. 새봄통신은 상담 단계에서 신분증 사본·인증번호·주민등록번호를 먼저 요구하지 않습니다.
+    </p>
+    <p class="copyright">© 2026 새봄통신 · 앤텔레콤 인증 온라인 판매점</p>
+  </div>
+</footer>
+
+<div class="mobile-bar" id="mobileBar">
+  <a class="mb-btn mb-kakao" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.4-9.4 7.6 0 2.7 1.7 5 4.2 6.4l-1 3.3c-.1.3.2.6.5.4l3.9-2.4c.6.1 1.2.1 1.8.1 5.2 0 9.4-3.4 9.4-7.8S17.2 3.2 12 3.2z" fill="currentColor"/></svg>
+    카톡 창업 문의
+  </a>
+  <a class="mb-btn mb-sms" href="sms:01077034456?body=%5B%EC%83%88%EB%B4%84%ED%86%B5%EC%8B%A0%20%ED%8C%8C%ED%8A%B8%EB%84%88%20%EB%AC%B8%EC%9D%98%5D%0A%EC%9D%B4%EB%A6%84%3A%0A%EC%A7%80%EC%97%AD%3A%0A%EC%9A%B4%EC%98%81%20%EC%B1%84%EB%84%90%28%EB%A7%A4%EC%9E%A5%2F%EB%B8%94%EB%A1%9C%EA%B7%B8%2F%EA%B8%B0%ED%83%80%29%3A%0A%EA%B6%81%EA%B8%88%ED%95%9C%20%EC%A0%90%3A">📱 문자 예약</a>
+  <a class="mb-btn mb-open" href="../partner.html">🧩 파트너 안내</a>
+  <a class="mb-btn mb-blog" href="../index.html">🏠 홈</a>
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>
