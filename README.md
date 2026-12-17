@@ -3,7 +3,7 @@
 앤텔레콤 인증 온라인 판매점 **새봄통신**의 공식 랜딩페이지입니다.
 정적 파일(HTML·CSS·JS·이미지)만으로 동작하므로 별도 서버나 빌드 과정 없이 바로 배포할 수 있습니다.
 
-- 슬로건: 새로운 연결, 새로운 시작
+- 슬로건: 새로운 연결, 새로운 시작(로고 옆 부제) · 첫 화면 H1은 `미납·연체가 있어도, 본인 명의로 오늘 개통됩니다`
 - 톤: 공식 판매점 안내 톤 (친절하지만 간결하고 정확하게)
 
 ## 폴더 구성
@@ -18,8 +18,10 @@ saebom-telecom-site/
 ├── goyang.html         # /goyang    (화정·원당·삼송·행신)
 ├── gimpo.html          # /gimpo     (구래·장기·풍무·사우)
 ├── eunpyeong.html      # /eunpyeong (연신내·불광·응암·구산)
-├── partner.html        # 파트너(대리점 창업) 안내 페이지 — Netlify에서 /partner 로 연결
+├── plans.html          # 요금제 21종 전체 + 3단 필터 — /plans 로 연결 (2026-12-18 추가)
+├── partner.html        # 창업·제휴(대리점 창업) 안내 페이지 — Netlify에서 /partner 로 연결 (메뉴 라벨은 '창업·제휴')
 ├── guide/self-open.html # 실화면 13단계 셀프개통 가이드 — /guide/self-open 로 연결
+├── guide/errors/index.html # 개통 실패 해결 20종(검색·분류 탭) — /guide/errors 로 연결 (2026-12-18 추가)
 ├── dealers/sample.html  # 파트너 복제 시스템 데모 — /dealers/sample 로 연결
 ├── blog.html           # 블로그 허브 — /blog 로 연결 (카테고리 필터 + 글 카드 6장)
 ├── blog/               # 글 상세 6편 — /blog/<슬러그> 로 연결
@@ -29,11 +31,11 @@ saebom-telecom-site/
 │   ├── post-04-cost.html              # 선불폰 첫 달 비용
 │   ├── post-02-number-move.html       # 번호이동 사전동의
 │   └── post-01-convenience-usim.html  # 편의점 유심 셀프개통
-├── sitemap.xml         # 18개 URL (홈·파트너·거점 7·블로그 허브·글 6·가이드·복제 데모)
+├── sitemap.xml         # 20개 URL (홈·요금제·파트너·거점 7·블로그 허브·글 6·가이드 2·복제 데모)
 ├── robots.txt          # 전체 허용 + sitemap 위치
-├── _redirects          # 거점·파트너 + /blog·/blog/<슬러그> + /guide/self-open·/dealers/sample → 200 리라이트
+├── _redirects          # 거점·파트너 + /blog·/blog/<슬러그> + /plans·/guide/errors·/guide/self-open·/dealers/sample → 200 리라이트
 ├── styles.css          # 디자인 시스템 (진한 초록 #0B462B · 민트 #1B7F5C · 크림 #F4FAF7)
-├── script.js           # 10초 개통 자가진단, 30초 준비물 점검, 자격진단 문자 생성, 파트너 수입 시뮬레이터, 가이드 접수시간 표시, 복제 데모 입력 반영, 탭, 아코디언, 스크롤 리빌
+├── script.js           # 10초 개통 자가진단, 30초 준비물 점검, 자격진단 문자 생성(+요금제 프리필), 요금제 3단 필터, 오류 검색·탭, 파트너 수입 시뮬레이터, 가이드 접수시간 표시, 복제 데모 입력 반영, 탭, 아코디언, 스크롤 리빌
 ├── assets/
 │   ├── hero-usim.webp/png       # 히어로 이미지 (원본: saebom/post-01-thumb.png)
 │   ├── usim-compare.webp/png    # K망·L망 유심 비교 (원본: saebom/post-01-usim.png)
@@ -96,6 +98,7 @@ saebom-telecom-site/
   고르지 않은 항목은 `미선택`으로 들어가 상담자가 빠진 항목을 바로 알 수 있습니다.
 - **[📋 카톡 복사용 요약 복사]** — 같은 본문을 클립보드로. `navigator.clipboard`가 막히면 `execCommand('copy')` 폴백을 씁니다.
 - **입력 지우기** — 폼을 초기화하고 본문을 처음 상태로 되돌립니다.
+- **요금제 프리필(2026-12-18)**: `/plans` 카드의 `이 요금제로 신청`은 `index.html#apply?plan=<요금제명 · 금액>`으로 이동합니다. `script.js`의 `#apply?plan=` 블록이 값을 읽어 폼 위 **`희망 요금제` 칩**과 hidden `#qfPlan`에 넣고, 본문 `지역:` 바로 아래에 `희망 요금제: 선불 LTE 기본1 · 12,100원` 줄을 추가합니다. `다른 요금제 고르기`(`#qfPlanClear`)로 해제합니다. 개통마켓처럼 UUID를 넣지 않습니다.
 - 입력값은 서버로 보내지 않고 저장하지도 않습니다(화면 안에서만 사용).
 - 동작은 `script.js`의 `[data-qualify]` 블록, 문구는 `index.html`의 `#qualify` 섹션에서 고칩니다. 항목을 늘리려면 `GROUPS` 배열과 해당 `fieldset`을 함께 추가하세요(총 개수는 `GROUPS.length + 2`로 자동 계산됩니다).
 
@@ -206,9 +209,10 @@ saebom-telecom-site/
 | 블로그 허브 | https://saebomtelecom.netlify.app/blog |
 | 사이트맵 / 로봇 | https://saebomtelecom.netlify.app/sitemap.xml · /robots.txt |
 
-## 콘텐츠 기준 (2026-12-12 확인)
+## 콘텐츠 기준 (2026-12-18 확인)
 
-- 요금제: K망 11종 · L망 10종 가격·제공량은 앤텔레콤 인증 온라인 판매점 페이지에서 확인한 값입니다. 요금·프로모션은 변경될 수 있으므로 수정 시 공식 페이지에서 재확인하고, 페이지 하단의 확인 날짜 문구도 함께 갱신하세요.
+- 요금제: K망 11종 · L망 10종 가격·제공량은 앤텔레콤 인증 온라인 판매점 페이지에서 확인한 값(2026-12-12 확인, 2026-12-18 목록·표기 재점검)입니다. 요금·프로모션은 변경될 수 있으므로 수정 시 공식 페이지에서 재확인하고, 페이지 하단의 확인 날짜 문구도 함께 갱신하세요.
+- **396·459 프로모션 요금제는 개통할 때만 선택 가능**하고 기본요금제로 개통한 뒤에는 같은 조건으로 변경할 수 없습니다(2026-12-18 `/plans` 파란 안내 박스). 현재 우리 21종 목록에는 396만 있고 **459는 없습니다** — 추가하려면 앤텔레콤 판매 가능 여부를 먼저 확인하세요.
 - 유심: KT 바로유심 / LG 모두의 원칩 각 8,800원, 구매처·번호 입력 방식(19자리, 끝 F 제외 / 모델코드+일련번호 8자리).
 - 개통 시간: 신규 매일 08:00~21:50, 번호이동 월~토 10:00~19:50.
 - K망 이벤트(마트 상품권, 2026.06.01~12.31)는 K망 RS요금제 대상이며 표준·기본1·기본2·실속데이터1·패드 요금제는 제외입니다.
@@ -219,6 +223,33 @@ saebom-telecom-site/
 - 유심 가격·이벤트: `#usim` 섹션의 `.price-tag`, `.callout.event` 내용을 수정합니다.
 - 상담 링크를 바꿀 때는 `index.html`의 모든 카카오 링크와 `script.js`의 `KAKAO` 상수를 함께 바꿔야 30초 점검 위젯의 버튼도 같이 바뀝니다.
 - 이미지 교체 시 `assets/`에 같은 파일명(webp·png)으로 넣으면 마크업 수정이 필요 없습니다.
+
+## 요금제 전체 (`/plans`, 2026-12-18 추가)
+
+`plans.html` — index 카드의 **요금제 21종(K망 11·L망 10)을 그대로 읽어** 만든 전체 목록입니다. 생성기는 `saebom/build-conversion-2026-12-18.py`(index의 `#grid-k`/`#grid-l` 카드를 파싱).
+
+- **3단 필터**: `data-planfilter` 안의 `data-pgroup="net|type|data"` 버튼 × 카드의 `data-net`/`data-type`/`data-data`(kt·lg / pre·post / basic·mid·large) 조합 AND. 카운터 `[data-plan-count]`, 결과 없음 `[data-plan-empty]`, `[data-plan-reset]`.
+- **카드**: 기존 `.plan-card` 재사용 + `용도 한 줄`(.plan-for) + `이 요금제로 신청`(`.plan-cta`) → `index.html#apply?plan=<요금제명 · 금액>`.
+- **상단**: `최종 수정일 2026-12-18 · 앤텔레콤 공식 안내 기준` + 파란 `결론부터 ①②③` + 파란 안내 박스(기본요금제 12,100원 수신·인증 위주 / 396·459는 개통 시에만).
+- **하단**: `<details class="pfaq">` 4문항, 앤텔레콤 전체 목록 링크, JSON-LD(Breadcrumb·ItemList 21·FAQPage 4).
+- 요금제를 추가하려면 `index.html` 카드와 `plans.html` 카드를 함께 늘리고, 데이터 분류가 다르면 `build-conversion-2026-12-18.py`의 `DATA_CLASS`에 이름을 넣습니다.
+
+## 개통 실패 해결 (`/guide/errors`, 2026-12-18 추가)
+
+`guide/errors/index.html` — 셀프개통이 막혔을 때 **증상으로 찾는** 오류 20종(공통 7·안면인증 5·KT 4·LG 4). 카드마다 `증상 → 원인 → 해결(2~3줄)`.
+
+- **검색**: `#errQuery`(또는 `#find?q=검색어`) → 카드 `textContent + data-kw`를 소문자로 모아 **모든 토큰 AND** 매칭. `script.js`의 `[data-err]` 블록.
+- **분류 탭**: `data-err-cat="all|common|face|kt|lg"`, **빠른 키워드** 8개(`data-err-kw`), 카운터 `[data-err-count]`, 빈 결과 `[data-err-empty]`, 초기화.
+- **내용 출처**: 개통마켓 `개통실패해결` 42종 DB·앤플랫폼 안내를 **우리 망·접수시간 기준으로 재작성**(앤텔레콤 공급 유심만 사용, 엠세이퍼 09:00~22:00, 신규 08:00~21:50 / 번호이동 월~토 10:00~19:50).
+- **오류 추가**: `build-conversion-2026-12-18.py`의 `ERRORS` 리스트(cat, 키워드, 제목, 증상, 원인, 해결[list])에 한 줄 추가하고 재실행하면 카드·카운터·탭이 같이 늘어납니다.
+
+## 메뉴 구성 (2026-12-18 통일)
+
+전 페이지 상단 메뉴 9개 — `요금제(/plans) · 개통 자격진단(/#qualify) · 개통 가이드(/guide/self-open) · 오류해결(/guide/errors) · 유심(/#usim) · 거점 지역(/#regions) · 자주 묻는 질문(/#faq) · 블로그(/blog) · 창업·제휴(/partner)`.
+
+- `파트너` → **`창업·제휴`** 라벨 변경(경로 `/partner` 유지), `10초 진단`+`자격진단` → **`개통 자격진단`** 하나로 통합.
+- **1280px 한 줄 유지**: 1081~1300px에서 `.nav a` 폰트 13.6px·패딩 8~9px, 헤더 CTA는 `문자 예약 + 카톡 상담` 둘 다 노출. 1081px 미만에서는 `.nav{display:none}`(모바일은 하단 고정 바).
+- 메뉴는 페이지마다 복제되어 있으므로 **바꿀 때는 `build-conversion-2026-12-18.py`의 `nav()`를 고쳐 재실행**하는 편이 안전합니다.
 
 ## 실화면 13단계 가이드 (`/guide/self-open`)
 
@@ -245,3 +276,4 @@ saebom-telecom-site/
 - `saebom/verify-guide-dealer.py` — 두 신규 페이지 × 1280/390: 콘솔·페이지 에러 0, 가로 넘침 0, `tel:` 0, 이미지 13/13 로드, 13단계 구조(이미지·CTA 3종), 목차 앵커, JSON-LD 파싱, 지금 접수 문구, 데모 입력→상호·지역·`sms:` 반영·초기화, 내부 링크 무결성, `_redirects`·`sitemap` 반영. (**통과**)
 - `saebom/verify-site-regress.py` — 기존 10페이지 회귀(128회 진단·탭·아코디언·`sms:` 72개·이미지·링크). (**통과**)
 - `saebom/verify-qualify-sim.py` — 인증 메타 2종·거점 7곳·블로그 6편·`tel:` 0·sitemap 18 URL. (**통과**)
+- `saebom/verify-conversion-2026-12-18.py` — **142항목**. 8페이지 × 1280/390 콘솔·페이지 에러 0·가로 넘침 0, 1280 메뉴 한 줄·라벨(창업·제휴/개통 자격진단/오류해결), `/plans` 카드 21·필터 조합·초기화·`#apply?plan` 자동 입력·`sms:` 본문, `/guide/errors` 카드 20·검색·탭·키워드 칩·빈 결과, 3페이지 3종 세트, 인증 메타·`tel:` 0·`sms:01077034456`, 내부 링크·앵커·이미지, `_redirects`·`sitemap` 20 URL. (**통과**)
