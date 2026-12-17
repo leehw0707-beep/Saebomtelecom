@@ -33,6 +33,12 @@
 /blog/post-01-convenience-usim  /blog/post-01-convenience-usim.html  200
 /blog/post-01-convenience-usim/ /blog/post-01-convenience-usim.html  200
 
+# 요금제 전체 + 개통 실패 해결
+/plans              /plans.html                     200
+/plans/             /plans.html                     200
+/guide/errors       /guide/errors/index.html        200
+/guide/errors/      /guide/errors/index.html        200
+
 # 실화면 13단계 가이드
 /guide/self-open         /guide/self-open.html      200
 /guide/self-open/        /guide/self-open.html      200

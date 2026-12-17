@@ -515,6 +515,7 @@
   var resetEl = document.getElementById('qpReset');
   var nameEl = document.getElementById('qfName');
   var regionEl = document.getElementById('qfRegion');
+  var planEl = document.getElementById('qfPlan');
   var PHONE = '01077034456';
   var GROUPS = [
     { name: 'qCarrier', label: '현재 통신사' },
@@ -537,6 +538,7 @@
     var lines = ['[새봄통신 개통 자격진단]'];
     lines.push('이름: ' + (name || '미입력'));
     lines.push('지역: ' + (region || '미입력'));
+    if (planEl && planEl.value.trim()) lines.push('희망 요금제: ' + planEl.value.trim());
     GROUPS.forEach(function (g) {
       lines.push(g.label + ': ' + (picked(g.name) || '미선택'));
     });
@@ -909,4 +911,213 @@
   }
 
   render();
+})();
+
+/* =========================================================
+   2026-12-18 추가 — /plans 요금제 3단 필터
+   data-pgroup(net·type·data) 버튼 × data-plan 카드
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var root = document.querySelector('[data-planfilter]');
+  if (!root) return;
+
+  var cards = Array.prototype.slice.call(document.querySelectorAll('[data-plan]'));
+  var countEl = document.querySelector('[data-plan-count]');
+  var emptyEl = document.querySelector('[data-plan-empty]');
+  var resetEl = document.querySelector('[data-plan-reset]');
+  var groups = Array.prototype.slice.call(root.querySelectorAll('[data-pgroup]'));
+  var state = { net: 'all', type: 'all', data: 'all' };
+
+  function apply() {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var hit = true;
+      for (var key in state) {
+        if (!Object.prototype.hasOwnProperty.call(state, key)) continue;
+        if (state[key] !== 'all' && card.getAttribute('data-' + key) !== state[key]) {
+          hit = false;
+          break;
+        }
+      }
+      card.classList.toggle('is-hidden', !hit);
+      if (hit) shown += 1;
+    });
+
+    if (countEl) countEl.textContent = String(shown);
+    if (emptyEl) emptyEl.hidden = shown !== 0;
+
+    groups.forEach(function (g) {
+      var key = g.getAttribute('data-pgroup');
+      Array.prototype.forEach.call(g.querySelectorAll('[data-pval]'), function (btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-pval') === state[key] ? 'true' : 'false');
+      });
+    });
+  }
+
+  groups.forEach(function (g) {
+    var key = g.getAttribute('data-pgroup');
+    Array.prototype.forEach.call(g.querySelectorAll('[data-pval]'), function (btn) {
+      btn.addEventListener('click', function () {
+        state[key] = btn.getAttribute('data-pval');
+        apply();
+      });
+    });
+  });
+
+  if (resetEl) {
+    resetEl.addEventListener('click', function () {
+      state = { net: 'all', type: 'all', data: 'all' };
+      apply();
+    });
+  }
+
+  apply();
+})();
+
+/* =========================================================
+   2026-12-18 추가 — /guide/errors 오류 검색 + 분류 탭
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var panel = document.querySelector('[data-err]');
+  if (!panel) return;
+
+  var input = panel.querySelector('[data-err-input]');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('[data-err-card]'));
+  var tabs = Array.prototype.slice.call(panel.querySelectorAll('[data-err-cat]'));
+  var chips = Array.prototype.slice.call(panel.querySelectorAll('[data-err-kw]'));
+  var countEl = panel.querySelector('[data-err-count]');
+  var emptyEl = document.querySelector('[data-err-empty]');
+  var resetEl = panel.querySelector('[data-err-reset]');
+  var cat = 'all';
+  var haystack = cards.map(function (card) {
+    return (card.textContent + ' ' + (card.getAttribute('data-kw') || '')).toLowerCase().replace(/\s+/g, ' ');
+  });
+
+  function tokens() {
+    return (input && input.value ? input.value : '').toLowerCase().replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  }
+
+  function apply() {
+    var words = tokens();
+    var shown = 0;
+    cards.forEach(function (card, i) {
+      var hit = cat === 'all' || card.getAttribute('data-cat') === cat;
+      if (hit) {
+        for (var w = 0; w < words.length; w++) {
+          if (haystack[i].indexOf(words[w]) === -1) { hit = false; break; }
+        }
+      }
+      card.classList.toggle('is-hidden', !hit);
+      if (hit) shown += 1;
+    });
+
+    if (countEl) countEl.textContent = String(shown);
+    if (emptyEl) emptyEl.hidden = shown !== 0;
+    tabs.forEach(function (tab) {
+      tab.setAttribute('aria-pressed', tab.getAttribute('data-err-cat') === cat ? 'true' : 'false');
+    });
+    chips.forEach(function (c) {
+      var on = words.length === 1 && words[0] === (c.getAttribute('data-err-kw') || '').toLowerCase();
+      c.classList.toggle('is-on', on);
+    });
+  }
+
+  if (input) {
+    input.addEventListener('input', apply);
+    input.addEventListener('search', apply);
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      cat = tab.getAttribute('data-err-cat');
+      apply();
+    });
+  });
+
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var kw = c.getAttribute('data-err-kw') || '';
+      if (input) {
+        input.value = (input.value.trim().toLowerCase() === kw.toLowerCase()) ? '' : kw;
+        apply();
+      }
+    });
+  });
+
+  if (resetEl) {
+    resetEl.addEventListener('click', function () {
+      cat = 'all';
+      if (input) input.value = '';
+      apply();
+    });
+  }
+
+  /* 해시로 들어온 검색어(#find?q=미납)도 받습니다 */
+  function fromHash() {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (h.indexOf('find?') !== 0) return;
+    try {
+      var q = new URLSearchParams(h.slice(5)).get('q');
+      if (q && input) { input.value = q; apply(); }
+    } catch (e) { /* 무시 */ }
+  }
+  fromHash();
+  apply();
+})();
+
+/* =========================================================
+   2026-12-18 추가 — /plans → #apply?plan=요금제명
+   자격진단(#qualify)에 요금제 이름을 자동으로 담습니다.
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var box = document.getElementById('qfPlanBox');
+  var nameEl = document.getElementById('qfPlanName');
+  var inputEl = document.getElementById('qfPlan');
+  var clearEl = document.getElementById('qfPlanClear');
+  if (!box || !nameEl || !inputEl) return;
+
+  function readPlan() {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (h.indexOf('apply?') !== 0) return '';
+    try {
+      var plan = new URLSearchParams(h.slice(6)).get('plan');
+      return plan ? plan.trim().slice(0, 80) : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function paint(value) {
+    inputEl.value = value || '';
+    nameEl.textContent = value || '';
+    box.hidden = !value;
+    if (value) {
+      var form = document.querySelector('[data-qualify]');
+      if (form) form.dispatchEvent(new Event('change', { bubbles: true }));
+      var target = document.getElementById('apply') || document.getElementById('qualify');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function sync() {
+    var plan = readPlan();
+    if (plan) paint(plan);
+  }
+
+  if (clearEl) {
+    clearEl.addEventListener('click', function () {
+      paint('');
+      var form = document.querySelector('[data-qualify]');
+      if (form) form.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  }
+
+  window.addEventListener('hashchange', sync);
+  sync();
 })();
