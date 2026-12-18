@@ -4436,11 +4436,62 @@ section[id], span[id] { scroll-margin-top: var(--scroll-offset); }
 }
 /* YEAR-END-WIDE-BANNER-2026-12-18 END */
 
-/* ===== 2026-12-18: 전국 75개 지점·협력센터 롤링 띠 (75C-MARQUEE START) ===== */
+/* ===== 2026-12-18: HERO 아래 전국 75개 공식 개통센터 협력 네트워크 띠 (75C-MARQUEE START) ===== */
+/* (이 블록이 위쪽 closeout 의 .trust-marquee 기본 규칙을 덮어쓴다) */
+.trust-marquee {
+  position: relative; overflow: hidden;
+  padding: 16px 0 20px;
+  background: radial-gradient(900px 240px at 12% -10%, rgba(52,211,153,.20), transparent 60%), radial-gradient(700px 220px at 88% 110%, rgba(167,231,200,.12), transparent 60%), linear-gradient(90deg, #072E1C 0%, #0F4C33 50%, #072E1C 100%);
+  border-top: 1px solid rgba(167,231,200,.20);
+  border-bottom: 1px solid rgba(167,231,200,.20);
+}
+.trust-marquee::before, .trust-marquee::after { content: none; }
+.trust-marquee .tm-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  width: min(1180px, 100% - 40px); margin: 0 auto 12px;
+}
+.trust-marquee .tm-head-copy { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; }
+.trust-marquee .tm-kicker {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 5px 11px;
+  border-radius: 999px; border: 1px solid rgba(255,255,255,.20); background: rgba(255,255,255,.07);
+  color: #FFFFFF; font-size: 10.5px; font-weight: 800; letter-spacing: .13em; line-height: 1.25; white-space: nowrap;
+}
+.trust-marquee .tm-live {
+  width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto;
+  background: #A7E7C8; box-shadow: 0 0 0 4px rgba(167,231,200,.26);
+  animation: tm-live-pulse 1.8s ease-out infinite;
+}
+@keyframes tm-live-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(167,231,200,.55); }
+  70% { box-shadow: 0 0 0 7px rgba(0,0,0,0); }
+  100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); }
+}
+.trust-marquee .tm-title {
+  margin: 0; color: #FFFFFF; font-size: 16px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; white-space: nowrap;
+}
+.trust-marquee .tm-title b { color: #A7E7C8; font-weight: 900; }
+.trust-marquee .tm-title-kr {
+  display: inline-block; margin-left: 8px; color: rgba(226,244,255,.70);
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0;
+}
+.trust-marquee .tm-more {
+  display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; padding: 7px 13px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.24); background: rgba(255,255,255,.08);
+  color: #FFFFFF; font-size: 12px; font-weight: 800; letter-spacing: -.01em; text-decoration: none; white-space: nowrap;
+  transition: background .18s ease, border-color .18s ease;
+}
+.trust-marquee .tm-more:hover { background: rgba(255,255,255,.16); border-color: #A7E7C8; }
+.trust-marquee .tm-viewport { position: relative; overflow: hidden; }
+.trust-marquee .tm-viewport::before, .trust-marquee .tm-viewport::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 64px; z-index: 3; pointer-events: none;
+}
+.trust-marquee .tm-viewport::before { left: 0; background: linear-gradient(90deg, #072E1C, rgba(0,0,0,0)); }
+.trust-marquee .tm-viewport::after { right: 0; background: linear-gradient(270deg, #072E1C, rgba(0,0,0,0)); }
 .trust-marquee .tm-track {
-  animation: tm-scroll 240s linear infinite !important;
+  display: flex; align-items: center; width: max-content;
+  animation: tm-scroll 280s linear infinite !important;
   animation-name: tm-scroll !important;
-  animation-duration: 240s !important;
+  animation-duration: 280s !important;
   animation-timing-function: linear !important;
   animation-iteration-count: infinite !important;
   animation-play-state: running;
@@ -4450,42 +4501,116 @@ section[id], span[id] { scroll-margin-top: var(--scroll-offset); }
   display: flex; align-items: center; flex: 0 0 auto;
   margin: 0; padding: 0; list-style: none;
 }
-.trust-marquee .tm-chip { flex: 0 0 auto; margin: 0 3px; list-style: none; }
+.trust-marquee .tm-chip { flex: 0 0 auto; margin: 0 5px; list-style: none; }
 .trust-marquee .tm-chip > a {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 6px 14px 6px 7px; border-radius: 999px;
-  background: rgba(255,255,255,.07); border: 1px solid rgba(167,231,200,.24);
-  color: rgba(238,249,243,.94); font-size: 12.5px; font-weight: 600; letter-spacing: -.012em;
-  white-space: nowrap; text-decoration: none;
-  transition: background .18s ease, border-color .18s ease;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 54px;
+  padding: 7px 18px 7px 8px; border-radius: 16px;
+  background: rgba(255,255,255,.075); border: 1px solid rgba(255,255,255,.15);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 10px 22px -16px rgba(0,0,0,.6);
+  color: #FFFFFF; text-decoration: none; white-space: nowrap;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
 }
-.trust-marquee .tm-chip > a:hover { background: rgba(167,231,200,.18); border-color: #A7E7C8; }
-.trust-marquee .tm-chip .tm-region {
-  display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
-  background: rgba(167,231,200,.16); color: #A7E7C8;
-  font-size: 10.5px; font-weight: 800; letter-spacing: .02em; line-height: 1.35;
+.trust-marquee .tm-chip > a:hover { background: rgba(255,255,255,.14); border-color: #A7E7C8; transform: translateY(-1px); }
+.trust-marquee .tm-logo {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 38px; height: 38px; border-radius: 50%;
+  color: #FFFFFF; font-size: 15px; font-weight: 900; letter-spacing: -.02em; line-height: 1;
+  text-shadow: 0 1px 2px rgba(0,0,0,.25);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.28), 0 4px 10px -3px rgba(0,0,0,.5);
 }
-.trust-marquee .tm-chip .tm-name { color: #F2FBF6; }
+.trust-marquee .tm-r1 { background: linear-gradient(135deg, #34D399, #0E9F6E); }
+.trust-marquee .tm-r2 { background: linear-gradient(135deg, #60A5FA, #2563EB); }
+.trust-marquee .tm-r3 { background: linear-gradient(135deg, #FBBF24, #D97706); }
+.trust-marquee .tm-r4 { background: linear-gradient(135deg, #F472B6, #DB2777); }
+.trust-marquee .tm-r5 { background: linear-gradient(135deg, #A78BFA, #7C3AED); }
+.trust-marquee .tm-r6 { background: linear-gradient(135deg, #FB7185, #E11D48); }
+.trust-marquee .tm-r7 { background: linear-gradient(135deg, #22D3EE, #0891B2); }
+.trust-marquee .tm-r8 { background: linear-gradient(135deg, #A3E635, #65A30D); }
+.trust-marquee .tm-chip .tm-info { display: flex; flex-direction: column; gap: 1px; line-height: 1.25; min-width: 0; text-align: left; }
+.trust-marquee .tm-chip .tm-name { color: #F4FBF7; font-size: 13.5px; font-weight: 800; letter-spacing: -.012em; }
+.trust-marquee .tm-chip .tm-sub {
+  display: inline-flex; align-items: center; gap: 4px;
+  color: rgba(226,242,235,.62); font-size: 10.5px; font-weight: 700; letter-spacing: .04em;
+}
+.trust-marquee .tm-chip .tm-region { color: #A7E7C8; font-weight: 800; }
+.trust-marquee .tm-chip .tm-kr { color: rgba(226,242,235,.72); font-weight: 600; letter-spacing: 0; }
 .trust-marquee .tm-chip-lead > a {
-  background: linear-gradient(90deg, rgba(167,231,200,.26), rgba(167,231,200,.10)); border-color: rgba(167,231,200,.55); color: #FFFFFF; font-weight: 800;
+  background: linear-gradient(90deg, rgba(167,231,200,.30), rgba(167,231,200,.10)); border-color: rgba(167,231,200,.60);
 }
-.trust-marquee .tm-chip-lead .tm-name { color: #FFFFFF; font-weight: 800; }
-.trust-marquee .tm-chip-lead .tm-region-lead {
-  background: rgba(167,231,200,.55); color: #FFFFFF; font-weight: 900;
+.trust-marquee .tm-chip-lead .tm-logo-lead {
+  background: linear-gradient(135deg, #A7E7C8, #34D399); color: #07301D; font-size: 15px; letter-spacing: -.02em; text-shadow: none;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.55), 0 4px 12px -3px rgba(0,0,0,.5);
 }
+.trust-marquee .tm-chip-lead .tm-name { color: #FFFFFF; font-weight: 900; }
+.trust-marquee .tm-chip-lead .tm-sub { color: rgba(255,255,255,.82); letter-spacing: .06em; }
 /* OS 애니메이션 줄이기/절전에서도 띠는 계속 흐른다(의도된 예외). */
 @media (prefers-reduced-motion: reduce) {
   .trust-marquee .tm-track {
-    animation: tm-scroll 240s linear infinite !important;
+    animation: tm-scroll 280s linear infinite !important;
     animation-name: tm-scroll !important;
-    animation-duration: 240s !important;
+    animation-duration: 280s !important;
     animation-timing-function: linear !important;
     animation-iteration-count: infinite !important;
   }
   .trust-marquee { overflow: hidden; }
 }
-@media (max-width: 640px) {
-  .trust-marquee .tm-chip > a { padding: 5px 12px 5px 6px; font-size: 12px; }
-  .trust-marquee .tm-chip .tm-region { padding: 3px 8px; font-size: 10px; }
+@media (max-width: 760px) {
+  .trust-marquee { padding: 12px 0 14px; }
+  .trust-marquee .tm-head { flex-direction: column; align-items: flex-start; gap: 8px; width: calc(100% - 32px); margin-bottom: 10px; }
+  .trust-marquee .tm-title { font-size: 14px; white-space: normal; }
+  .trust-marquee .tm-title-kr { display: block; margin-left: 0; }
+  .trust-marquee .tm-more { display: none; }
+  .trust-marquee .tm-chip > a { min-height: 46px; gap: 8px; padding: 6px 14px 6px 7px; border-radius: 13px; }
+  .trust-marquee .tm-logo { width: 32px; height: 32px; font-size: 13px; }
+  .trust-marquee .tm-chip .tm-name { font-size: 12.5px; }
+  .trust-marquee .tm-chip .tm-sub { font-size: 9.5px; }
+  .trust-marquee .tm-viewport::before, .trust-marquee .tm-viewport::after { width: 28px; }
 }
 /* 75C-MARQUEE END */
+
+/* ===== SMS-PC-MODAL START (2026-12-18) =====
+   PC 문자 예약 안내 팝업 (script.js 의 .sms-modal) */
+html.sms-modal-open, html.sms-modal-open body { overflow: hidden !important; }
+.sms-modal { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.sms-modal[hidden] { display: none !important; }
+.sms-modal-backdrop { position: absolute; inset: 0; background: rgba(8, 20, 16, .6); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.sms-modal-dialog { position: relative; box-sizing: border-box; width: min(560px, 100%); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); overflow-y: auto; margin: 0; padding: 30px 28px 22px; background: #fff; color: #07301D; border-radius: 24px; box-shadow: 0 32px 90px -24px rgba(0, 0, 0, .55); text-align: left; font-family: inherit; font-size: 15px; line-height: 1.6; animation: smsModalPop .18s ease-out; }
+.sms-modal-dialog *, .sms-modal-dialog *::before, .sms-modal-dialog *::after { box-sizing: border-box; }
+@keyframes smsModalPop { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+.sms-modal-x { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: rgba(15, 23, 42, .07); color: #07301D; font-size: 24px; font-weight: 500; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.sms-modal-x:hover { background: rgba(15, 23, 42, .14); }
+.sms-modal-eyebrow { margin: 0 0 8px; padding-right: 44px; font-size: 12.5px; font-weight: 800; letter-spacing: .04em; color: #1B7F5C; }
+.sms-modal-title { margin: 0 0 8px; padding-right: 34px; font-size: 22px; font-weight: 800; line-height: 1.32; color: #07301D; letter-spacing: -.01em; }
+.sms-modal-sub { margin: 0 0 16px; font-size: 14.5px; color: #5E6E66; line-height: 1.6; }
+.sms-modal-sub b { color: #0B462B; font-weight: 700; }
+.sms-modal-en { display: block; margin-top: 3px; font-size: .78em; font-weight: 600; color: #5E6E66; line-height: 1.45; letter-spacing: 0; }
+.sms-modal-to { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; padding: 12px 14px; background: #F0FAF5; border: 1px solid rgba(11,70,43,.14); border-radius: 14px; }
+.sms-modal-to-label { font-size: 12.5px; font-weight: 700; color: #5E6E66; }
+.sms-modal-tel { font-size: 20px; font-weight: 800; letter-spacing: .02em; color: #0B462B; line-height: 1.2; }
+.sms-modal-copytel { margin-left: auto; padding: 6px 12px; border: 1px solid #1B7F5C; border-radius: 999px; background: #fff; color: #0B462B; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; line-height: 1.3; }
+.sms-modal-copytel:hover { background: #F0FAF5; }
+.sms-modal-preview-box { margin: 0 0 14px; border: 1px dashed rgba(11,70,43,.24); border-radius: 14px; background: #FAFDFB; overflow: hidden; }
+.sms-modal-preview-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 14px; font-size: 12px; font-weight: 700; color: #5E6E66; background: #F0FAF5; border-bottom: 1px dashed rgba(11,70,43,.24); }
+.sms-modal-count { font-weight: 600; opacity: .8; white-space: nowrap; }
+.sms-modal-preview { margin: 0; padding: 12px 14px; max-height: 190px; overflow-y: auto; white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size: 13.5px; line-height: 1.65; color: #07301D; background: transparent; text-align: left; border: 0; }
+.sms-modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 10px; }
+.sms-modal-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 50px; padding: 12px 14px; border: 0; border-radius: 14px; font-family: inherit; font-size: 15px; font-weight: 800; line-height: 1.25; text-decoration: none; text-align: center; cursor: pointer; transition: transform .12s ease, filter .12s ease, background .12s ease; }
+.sms-modal-btn:hover { filter: brightness(.96); transform: translateY(-1px); }
+.sms-modal-btn:active { transform: none; }
+.sms-modal-copy { background: linear-gradient(135deg, #1B7F5C, #0B462B); color: #fff; box-shadow: 0 10px 22px -12px rgba(11, 70, 43, .55); }
+.sms-modal-copy.is-done { background: #14624A; color: #fff; }
+.sms-modal-kakao { background: #FEE500; color: #191600; }
+.sms-modal-status { margin: 0 0 6px; min-height: 20px; font-size: 13px; font-weight: 700; color: #0B462B; text-align: center; }
+.sms-modal-status:empty { display: none; }
+.sms-modal-note { margin: 8px 0 0; padding-top: 12px; border-top: 1px solid rgba(11,70,43,.14); font-size: 12.5px; line-height: 1.6; color: #5E6E66; }
+.sms-modal-dialog :focus-visible { outline: 3px solid #1B7F5C; outline-offset: 2px; }
+@media (max-width: 520px) {
+  .sms-modal { padding: 12px; }
+  .sms-modal-dialog { padding: 24px 18px 18px; border-radius: 20px; }
+  .sms-modal-title { font-size: 19px; }
+  .sms-modal-actions { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sms-modal-dialog { animation: none; }
+}
+/* ===== SMS-PC-MODAL END ===== */

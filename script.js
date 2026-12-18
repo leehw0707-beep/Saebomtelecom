@@ -1189,3 +1189,303 @@
 
   apply();
 })();
+
+/* ===== SMS-PC-MODAL START (2026-12-18) =====
+   PC 문자 예약 안내 팝업 — sms: 링크가 데스크톱 PC에서 무반응이 되지 않도록
+   - 모바일/태블릿(Android·iOS UA 또는 터치 + 좁은 화면): 기존처럼 sms: 링크로 문자 앱이 바로 열린다
+   - 데스크톱 PC: sms: 이동을 막고, 클릭한 링크의 body= 를 디코딩한 미리보기 + 복사 + 카톡 팝업을 띄운다
+   - document 위임 리스너라 자격진단 폼 등에서 동적으로 바뀐 href 도 클릭 시점 값 그대로 반영 */
+(function () {
+  'use strict';
+
+  if (window.SmsModal) return; // 중복 로드 방지
+
+  var KAKAO = 'https://pf.kakao.com/_DBGeX/chat';
+  var DEFAULT_TEL = '01077034456';
+  var DEFAULT_BODY = '[새봄통신 개통예약]\n이름:\n지역:\n방식(셀프/방문):\n통신망(KT/LG):';
+
+  var T = {
+    eyebrow: '📱 문자 예약 · PC 안내',
+    title: 'PC에서는 문자 앱이 바로 열리지 않아요',
+    sub: '아래 번호로 문자를 보내시거나, <b>문자 내용 복사</b> 후 카톡에 붙여넣어 주세요.',
+    toLabel: '받는 번호',
+    copyTel: '번호 복사',
+    copyTelDone: '복사됨',
+    preview: '문자 내용 미리보기',
+    copyBtn: '📋 문자 내용 복사',
+    copyBtnDone: '✅ 복사됐어요!',
+    kakaoBtn: '💬 카톡으로 바로 보내기',
+    note: '휴대폰에서는 문자 앱이 바로 열립니다. PC에서는 번호로 문자 보내시거나 카톡에 그대로 붙여넣어 주세요.',
+    copied: '복사됐어요! 카톡에 붙여넣기(Ctrl+V)로 그대로 보내실 수 있어요.',
+    copiedTel: '번호가 복사됐어요!',
+    copyFail: '복사가 안 됐어요. 미리보기 내용을 직접 선택해 복사해 주세요.',
+    kakaoCopied: '문자 내용도 복사했어요. 열린 카톡 창에 붙여넣기(Ctrl+V) 해 주세요.',
+    close: '닫기',
+    countUnit: '자'
+  };
+
+  /* 모바일/태블릿인가? (터치 + 좁은 화면, 또는 Android/iOS UA) */
+  function isMobileLike() {
+    var ua = navigator.userAgent || '';
+    var touch = (navigator.maxTouchPoints || 0) > 0;
+    var width = Math.min(window.innerWidth || 9999, (window.screen && window.screen.width) || 9999);
+    var uaMobile = /Android|iPhone|iPad|iPod|Windows Phone|IEMobile|Opera Mini|BlackBerry/i.test(ua) ||
+      (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1); // iPadOS 데스크톱 UA
+    return uaMobile || (touch && width <= 1024);
+  }
+
+  /* sms:01077034456?body=... → { tel, body } */
+  function parseSms(href) {
+    var rest = String(href || '').replace(/^\s*sms:\s*/i, '');
+    var q = rest.indexOf('?');
+    var num = q === -1 ? rest : rest.slice(0, q);
+    var query = q === -1 ? '' : rest.slice(q + 1);
+    var body = '';
+    if (query) {
+      var pairs = query.split('&');
+      for (var i = 0; i < pairs.length; i++) {
+        var eq = pairs[i].indexOf('=');
+        if (eq === -1) continue;
+        var key = pairs[i].slice(0, eq).toLowerCase();
+        if (key !== 'body' && key !== 'text') continue;
+        var raw = pairs[i].slice(eq + 1).replace(/\+/g, ' ');
+        try { body = decodeURIComponent(raw); } catch (e) { body = raw; }
+        break;
+      }
+    }
+    num = String(num || '').replace(/[^0-9+]/g, '');
+    if (!num) num = DEFAULT_TEL;
+    if (!body) body = DEFAULT_BODY;
+    return { tel: num, body: body };
+  }
+
+  function formatTel(tel) {
+    var d = String(tel || '').replace(/[^0-9]/g, '');
+    if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return String(tel || '');
+  }
+
+  var modal = null;
+  var el = {};
+  var current = { tel: DEFAULT_TEL, body: DEFAULT_BODY };
+  var lastFocus = null;
+  var copyTimer = null;
+  var telTimer = null;
+
+  function build() {
+    if (modal) return modal;
+    modal = document.createElement('div');
+    modal.className = 'sms-modal';
+    modal.id = 'smsModal';
+    modal.hidden = true;
+    modal.innerHTML =
+      '<div class="sms-modal-backdrop" data-sms-close></div>' +
+      '<div class="sms-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="smsModalTitle" aria-describedby="smsModalNote">' +
+        '<button type="button" class="sms-modal-x" data-sms-close aria-label="' + T.close + '">×</button>' +
+        '<p class="sms-modal-eyebrow">' + T.eyebrow + '</p>' +
+        '<h2 class="sms-modal-title" id="smsModalTitle">' + T.title + '</h2>' +
+        '<p class="sms-modal-sub">' + T.sub + '</p>' +
+        '<div class="sms-modal-to">' +
+          '<span class="sms-modal-to-label">' + T.toLabel + '</span>' +
+          '<strong class="sms-modal-tel" id="smsModalTel"></strong>' +
+          '<button type="button" class="sms-modal-copytel" id="smsModalCopyTel">' + T.copyTel + '</button>' +
+        '</div>' +
+        '<div class="sms-modal-preview-box">' +
+          '<div class="sms-modal-preview-head"><span>' + T.preview + '</span><span class="sms-modal-count" id="smsModalCount"></span></div>' +
+          '<pre class="sms-modal-preview" id="smsModalBody" tabindex="0"></pre>' +
+        '</div>' +
+        '<div class="sms-modal-actions">' +
+          '<button type="button" class="sms-modal-btn sms-modal-copy" id="smsModalCopy">' + T.copyBtn + '</button>' +
+          '<a class="sms-modal-btn sms-modal-kakao" id="smsModalKakao" href="' + KAKAO + '" target="_blank" rel="noopener">' + T.kakaoBtn + '</a>' +
+        '</div>' +
+        '<p class="sms-modal-status" id="smsModalStatus" role="status" aria-live="polite"></p>' +
+        '<p class="sms-modal-note" id="smsModalNote">' + T.note + '</p>' +
+      '</div>';
+    document.body.appendChild(modal);
+
+    el.dialog = modal.querySelector('.sms-modal-dialog');
+    el.tel = modal.querySelector('#smsModalTel');
+    el.copyTel = modal.querySelector('#smsModalCopyTel');
+    el.body = modal.querySelector('#smsModalBody');
+    el.count = modal.querySelector('#smsModalCount');
+    el.copy = modal.querySelector('#smsModalCopy');
+    el.kakao = modal.querySelector('#smsModalKakao');
+    el.status = modal.querySelector('#smsModalStatus');
+    el.x = modal.querySelector('.sms-modal-x');
+
+    modal.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('[data-sms-close]')) { closeModal(); return; }
+      if (t.closest('#smsModalCopy')) { doCopyBody(); return; }
+      if (t.closest('#smsModalCopyTel')) { doCopyTel(); return; }
+    });
+
+    /* 카톡을 열면서 본문도 클립보드에 넣어 바로 붙여넣기(Ctrl+V)만 하면 되게 */
+    el.kakao.addEventListener('click', function () {
+      copyText(current.body, function (ok) {
+        if (ok) setStatus(T.kakaoCopied);
+      });
+    });
+
+    return modal;
+  }
+
+  function setStatus(msg) {
+    if (el.status) el.status.textContent = msg || '';
+  }
+
+  function copyText(text, cb) {
+    var done = cb || function () {};
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-999px';
+      ta.style.left = '-999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e) {}
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+      } catch (e) {
+        fallback();
+      }
+    } else {
+      fallback();
+    }
+  }
+
+  function selectBody() {
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(el.body);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch (e) {}
+  }
+
+  function doCopyBody() {
+    copyText(current.body, function (ok) {
+      if (ok) {
+        setStatus(T.copied);
+        el.copy.textContent = T.copyBtnDone;
+        el.copy.classList.add('is-done');
+      } else {
+        setStatus(T.copyFail);
+        selectBody();
+      }
+      if (copyTimer) clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () {
+        el.copy.textContent = T.copyBtn;
+        el.copy.classList.remove('is-done');
+        if (el.status && el.status.textContent === T.copied) setStatus('');
+      }, 2200);
+    });
+  }
+
+  function doCopyTel() {
+    copyText(formatTel(current.tel), function (ok) {
+      setStatus(ok ? T.copiedTel : T.copyFail);
+      if (ok) {
+        el.copyTel.textContent = T.copyTelDone;
+        if (telTimer) clearTimeout(telTimer);
+        telTimer = setTimeout(function () { el.copyTel.textContent = T.copyTel; }, 1800);
+      }
+    });
+  }
+
+  function openModal(href, trigger) {
+    build();
+    var data = parseSms(href);
+    current = data;
+    lastFocus = trigger || document.activeElement;
+    el.tel.textContent = formatTel(data.tel);
+    el.body.textContent = data.body;
+    el.count.textContent = data.body.length + T.countUnit;
+    el.copy.textContent = T.copyBtn;
+    el.copy.classList.remove('is-done');
+    el.copyTel.textContent = T.copyTel;
+    setStatus('');
+    modal.hidden = false;
+    document.documentElement.classList.add('sms-modal-open');
+    try { if (el.x && el.x.focus) el.x.focus(); } catch (e) {}
+  }
+
+  function closeModal() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.documentElement.classList.remove('sms-modal-open');
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+    lastFocus = null;
+  }
+
+  function focusables() {
+    if (!el.dialog) return [];
+    var nodes = el.dialog.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])');
+    var out = [];
+    for (var i = 0; i < nodes.length; i++) {
+      if (!nodes[i].disabled && nodes[i].offsetParent !== null) out.push(nodes[i]);
+    }
+    return out;
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (!modal || modal.hidden) return;
+    var key = e.key || '';
+    if (key === 'Escape' || key === 'Esc' || e.keyCode === 27) {
+      e.preventDefault();
+      closeModal();
+      return;
+    }
+    if (key === 'Tab' || e.keyCode === 9) {
+      var list = focusables();
+      if (!list.length) return;
+      var first = list[0];
+      var last = list[list.length - 1];
+      var active = document.activeElement;
+      var inside = el.dialog.contains(active);
+      if (e.shiftKey && (active === first || !inside)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !inside)) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }, false);
+
+  /* 모든 sms: 링크에 일괄 적용 — document 위임 */
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (typeof e.button === 'number' && e.button !== 0) return;
+    var t = e.target;
+    var a = t && t.closest ? t.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.slice(0, 4).toLowerCase() !== 'sms:') return;
+    if (isMobileLike()) return; /* 모바일/태블릿은 기존처럼 문자 앱이 바로 열린다 */
+    e.preventDefault();
+    openModal(href, a);
+  }, false);
+
+  window.SmsModal = {
+    open: openModal,
+    close: closeModal,
+    parse: parseSms,
+    isMobileLike: isMobileLike
+  };
+})();
+/* ===== SMS-PC-MODAL END ===== */

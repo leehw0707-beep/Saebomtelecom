@@ -39,7 +39,7 @@ saebom-telecom-site/
 ├── robots.txt          # 전체 허용 + sitemap 위치
 ├── _redirects          # Cloudflare Pages용 — 규칙 없이 안내 주석만 (확장자 없는 clean URL은 Pages가 자동 서빙. 200 리라이트는 308 루프라 제거)
 ├── styles.css          # 디자인 시스템 (진한 초록 #0B462B · 민트 #1B7F5C · 크림 #F4FAF7)
-├── script.js           # 10초 개통 자가진단, 30초 준비물 점검, 자격진단 문자 생성(+요금제 프리필), 요금제 3단 필터, 오류 검색·탭, 방문센터 권역 필터·검색, 파트너 수입 시뮬레이터, 가이드 접수시간 표시, 복제 데모 입력 반영, 탭, 아코디언, 스크롤 리빌
+├── script.js           # 10초 개통 자가진단, 30초 준비물 점검, 자격진단 문자 생성(+요금제 프리필), 요금제 3단 필터, 오류 검색·탭, 방문센터 권역 필터·검색, 파트너 수입 시뮬레이터, 가이드 접수시간 표시, 복제 데모 입력 반영, 탭, 아코디언, 스크롤 리빌, PC 문자 예약 안내 팝업(SMS-PC-MODAL · sms: PC 대체 모달)
 ├── assets/
 │   ├── hero-usim.webp/png       # 히어로 이미지 (원본: saebom/post-01-thumb.png)
 │   ├── usim-compare.webp/png    # K망·L망 유심 비교 (원본: saebom/post-01-usim.png)
@@ -62,6 +62,15 @@ saebom-telecom-site/
 
 - 파트너 페이지의 문자 템플릿만 `[새봄통신 파트너 문의]` + `운영 채널`로 다릅니다.
 - 문자 문구를 바꾸려면 `script.js`의 `SMS_DEFAULT`와 각 HTML의 `href="sms:..."`를 함께 수정합니다(본문은 URL 인코딩).
+
+### PC에서 문자 버튼을 누르면 — 문자 예약 안내 팝업 (2026-12-18)
+
+`script.js` 끝 `SMS-PC-MODAL` 블록이 document 위임 클릭 리스너로 **모든 `sms:` 링크**(자격진단 폼 `#qpSend`·자가진단·거점·`/centers`·`/plans`·`/blog`·`404` 포함)를 한 번에 처리합니다.
+
+- **모바일/태블릿**(Android·iOS UA, 또는 터치 + 화면 폭 ≤1024px): 아무것도 가로채지 않고 기존처럼 `sms:` 링크로 문자 앱이 바로 열립니다.
+- **데스크톱 PC**(`sms:` 클릭 시): 기본 이동을 막고(`preventDefault`) 화면 가운데 팝업을 띄웁니다. 클릭 시점의 `href`를 읽어 `body=`를 디코딩한 **문자 내용 미리보기**, **받는 번호 `010-7703-4456`**(+ 번호 복사), **`📋 문자 내용 복사`**(`navigator.clipboard.writeText`, 실패 시 textarea 폴백 → `복사됐어요!`), **`💬 카톡으로 바로 보내기`**(`https://pf.kakao.com/_DBGeX/chat` 새 창 + 본문 자동 복사)를 제공합니다.
+- 닫기: `×` 버튼 · `ESC` · 배경 클릭. 열림 동안 배경 스크롤 잠금(`html.sms-modal-open`), Tab 포커스 트랩, 닫으면 원래 버튼으로 초점 복귀.
+- 스타일: `styles.css` 끝 `SMS-PC-MODAL` 블록. 검증: `saebom/verify-sms-pc-modal-2026-12-18.py`(정적 + 1280 데스크톱 / 390 모바일 / 터치 노트북 / reduced-motion).
 
 ## 10초 개통 자가진단 (`[data-diag]`)
 
@@ -278,14 +287,16 @@ GitHub `leehw0707-beep/Saebomtelecom` `main` 브랜치에 연결되어 있어 `g
 - **`refund.html`** — 선불 충전금은 **중도 해지 시 환불 없음(앤텔레콤 이용약관 제23조 5항)**, 예외(선→후불 승계/환불·번호이동 철회·과납·장애 일할), 잔액 소진 후 15일 수신 → 30일 정지 → 총 45일 직권해지, 직접 해지 시 30일 재개통 제한, KT망 일시정지(연 2회·90일·하루 146원·해제는 고객센터), 후불 일할·위약금, 유심 대금 분리, 문의 창구(새봄통신 카톡·문자 / 앤텔레콤 114·1899-7700).
 - **푸터 공통**: 모든 페이지 푸터 `.footer-bottom` 맨 위에 `새봄통신 | 앤텔레콤 정식 등록 온라인 판매점 · 문의 010-7703-4456` + `방문센터 75곳 · 이용약관 · 개인정보처리방침 · 환불규정` 링크. 사업자등록번호는 확인 전이라 넣지 않았습니다.
 
-## 신뢰 배지 띠 — 전국 75개 지점·협력센터 (2026-12-18 교체)
+## 히어로 아래 협력 네트워크 로고 띠 — 전국 75개 공식 개통센터 (2026-12-18 2차 업그레이드)
 
-`index.html` `</main>` 바로 뒤·푸터 앞의 `.trust-marquee` — `centers.html`의 앤텔레콤 공식 지점·협력센터 **75곳 전체**(서울 15 · 경기 16 · 인천 2 · 부산 7 · 대구 5 · 광주 1 · 대전 2 · 울산 1 · 경남 5 · 경북 4 · 전북 3 · 전남 2 · 충남 3 · 충북 3 · 강원 4 · 제주 2)가 `지역 태그 + 지점명` 칩으로 240초에 한 바퀴 흐릅니다(약 40px/s). 맨 앞에는 `75곳 · 전국 앤텔레콤 지점·협력센터` 안내 칩이 붙습니다.
+`index.html` **히어로(`section.hero`) 바로 아래**의 `.trust-marquee` (`<!-- HERO-PARTNER-BAND START -->`) — 개통마켓처럼 첫 화면에서 스크롤을 살짝만 내리면 바로 보이는 자리입니다. `centers.html`의 앤텔레콤 공식 지점·협력센터 **75곳 전체**(서울 15 · 경기 16 · 인천 2 · 부산 7 · 대구 5 · 광주 1 · 대전 2 · 울산 1 · 경남 5 · 경북 4 · 전북 3 · 전남 2 · 충남 3 · 충북 3 · 강원 4 · 제주 2)가 **로고 카드** 칩으로 280초에 한 바퀴 흐릅니다(약 43px/s · 트랙 폭 11,929px).
 
+- **띠 상단 한 줄 헤더**(`.tm-head`): `● NATIONWIDE PARTNER NETWORK` kicker + `전국 75개 공식 개통센터 실시간 연결` + `전국 75개 지점 보기 →`(`centers.html#list`) 링크. 760px 이하에서는 헤더가 세로로 쌓이고 링크는 숨김.
+- **지점 칩 = 로고 카드**(`.tm-chip > a`): 원형 모노그램 아바타(`.tm-logo` — 지점명 첫 글자, 권역 묶음 8색 `tm-r1`~`tm-r8`) + 지점명 + `지역 · 공식센터` 2줄(`.tm-sub`). 맨 앞에는 `75` 아바타의 선두 카드(`전국 앤텔레콤 공식센터 · ALL 75 CENTERS · 전국 연결`).
 - 목록을 **두 벌 복제**해 `translateX(-50%)`로 이음매 없이 돌립니다(두 번째 벌은 `aria-hidden`).
-- 각 칩은 `centers.html#list`로 연결됩니다.
-- 마우스를 올리면(`hover`·`focus-within`) 잠시 멈춥니다.
-- **OS 애니메이션 줄이기/절전(`prefers-reduced-motion: reduce`)에서도 계속 흐릅니다.** 사장님 지시로 자동재생을 우선한 의도된 예외이며, `styles.css`의 `75C-MARQUEE` 블록이 `.tm-track`에 `animation`·`animation-duration`을 `!important`로 다시 지정합니다(기존 `animation:none`·`overflow-x:auto` 예외는 삭제).
+- 각 카드는 `centers.html#list`로 연결되고 마우스를 올리면(`hover`·`focus-within`) 잠시 멈춥니다.
+- **OS 애니메이션 줄이기/절전(`prefers-reduced-motion: reduce`)에서도 계속 흐릅니다.** 사장님 지시로 자동재생을 우선한 의도된 예외이며, `styles.css`의 `75C-MARQUEE` 블록이 `.tm-track`에 `animation`·`animation-duration`을 `!important`로 다시 지정합니다.
+- 생성기: `saebom/build-hero-partner-band-2026-12-18.py`(재실행 안전). 이전 `build-75centers-marquee-2026-12-18.py`의 배치·마크업을 대체하므로 이전 스크립트는 재실행하지 않습니다.
 
 ## 안면인증 안내 영상 (`/guide/self-open` 04단계)
 
