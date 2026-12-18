@@ -13,3 +13,6 @@
 
 # CENTERS-2026-12-18 — 방문센터 75곳 개별 페이지(/centers/{slug}/) 추가. 목록 주소 /centers/ 는 /centers 로 정리
 /centers/ /centers 301
+
+# JEONJU-BUSAN-2026-12-18 — 전주·부산 지역 페이지 추가 (clean URL 자동 서빙)
+#   /jeonju → jeonju.html,  /busan  → busan.html
