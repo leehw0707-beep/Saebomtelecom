@@ -23,7 +23,7 @@ saebom-telecom-site/
 ├── terms.html          # 이용약관 — /terms 로 연결 (2026-12-18 추가)
 ├── privacy.html        # 개인정보처리방침(폼 서버 전송 없음 명시) — /privacy 로 연결 (2026-12-18 추가)
 ├── refund.html         # 환불·해지 안내 — /refund 로 연결 (2026-12-18 추가)
-├── partner.html        # 창업·제휴(대리점 창업) 안내 페이지 — Netlify에서 /partner 로 연결 (메뉴 라벨은 '창업·제휴')
+├── partner.html        # 창업·제휴(대리점 창업) 안내 페이지 — Cloudflare Pages에서 /partner 로 연결 (메뉴 라벨은 '창업·제휴')
 ├── guide/self-open.html # 실화면 13단계 셀프개통 가이드 — /guide/self-open 로 연결
 ├── guide/errors/index.html # 개통 실패 해결 20종(검색·분류 탭) — /guide/errors 로 연결 (2026-12-18 추가)
 ├── dealers/sample.html  # 파트너 복제 시스템 데모 — /dealers/sample 로 연결
@@ -37,7 +37,7 @@ saebom-telecom-site/
 │   └── post-01-convenience-usim.html  # 편의점 유심 셀프개통
 ├── sitemap.xml         # 24개 URL (홈·방문센터·약관 3종·요금제·파트너·거점 7·블로그 허브·글 6·가이드 2·복제 데모)
 ├── robots.txt          # 전체 허용 + sitemap 위치
-├── _redirects          # 거점·파트너 + /blog·/blog/<슬러그> + /plans·/guide/errors·/guide/self-open·/dealers/sample + /centers·/terms·/privacy·/refund → 200 리라이트
+├── _redirects          # Cloudflare Pages용 — 규칙 없이 안내 주석만 (확장자 없는 clean URL은 Pages가 자동 서빙. 200 리라이트는 308 루프라 제거)
 ├── styles.css          # 디자인 시스템 (진한 초록 #0B462B · 민트 #1B7F5C · 크림 #F4FAF7)
 ├── script.js           # 10초 개통 자가진단, 30초 준비물 점검, 자격진단 문자 생성(+요금제 프리필), 요금제 3단 필터, 오류 검색·탭, 방문센터 권역 필터·검색, 파트너 수입 시뮬레이터, 가이드 접수시간 표시, 복제 데모 입력 반영, 탭, 아코디언, 스크롤 리빌
 ├── assets/
@@ -144,7 +144,7 @@ saebom-telecom-site/
 > 정산율·프로모션·지급 시점은 **사업자 계약·본사 정책**에 따릅니다. 실제 율이 확인되면 위 기본값(`value`)을 바꾸거나 방문자가 슬라이더로 조정합니다. **수익 보장 문구를 넣지 마세요.** 상단 01 섹션의 116만 원·3축 구조와 수치는 건드리지 않았습니다.
 
 - 비용·지원 범위·수익 기준은 2026년 12월 기준이며, 수익 보장 없음이 명시돼 있습니다. 계약·제공 조건이 바뀌면 `partner.html`의 06 섹션과 FAQ, JSON-LD를 함께 갱신하세요.
-- Netlify에서는 `_redirects`의 200 rewrite로 `/partner`, `/partner/` 주소가 `partner.html`을 엽니다.
+- Cloudflare Pages에서는 `/partner`·`/partner/` 주소가 `partner.html`을 자동으로 엽니다(확장자 없는 HTML 자동 서빙).
 - 카톡 '창업 문의'는 기존 새봄모바일 채널(`https://pf.kakao.com/_DBGeX/chat`)과 같은 번호(`010-7703-4456`)를 사용합니다.
 
 ## 블로그 (/blog)
@@ -196,8 +196,12 @@ saebom-telecom-site/
 
 이미지는 모두 `./assets/...` 상대 경로를 사용하므로 어느 정적 호스팅에서도 그대로 동작합니다.
 
-1. **Netlify** — https://app.netlify.com/drop 에 폴더를 끌어다 놓으면 즉시 배포됩니다.
-2. **Cloudflare Pages** — 프로젝트 생성 후 이 폴더를 업로드(또는 Git 연결, 빌드 명령 없음, 출력 디렉터리 `/`).
+**현재 운영(2026-12-18~)**: **Cloudflare Pages** — https://saebomtelecom.pages.dev
+GitHub `leehw0707-beep/Saebomtelecom` `main` 브랜치에 연결되어 있어 `git push`하면 20~30초 뒤 자동 배포됩니다. (빌드 명령 없음 · 출력 디렉터리 `/` · `_redirects`는 안내 주석만 — `/paju` 같은 clean URL은 Pages가 자동 서빙, Netlify용 `200` 리라이트는 308 루프를 일으켜 제거)
+
+다른 정적 호스팅에 올릴 때:
+1. **Cloudflare Pages** — Git 저장소 연결(권장) 또는 대시보드에서 폴더 업로드.
+2. **Netlify** — https://app.netlify.com/drop 에 폴더를 끌어다 놓으면 즉시 배포됩니다(단, Netlify에서는 `_redirects`의 `200` 리라이트가 필요합니다).
 3. **GitHub Pages** — 저장소에 파일을 올리고 Settings → Pages에서 브랜치 루트를 지정합니다.
 
 도메인을 연결할 때는 `새봄통신.com`을 이 페이지로, 개통 신청은 기존 `n-telecom.co.kr/saebom`으로 연결하는 구성을 권장합니다.
@@ -210,8 +214,8 @@ saebom-telecom-site/
 | 비대면 개통 페이지 | https://www.n-telecom.co.kr/saebom |
 | 전체 요금제 | https://www.n-telecom.co.kr/saebom/view/plan/phone_plan.aspx |
 | 블로그 | https://blog.naver.com/saebomtelecom |
-| 블로그 허브 | https://saebomtelecom.netlify.app/blog |
-| 사이트맵 / 로봇 | https://saebomtelecom.netlify.app/sitemap.xml · /robots.txt |
+| 블로그 허브 | https://saebomtelecom.pages.dev/blog |
+| 사이트맵 / 로봇 | https://saebomtelecom.pages.dev/sitemap.xml · /robots.txt |
 
 ## 콘텐츠 기준 (2026-12-18 확인)
 
@@ -270,7 +274,7 @@ saebom-telecom-site/
 ## 약관·정책 3종 (`/terms` `/privacy` `/refund`, 2026-12-18 추가)
 
 - **`terms.html`** — 판매점과 앤텔레콤의 역할 구분 표(안내/접수 vs 심사·청구·해지), 안내의 기준·변경, 개통 조건(180일 3회선·엠세이퍼·접수 시간·유심 8,800원·미성년자 동의), 책임의 범위, 준거법. 시행일 2026-12-18.
-- **`privacy.html`** — **자격진단·10초 진단·복제 데모·방문센터 예약은 서버 전송·저장 없음**(브라우저에서 문자 본문만 생성), 쿠키·로컬 저장소 미사용, 문자·카톡 상담 시 처리 항목, 보유(목적 달성 시 파기, 이어지는 문의는 최대 1년)·제3자 제공(앤텔레콤)·위탁(카카오·문자·Netlify·jsDelivr)·자동 수집(호스팅 로그, CDN 글꼴, YouTube 영상)·보호책임자(이현우 010-7703-4456).
+- **`privacy.html`** — **자격진단·10초 진단·복제 데모·방문센터 예약은 서버 전송·저장 없음**(브라우저에서 문자 본문만 생성), 쿠키·로컬 저장소 미사용, 문자·카톡 상담 시 처리 항목, 보유(목적 달성 시 파기, 이어지는 문의는 최대 1년)·제3자 제공(앤텔레콤)·위탁(카카오·문자·Cloudflare Pages·jsDelivr)·자동 수집(호스팅 로그, CDN 글꼴, YouTube 영상)·보호책임자(이현우 010-7703-4456).
 - **`refund.html`** — 선불 충전금은 **중도 해지 시 환불 없음(앤텔레콤 이용약관 제23조 5항)**, 예외(선→후불 승계/환불·번호이동 철회·과납·장애 일할), 잔액 소진 후 15일 수신 → 30일 정지 → 총 45일 직권해지, 직접 해지 시 30일 재개통 제한, KT망 일시정지(연 2회·90일·하루 146원·해제는 고객센터), 후불 일할·위약금, 유심 대금 분리, 문의 창구(새봄통신 카톡·문자 / 앤텔레콤 114·1899-7700).
 - **푸터 공통**: 모든 페이지 푸터 `.footer-bottom` 맨 위에 `새봄통신 | 앤텔레콤 정식 등록 온라인 판매점 · 문의 010-7703-4456` + `방문센터 75곳 · 이용약관 · 개인정보처리방침 · 환불규정` 링크. 사업자등록번호는 확인 전이라 넣지 않았습니다.
 

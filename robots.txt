@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://saebomtelecom.netlify.app/sitemap.xml
+Sitemap: https://saebomtelecom.pages.dev/sitemap.xml
