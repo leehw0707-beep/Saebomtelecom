@@ -79,6 +79,11 @@
       <a href="blog.html">블로그</a>
       <a class="nav-partner" href="partner.html">창업·제휴</a>
     </nav>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기"
+            aria-expanded="false" aria-controls="mobileMenu">
+      <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+
 
     <div class="header-cta">
       <a class="btn btn-sms btn-sm nav-sms" href="sms:01077034456?body=%5B%EC%83%88%EB%B4%84%ED%86%B5%EC%8B%A0%20%EA%B0%9C%ED%86%B5%EC%98%88%EC%95%BD%5D%0A%EC%9D%B4%EB%A6%84%3A%0A%EC%A7%80%EC%97%AD%3A%0A%EB%B0%A9%EC%8B%9D%28%EC%85%80%ED%94%84%2F%EB%B0%A9%EB%AC%B8%29%3A%0A%ED%86%B5%EC%8B%A0%EB%A7%9D%28KT%2FLG%29%3A">📱 문자 예약</a>
@@ -86,6 +91,27 @@
         <svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.4-9.4 7.6 0 2.7 1.7 5 4.2 6.4l-1 3.3c-.1.3.2.6.5.4l3.9-2.4c.6.1 1.2.1 1.8.1 5.2 0 9.4-3.4 9.4-7.8S17.2 3.2 12 3.2z" fill="currentColor"/></svg>
         카톡 상담
       </a>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <div class="wrap mobile-menu-inner">
+      <p class="mm-title">메뉴</p>
+      <nav class="mm-nav" aria-label="모바일 메뉴">
+        <a href="centers.html">방문센터</a>
+        <a href="plans.html">요금제</a>
+        <a href="index.html#qualify">개통 자격진단</a>
+        <a href="guide/self-open.html">셀프개통</a>
+        <a href="guide/errors/">오류해결</a>
+        <a href="index.html#regions">주요 지역</a>
+        <a href="blog.html">블로그</a>
+        <a class="nav-partner" href="partner.html">창업·제휴</a>
+      </nav>
+      <div class="mm-cta">
+        <a class="btn btn-sms" href="sms:01077034456?body=%5B%EC%83%88%EB%B4%84%ED%86%B5%EC%8B%A0%20%EA%B0%9C%ED%86%B5%EC%98%88%EC%95%BD%5D%0A%EC%9D%B4%EB%A6%84%3A%0A%EC%A7%80%EC%97%AD%3A%0A%EB%B0%A9%EC%8B%9D%28%EC%85%80%ED%94%84%2F%EB%B0%A9%EB%AC%B8%29%3A%0A%ED%86%B5%EC%8B%A0%EB%A7%9D%28KT%2FLG%29%3A">📱 문자 예약</a>
+        <a class="btn btn-primary" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">💬 카톡 상담</a>
+      </div>
+      <p class="mm-note">신규 <b>08:00~21:50</b> · 번호이동 <b>월~토 10:00~19:50</b><br />문자·카톡은 24시간 접수, 답변은 확인 순서대로</p>
     </div>
   </div>
 </header>
@@ -382,7 +408,7 @@
           <li>약정·위약금 <b>0원</b></li>
         </ul>
         <p class="bn-note">LG망은 30일을 다 채워 잔액이 0인 상태에서 올리세요(남은 잔액 소멸 방지). KT망은 일할 계산됩니다. 변경 전에 카톡으로 확인해 드려요.</p>
-        <a class="bn-cta" href="plans.html">요금제 21종 보기</a>
+        <a class="bn-cta" href="plans.html">상담 추천 요금제 21종 보기</a>
       </article>
 
       <article class="bn-card" id="refer-friend">
@@ -664,6 +690,14 @@
           <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M12 8.2v5M12 16.2v.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
           이름·지역은 비워도 됩니다. 나머지 항목만 골라도 상담은 충분합니다.
         </p>
+              <div class="qf-consent" id="qfConsentBox">
+          <label class="qf-consent-check" for="qfConsent">
+            <input type="checkbox" id="qfConsent" name="qfConsent" />
+            <span class="qf-consent-text"><b>개인정보 수집·이용 안내 확인</b> <em>(입력 내용은 서버에 저장되지 않고 문자·카톡 접수용으로만 쓰입니다)</em></span>
+          </label>
+          <a class="qf-consent-link" href="privacy.html" target="_blank" rel="noopener">개인정보처리방침 보기 →</a>
+          <p class="qf-consent-msg" id="qfConsentMsg" role="alert" hidden>개인정보 수집·이용 안내에 체크해 주세요. 체크하면 문자 접수와 카톡 복사가 열려요.</p>
+        </div>
       </form>
 
       <aside class="qualify-side">
@@ -833,7 +867,7 @@
     <div class="section-head">
       <p class="eyebrow">RATE PLANS</p>
       <h2>상담에서 가장 많이 고르는 요금제</h2>
-      <p class="section-sub">앤텔레콤 인증 온라인 판매점 페이지에서 <strong>2026년 12월 12일 확인한 요금제</strong> 중 상담에서 자주 선택하는 상품을 정리했습니다. <a href="plans.html"><b>21종 전체를 필터로 비교</b></a>하거나 공식 페이지에서 전체 목록을 확인할 수 있습니다.</p>
+      <p class="section-sub">앤텔레콤 인증 온라인 판매점 페이지에서 <strong>2026년 12월 12일 확인한 요금제</strong> 중 상담에서 자주 선택하는 상품을 정리했습니다. <a href="plans.html"><b>상담 추천 21종을 필터로 비교</b></a>하거나 공식 페이지에서 전체 78종 목록을 확인할 수 있습니다.</p>
     </div>
 
     <div class="tabs-wrap">
@@ -1104,8 +1138,8 @@
     </div>
 
     <div class="plan-foot">
-      <p>* 2026년 12월 12일 <a href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">앤텔레콤 인증 온라인 판매점(새봄통신)</a> 페이지에서 확인한 K망 63종·L망 15종 중 일부입니다. 요금·제공량·프로모션은 가입 시점과 심사 결과에 따라 달라질 수 있으므로, 접수 전에 공식 페이지에서 다시 확인해 주세요.</p>
-      <a class="btn btn-primary" href="plans.html">요금제 21종 · 필터로 찾기 <span aria-hidden="true">→</span></a>
+      <p>* 2026년 12월 12일 <a href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">앤텔레콤 인증 온라인 판매점(새봄통신)</a> 페이지에서 확인한 전체 78종(K망 63종·L망 15종) 중 상담 추천 21종입니다. 요금·제공량·프로모션은 가입 시점과 심사 결과에 따라 달라질 수 있으므로, 접수 전에 공식 페이지에서 다시 확인해 주세요.</p>
+      <a class="btn btn-primary" href="plans.html">상담 추천 21종 · 필터로 찾기 <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -1413,7 +1447,7 @@
         <li><a href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">카카오톡 1:1 상담 <span class="tiny">(새봄모바일)</span></a></li>
         <li><a href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">비대면 개통 페이지</a></li>
         <li><a href="sms:01077034456?body=%5B%EC%83%88%EB%B4%84%ED%86%B5%EC%8B%A0%20%EA%B0%9C%ED%86%B5%EC%98%88%EC%95%BD%5D%0A%EC%9D%B4%EB%A6%84%3A%0A%EC%A7%80%EC%97%AD%3A%0A%EB%B0%A9%EC%8B%9D%28%EC%85%80%ED%94%84%2F%EB%B0%A9%EB%AC%B8%29%3A%0A%ED%86%B5%EC%8B%A0%EB%A7%9D%28KT%2FLG%29%3A">📱 문자 10초 예약</a></li>
-        <li><a href="plans.html">요금제 21종 전체 보기</a></li>
+        <li><a href="plans.html">상담 추천 요금제 21종 보기</a></li>
         <li><a href="guide/errors/">개통 오류 해결 20종</a></li>
         <li><a href="index.html#usim">유심 가이드</a></li>
         <li><a href="index.html#faq">자주 묻는 질문</a></li>

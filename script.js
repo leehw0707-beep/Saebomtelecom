@@ -580,8 +580,43 @@
     window.setTimeout(function () { copyEl.textContent = COPY_LABEL; }, 2200);
   }
 
+
+  /* ---- 개인정보 수집·이용 안내 동의 (2026-12-18) ---- */
+  var consentEl = document.getElementById('qfConsent');
+  var consentBox = document.getElementById('qfConsentBox');
+  var consentMsg = document.getElementById('qfConsentMsg');
+
+  function ensureConsent() {
+    if (!consentEl) return true;
+    if (consentEl.checked) return true;
+    if (consentMsg) consentMsg.hidden = false;
+    if (consentBox) {
+      consentBox.classList.add('is-warn');
+      if (consentBox.scrollIntoView) {
+        try { consentBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      }
+    }
+    try { consentEl.focus({ preventScroll: true }); } catch (e) { consentEl.focus(); }
+    return false;
+  }
+
+  if (consentEl) {
+    consentEl.addEventListener('change', function () {
+      if (consentEl.checked) {
+        if (consentMsg) consentMsg.hidden = true;
+        if (consentBox) consentBox.classList.remove('is-warn');
+      }
+    });
+  }
+  if (sendEl) {
+    sendEl.addEventListener('click', function (e) {
+      if (!ensureConsent()) e.preventDefault();
+    });
+  }
+
   if (copyEl) {
-    copyEl.addEventListener('click', function () {
+    copyEl.addEventListener('click', function (e) {
+      if (!ensureConsent()) { e.preventDefault(); return; }
       var text = bodyEl ? bodyEl.textContent : buildText();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () {
@@ -599,6 +634,8 @@
     resetEl.addEventListener('click', function () {
       form.reset();
       update();
+      if (consentMsg) consentMsg.hidden = true;
+      if (consentBox) consentBox.classList.remove('is-warn');
       if (nameEl) nameEl.focus();
     });
   }
@@ -1489,3 +1526,80 @@
   };
 })();
 /* ===== SMS-PC-MODAL END ===== */
+
+
+/* ===== MOBILE MENU START (2026-12-18) — 햄버거 드로어 (≤1080px) ===== */
+(function () {
+  'use strict';
+  var toggle = document.getElementById('navToggle');
+  var menu = document.getElementById('mobileMenu');
+  if (!toggle || !menu) return;
+
+  var body = document.body;
+  var backdrop = null;
+
+  function ensureBackdrop() {
+    if (backdrop) return backdrop;
+    backdrop = document.createElement('div');
+    backdrop.className = 'mm-backdrop';
+    backdrop.hidden = true;
+    body.appendChild(backdrop);
+    backdrop.addEventListener('click', function () { close(false); });
+    return backdrop;
+  }
+
+  function isOpen() {
+    return toggle.getAttribute('aria-expanded') === 'true';
+  }
+
+  function open() {
+    menu.hidden = false;
+    menu.classList.add('is-open');
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-label', '메뉴 닫기');
+    body.classList.add('menu-open');
+    ensureBackdrop().hidden = false;
+  }
+
+  function close(returnFocus) {
+    if (!isOpen()) return;
+    menu.classList.remove('is-open');
+    menu.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', '메뉴 열기');
+    body.classList.remove('menu-open');
+    if (backdrop) backdrop.hidden = true;
+    if (returnFocus) toggle.focus();
+  }
+
+  toggle.addEventListener('click', function () {
+    if (isOpen()) close(false);
+    else open();
+  });
+
+  menu.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a') : null;
+    if (a) close(false);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen()) close(true);
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!isOpen()) return;
+    if (menu.contains(e.target) || toggle.contains(e.target)) return;
+    close(false);
+  });
+
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    if (resizeTimer) window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(function () {
+      if (window.innerWidth > 1080) close(false);
+    }, 120);
+  });
+
+  window.SaebomMobileMenu = { open: open, close: close, isOpen: isOpen };
+})();
+/* ===== MOBILE MENU END ===== */
