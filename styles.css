@@ -4102,7 +4102,11 @@ section[id], span[id] { scroll-margin-top: var(--scroll-offset); }
 .tm-track {
   display: flex; align-items: center;
   width: max-content;
-  animation: tm-scroll 46s linear infinite;
+  animation: tm-scroll 240s linear infinite !important;
+  animation-duration: 240s !important;
+  animation-name: tm-scroll !important;
+  animation-iteration-count: infinite !important;
+  animation-timing-function: linear !important;
   will-change: transform;
 }
 .trust-marquee:hover .tm-track,
@@ -4121,10 +4125,7 @@ section[id], span[id] { scroll-margin-top: var(--scroll-offset); }
 }
 .tm-group:first-child .tm-item:first-child::before { margin-left: 26px; }
 @keyframes tm-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) {
-  .tm-track { animation: none; }
-  .trust-marquee { overflow-x: auto; }
-}
+/* OS 애니메이션 줄이기에서도 롤링 띠는 계속 흐르도록 예외 처리(2026-12-18) */
 
 /* ---------- index 히어로 제목(3줄 유지) ---------- */
 .hero h1.hero-title { font-size: clamp(2rem, 4.7vw, 3.5rem); letter-spacing: -0.052em; }
@@ -4434,3 +4435,57 @@ section[id], span[id] { scroll-margin-top: var(--scroll-offset); }
   .bn-event-banner img { border-radius: 12px; box-shadow: 0 10px 24px rgba(8, 34, 26, .20); }
 }
 /* YEAR-END-WIDE-BANNER-2026-12-18 END */
+
+/* ===== 2026-12-18: 전국 75개 지점·협력센터 롤링 띠 (75C-MARQUEE START) ===== */
+.trust-marquee .tm-track {
+  animation: tm-scroll 240s linear infinite !important;
+  animation-name: tm-scroll !important;
+  animation-duration: 240s !important;
+  animation-timing-function: linear !important;
+  animation-iteration-count: infinite !important;
+  animation-play-state: running;
+  will-change: transform;
+}
+.trust-marquee .tm-group {
+  display: flex; align-items: center; flex: 0 0 auto;
+  margin: 0; padding: 0; list-style: none;
+}
+.trust-marquee .tm-chip { flex: 0 0 auto; margin: 0 3px; list-style: none; }
+.trust-marquee .tm-chip > a {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px 6px 7px; border-radius: 999px;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(167,231,200,.24);
+  color: rgba(238,249,243,.94); font-size: 12.5px; font-weight: 600; letter-spacing: -.012em;
+  white-space: nowrap; text-decoration: none;
+  transition: background .18s ease, border-color .18s ease;
+}
+.trust-marquee .tm-chip > a:hover { background: rgba(167,231,200,.18); border-color: #A7E7C8; }
+.trust-marquee .tm-chip .tm-region {
+  display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+  background: rgba(167,231,200,.16); color: #A7E7C8;
+  font-size: 10.5px; font-weight: 800; letter-spacing: .02em; line-height: 1.35;
+}
+.trust-marquee .tm-chip .tm-name { color: #F2FBF6; }
+.trust-marquee .tm-chip-lead > a {
+  background: linear-gradient(90deg, rgba(167,231,200,.26), rgba(167,231,200,.10)); border-color: rgba(167,231,200,.55); color: #FFFFFF; font-weight: 800;
+}
+.trust-marquee .tm-chip-lead .tm-name { color: #FFFFFF; font-weight: 800; }
+.trust-marquee .tm-chip-lead .tm-region-lead {
+  background: rgba(167,231,200,.55); color: #FFFFFF; font-weight: 900;
+}
+/* OS 애니메이션 줄이기/절전에서도 띠는 계속 흐른다(의도된 예외). */
+@media (prefers-reduced-motion: reduce) {
+  .trust-marquee .tm-track {
+    animation: tm-scroll 240s linear infinite !important;
+    animation-name: tm-scroll !important;
+    animation-duration: 240s !important;
+    animation-timing-function: linear !important;
+    animation-iteration-count: infinite !important;
+  }
+  .trust-marquee { overflow: hidden; }
+}
+@media (max-width: 640px) {
+  .trust-marquee .tm-chip > a { padding: 5px 12px 5px 6px; font-size: 12px; }
+  .trust-marquee .tm-chip .tm-region { padding: 3px 8px; font-size: 10px; }
+}
+/* 75C-MARQUEE END */
