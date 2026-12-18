@@ -4909,3 +4909,7 @@ body.menu-open { overflow: hidden; }
 .eb-actions .btn-outline.eb-btn { color: #fff; border-color: rgba(255,255,255,.5); background: transparent; }
 .eb-actions .btn-outline.eb-btn:hover { background: rgba(255,255,255,.12); border-color: #fff; }
 /* ==== GUIDES42-2026-12-18 END ==== */
+
+
+/* JB9-2026-12-18 */
+@media (min-width: 1100px) { .region-grid.region-grid-9 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
