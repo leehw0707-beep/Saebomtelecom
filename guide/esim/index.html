@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>eSIM 셀프개통 가이드 — L망(LG U+) 선불·후불 | 새봄통신</title>
+<meta name="description" content="eSIM 셀프개통 방법을 정리했습니다. 현재 eSIM은 L망(LG U+) 선불·후불만 개통됩니다(K망 미지원). 만 19세 이상 내국인·본인 명의 번호 보유자만 가능하며, 모델번호+일련번호(OMD)·발급비 2,750원, *#06# EID 확인법, 1폰 2번호 활용, 주의사항까지. 최종 수정 2026-12-18." />
+<meta name="theme-color" content="#0B462B" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://saebomtelecom.pages.dev/guide/esim/" />
+<meta name="naver-site-verification" content="ba8b66cd0b44ebe143015fb3717b16be2dc4415a" />
+<meta name="naver-site-verification" content="8e66e52285d52e3f5fe9b3eb41cd9e8edee7f299" />
+<meta name="google-site-verification" content="93lSqKahSKAftzVvS9qh0cc-LTsHopldof3S3ZnzXws" />
+<meta name="google-site-verification" content="DeJWRx2lU-KcfSn7Wek-RWPlHYSOkKoIqjcBaaKwg4k" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="eSIM 셀프개통 가이드 — L망(LG U+) 선불·후불 | 새봄통신" />
+<meta property="og:description" content="유심 vs eSIM 비교, L망(LG U+) 선불·후불(모델번호·OMD·2,750원), 만 19세 이상 내국인·본인 명의만, 1폰 2번호 활용, *#06# 확인법." />
+<meta property="og:url" content="https://saebomtelecom.pages.dev/guide/esim/" />
+<meta property="og:site_name" content="새봄통신" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B462B'/%3E%3Cpath d='M32 47V29' stroke='%23A7E7C8' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 31c0-8 5.6-13 14-13 0 8-5.6 13-14 13z' fill='%23A7E7C8'/%3E%3Cpath d='M32 38c-7.4 0-12-4.4-12-11 7.4 0 12 4.4 12 11z' fill='%231B7F5C'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="../../styles.css" />
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "새봄통신",
+      "item": "https://saebomtelecom.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "개통 가이드",
+      "item": "https://saebomtelecom.pages.dev/guide/self-open"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "eSIM 셀프개통",
+      "item": "https://saebomtelecom.pages.dev/guide/esim/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "eSIM 개통 후 삭제하면 자동으로 해지되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. eSIM을 삭제하는 것만으로는 요금제가 해지되지 않습니다. 해지는 고객센터에 따로 신청해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "eSIM으로 교통카드를 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "eSIM은 NFC 기능을 지원하지 않아 교통카드를 쓸 수 없습니다. NFC 유심을 함께 쓰거나 삼성페이 교통카드를 추가하면 사용할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "휴대폰을 분실·파손하거나 eSIM을 삭제하면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "eSIM을 재발급해야 합니다. 재발급 비용 2,750원이 청구됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "유심으로 통화 중일 때 eSIM으로 걸려오는 전화를 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "하나의 SIM을 사용 중일 때에는 다른 SIM으로 걸려오는 전화를 받을 수 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wi-Fi 없이 eSIM 개통이 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "eSIM을 다운로드할 때 데이터 사용이 가능해야 하므로, 가급적 Wi-Fi 환경에서 신청한 뒤 설치하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "타인 명의 번호나 타인 명의 유심으로도 eSIM을 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "불가합니다. eSIM은 본인 명의 번호가 있어야 개통되고, 타인 명의 회선·타인 명의 유심 혼용으로는 개통할 수 없습니다. eSIM 사용 중 타인 명의 유심을 넣으면 명의 불일치로 일시정지되고 정지 비용이 청구됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기기를 바꾸면 eSIM은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "새 기기에서 eSIM을 재발급해야 합니다. 재발급 비용 2,750원이 부과되며, 기존 기기의 eSIM 정보는 삭제하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "eSIM은 누가 개통할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "만 19세 이상 내국인이면서 본인 명의 번호가 있는 분만 가능합니다. 미성년자·법인·외국인(여권)은 안 되고, 타인 명의 회선이나 타인 명의 유심 혼용으로도 개통할 수 없습니다. 망은 현재 L망(LG U+) 선불·후불만 지원합니다(K망 미지원)."
+      }
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="새봄통신 홈으로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="25" height="25" fill="none">
+          <path d="M16.6 27c-.5-7.6 3.2-13.2 9.4-14 .9 8.2-3.2 13.6-9.4 14z" fill="currentColor"/>
+          <path d="M15.4 27c.5-6.4-2.7-11.2-8.4-11.9-.8 7 2.7 11.6 8.4 11.9z" fill="currentColor" opacity=".5"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>새봄통신</strong>
+        <em>새로운 연결, 새로운 시작</em>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../../centers.html">방문센터</a>
+      <a href="../../plans.html">요금제</a>
+      <a href="../../index.html#qualify">개통 자격진단</a>
+      <a href="../../guide/self-open.html">셀프개통</a>
+      <a href="../../guide/errors/">오류해결</a>
+      <a href="../../index.html#regions">주요 지역</a>
+      <a href="../../blog.html">블로그</a>
+      <a class="nav-partner" href="../../partner.html">창업·제휴</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기"
+            aria-expanded="false" aria-controls="mobileMenu">
+      <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+
+
+    <div class="header-cta">
+      <a class="btn btn-sms btn-sm nav-sms" href="sms:01077034456?body=%5B%EC%83%88%EB%B4%84%ED%86%B5%EC%8B%A0%20%EA%B0%9C%ED%86%B5%EC%98%88%EC%95%BD%5D%0A%EC%9D%B4%EB%A6%84%3A%0A%EC%A7%80%EC%97%AD%3A%0A%EB%B0%A9%EC%8B%9D%28%EC%85%80%ED%94%84%2F%EB%B0%A9%EB%AC%B8%29%3A%0A%ED%86%B5%EC%8B%A0%EB%A7%9D%28KT%2FLG%29%3A">📱 문자 예약</a>
+      <a class="btn btn-primary btn-sm js-kakao" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.4-9.4 7.6 0 2.7 1.7 5 4.2 6.4l-1 3.3c-.1.3.2.6.5.4l3.9-2.4c.6.1 1.2.1 1.8.1 5.2 0 9.4-3.4 9.4-7.8S17.2 3.2 12 3.2z" fill="currentColor"/></svg>
+        카톡 상담
+      </a>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <div class="wrap mobile-menu-inner">
+      <p class="mm-title">메뉴</p>
+      <nav class="mm-nav" aria-label="모바일 메뉴">
+        <a href="../../centers.html">방문센터</a>
+        <a href="../../plans.html">요금제</a>
+        <a href="../../index.html#qualify">개통 자격진단</a>
+        <a href="../../guide/self-open.html">셀프개통</a>
+        <a href="../../guide/errors/">오류해결</a>
+        <a href="../../index.html#regions">주요 지역</a>
+        <a href="../../blog.html">블로그</a>
+        <a class="nav-partner" href="../../partner.html">창업·제휴</a>
+      </nav>
+      <div class="mm-cta">
+        <a class="btn btn-sms" href="sms:01077034456?body=%5B%EC%83%88%EB%B4%84%ED%86%B5%EC%8B%A0%20%EA%B0%9C%ED%86%B5%EC%98%88%EC%95%BD%5D%0A%EC%9D%B4%EB%A6%84%3A%0A%EC%A7%80%EC%97%AD%3A%0A%EB%B0%A9%EC%8B%9D%28%EC%85%80%ED%94%84%2F%EB%B0%A9%EB%AC%B8%29%3A%0A%ED%86%B5%EC%8B%A0%EB%A7%9D%28KT%2FLG%29%3A">📱 문자 예약</a>
+        <a class="btn btn-primary" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">💬 카톡 상담</a>
+      </div>
+      <p class="mm-note">신규 <b>08:00~21:50</b> · 번호이동 <b>월~토 10:00~19:50</b><br />문자·카톡은 24시간 접수, 답변은 확인 순서대로</p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<section class="hero pl-hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <nav class="crumbs" aria-label="현재 위치">
+        <ol>
+          <li><a href="../../index.html">새봄통신</a></li>
+          <li><a href="../self-open.html">개통 가이드</a></li>
+          <li><span aria-current="page">eSIM 셀프개통</span></li>
+        </ol>
+      </nav>
+
+      <p class="eyebrow" style="margin-top:18px">
+        <span class="dot" aria-hidden="true"></span>
+        eSIM · SELF OPEN
+      </p>
+      <h1>
+        eSIM 셀프개통,<br /><span class="hl">L망(LG U+)</span> 선불·후불
+      </h1>
+      <p class="hero-sub">
+        실물 유심 없이 QR로 설치하는 eSIM. 현재 <strong>L망(LG U+) 선불·후불만</strong> 개통됩니다(K망 미지원). <strong>만 19세 이상 내국인</strong>·<strong>본인 명의 번호 보유자</strong>만 할 수 있습니다.
+      </p>
+
+      <p class="gmeta"><span>최종 수정일 2026-12-18</span><span>앤텔레콤 공식 안내 기준</span></p>
+
+      <ul class="badge-row" aria-label="가이드 요약">
+        <li class="badge">L망(LG U+)만</li><li class="badge">만 19세 이상 내국인</li><li class="badge">본인 명의만</li><li class="badge">발급비 2,750원</li>
+      </ul>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">⚡ 상담 없이 바로 eSIM 셀프개통 시작하기</a>
+        <a class="btn btn-sms btn-lg" href="sms:01077034456?body=%5B%EC%83%88%EB%B4%84%ED%86%B5%EC%8B%A0%20%EA%B0%9C%ED%86%B5%EC%98%88%EC%95%BD%5D%0A%EC%9D%B4%EB%A6%84%3A%0A%EC%A7%80%EC%97%AD%3A%0A%EB%B0%A9%EC%8B%9D%28%EC%85%80%ED%94%84%2F%EB%B0%A9%EB%AC%B8%29%3A%0A%ED%86%B5%EC%8B%A0%EB%A7%9D%28KT%2FLG%29%3A">📱 문자 10초 예약</a>
+        <a class="btn btn-outline btn-lg" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">💬 카톡 문의</a>
+      </div>
+      <p class="hero-note">접수 전 카톡·문자로 단말기 및 현재 망 지원 여부를 먼저 확인해 드립니다.</p>
+    </div>
+
+    <div class="hero-visual">
+      <div class="p-card">
+        <div class="p-card-head">
+          <span class="p-card-tag">eSIM 한눈에</span>
+          <span class="live-dot">L망만</span>
+        </div>
+        <p class="p-card-title">되는 망은 L망(LG U+) 하나</p>
+        <ul class="p-list">
+          <li><span>망</span><strong>L망(LG U+)만 · 선불·후불</strong></li>
+          <li><span>대상</span><strong>만 19세 내국인·본인 명의</strong></li>
+          <li><span>비용</span><strong>발급비 2,750원</strong></li>
+        </ul>
+        <p class="p-card-note">K망(KT) eSIM은 개통되지 않습니다. eSIM을 삭제해도 해지가 아닙니다 — 해지는 고객센터에 따로 신청하세요.</p>
+        <a class="p-card-cta" href="#compare">유심 vs eSIM 비교 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap gd-notice gd-notice-top" role="note"><p><b>접수 전 꼭 확인해 주세요.</b> 카톡·문자로 단말기 및 현재 망 지원 여부를 먼저 확인해 드립니다. 지원되지 않는 기기는 개통이 안 되거나 재발급 비용이 생길 수 있으니, 시작 전에 기종과 망을 알려 주세요.</p></div>
+
+<section class="section-gconclusion">
+  <div class="wrap">
+    <div class="gconclusion">
+      <p class="gc-kicker">결론부터</p>
+      <ol class="gc-list">
+        <li>eSIM은 <b>L망(LG U+) 선불·후불만</b> 개통됩니다. <b>K망(KT) eSIM은 미지원</b>입니다. <b>만 19세 이상 내국인</b>·<b>본인 명의 번호 보유자</b>만 가능하고, 미성년자·법인·외국인(여권)·타인 명의는 안 됩니다.</li>
+        <li><b>L망</b>은 선불·후불 모두 되고, <b>모델번호+일련번호(OMD)</b>를 넣으며 <b>발급비 2,750원</b>이 있습니다.</li>
+        <li><b>*#06#</b>으로 EID를 먼저 확인하세요. <b>eSIM을 삭제해도 해지가 아닙니다</b> — 해지는 고객센터에 따로 신청해야 합니다.</li>
+      </ol>
+      <div class="gc-actions">
+        <a class="btn btn-primary" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">카톡으로 물어보기</a>
+        <a class="btn btn-outline" href="../self-open.html">셀프개통 13단계</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="sg-toc-wrap" aria-label="바로가기">
+  <div class="wrap">
+    <div class="sg-toc">
+      <a href="#start"><b>01</b>혼자 5분 4단계</a>
+      <a href="#uses"><b>02</b>1폰 2번호 활용</a>
+      <a href="#compare"><b>03</b>유심 vs eSIM</a>
+      <a href="#network"><b>04</b>지원 망(L망만)</a>
+      <a href="#eligible"><b>05</b>가능 여부·기종</a>
+      <a href="#check"><b>06</b>*#06# 확인법</a>
+      <a href="#lnet"><b>07</b>L망 절차</a>
+      <a href="#install"><b>08</b>설치 방법</a>
+      <a href="#caution"><b>09</b>주의사항</a>
+      <a href="#faq"><b>10</b>자주 묻는 질문</a>
+    </div>
+  </div>
+</nav>
+
+<section class="section" id="start">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">ONE-STOP · 5 MIN</p>
+      <h2>상담 없이 혼자, 5분 완주 4단계</h2>
+      <p class="section-sub">질문 없이 이 네 단계만 따라 누르면 개통이 끝납니다. 시작 전에 아래 필수 조건 4가지만 확인하세요.</p>
+    </div>
+      <div class="esim-check">
+        <p class="esim-check-title"><span aria-hidden="true">✔</span> 개통 전 필수 조건 체크</p>
+        <ul>
+        <li><span class="esim-ck" aria-hidden="true">✓</span><div><b>1. L망(LG U+)만 가능</b><p>현재 eSIM은 <b>L망(LG U+) 선불·후불만</b> 개통됩니다. <b>K망(KT) eSIM은 개통되지 않습니다</b>.</p></div></li>
+        <li><span class="esim-ck" aria-hidden="true">✓</span><div><b>2. 만 19세 이상 내국인</b><p>미성년자·법인·외국인(여권)은 eSIM 개통이 안 됩니다.</p></div></li>
+        <li><span class="esim-ck" aria-hidden="true">✓</span><div><b>3. 본인 명의 번호 보유자만 가능</b><p>본인 명의 번호가 반드시 있어야 개통됩니다. <b>타인 명의(타인 명의 회선·타인 명의 유심 혼용 포함)로는 eSIM 개통이 불가</b>합니다.</p></div></li>
+        <li><span class="esim-ck" aria-hidden="true">✓</span><div><b>4. eSIM 지원 기종 · *#06# EID 확인</b><p>전화 키패드에 <b>*#06#</b>을 눌러 EID가 나오면 eSIM이 되는 폰입니다. iPhone XS·XR 이후, 갤럭시 Z Flip4·Z Fold4 이후가 기준입니다.</p></div></li>
+        </ul>
+      </div>
+      <div class="esim-flow">
+        <article class="esim-step">
+          <span class="esim-step-n" aria-hidden="true">01</span>
+          <span class="esim-kicker">STEP 01 · 내 폰 확인</span>
+          <h3>*#06# 입력 → EID 확인</h3>
+          <p>전화 앱 통화 키패드에 <b>*#06#</b>을 눌러 EID·IMEI1·IMEI2가 나오는지 확인합니다. 나오면 eSIM이 되는 폰입니다.</p>
+        </article>
+        <article class="esim-step">
+          <span class="esim-step-n" aria-hidden="true">02</span>
+          <span class="esim-kicker">STEP 02 · 망 선택</span>
+          <h3>L망(LG U+) 선택 — 선불·후불</h3>
+          <p>eSIM은 <b>L망(LG U+)</b>만 개통됩니다. <b>선불·후불 모두</b> L망에서 고르세요. K망(KT) eSIM은 미지원입니다.</p>
+        </article>
+        <article class="esim-step">
+          <span class="esim-step-n" aria-hidden="true">03</span>
+          <span class="esim-kicker">STEP 03 · 유형 선택</span>
+          <h3>[유심보유 → 유심유형: ESIM] 선택</h3>
+          <p>전용 개통 링크에서 유심 보유 여부 <b>[유심보유]</b>, 유심유형 <b>[ESIM]</b>을 고르고 <b>모델번호·일련번호(OMD)</b>를 넣습니다.</p>
+        </article>
+        <article class="esim-step">
+          <span class="esim-step-n" aria-hidden="true">04</span>
+          <span class="esim-kicker">STEP 04 · 결제·설치</span>
+          <h3>발급비 2,750원 결제 → 프로파일 다운로드</h3>
+          <p>eSIM 발급비 <b>2,750원</b>을 결제합니다. 개통이 끝나면 Wi-Fi에서 안내에 따라 QR로 eSIM 프로파일을 다운로드해 설치합니다.</p>
+        </article>
+      </div>
+      <div class="esim-go">
+        <a class="btn btn-primary btn-lg esim-go-btn" href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">⚡ 상담 없이 바로 eSIM 셀프개통 시작하기</a>
+        <p class="esim-go-note">전용 개통 링크(<b>n-telecom.co.kr/saebom</b>)로 바로 연결됩니다. 창이 새로 열립니다.</p>
+        <div class="esim-go-sub">
+          <span class="esim-sub-label">막힐 때만</span>
+          <a class="btn btn-outline esim-sub-btn" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">💬 카톡 문의</a>
+          <a class="btn btn-sms esim-sub-btn" href="sms:01077034456?body=%5B%EC%83%88%EB%B4%84%ED%86%B5%EC%8B%A0%20%EA%B0%9C%ED%86%B5%EC%98%88%EC%95%BD%5D%0A%EC%9D%B4%EB%A6%84%3A%0A%EC%A7%80%EC%97%AD%3A%0A%EB%B0%A9%EC%8B%9D%28%EC%85%80%ED%94%84%2F%EB%B0%A9%EB%AC%B8%29%3A%0A%ED%86%B5%EC%8B%A0%EB%A7%9D%28KT%2FLG%29%3A">📱 문자 문의</a>
+        </div>
+      </div>
+  </div>
+</section>
+
+<section class="section" id="uses">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">DUAL SIM · 1 PHONE 2 NUMBERS</p>
+      <h2>eSIM 하나면, 1폰 2번호</h2>
+      <p class="section-sub">쓰던 유심(번호)은 그대로 두고, eSIM으로 번호를 하나 더할 수 있습니다. 통신사도 자유롭게 고릅니다.</p>
+    </div>
+      <div class="use-grid">
+        <article class="use-card">
+          <span class="use-ico" aria-hidden="true">💼</span>
+          <h3>업무용·개인용 분리</h3>
+          <p>하나의 폰에서 업무 번호와 개인 번호를 나눠 씁니다. 퇴근 후 업무 전화를 끊어 두기 좋습니다.</p>
+        </article>
+        <article class="use-card">
+          <span class="use-ico" aria-hidden="true">⚙️</span>
+          <h3>본계정·부계정 관리</h3>
+          <p>SNS·앱 계정을 번호별로 나눠 관리합니다. 별도 계정이 필요할 때 편합니다.</p>
+        </article>
+        <article class="use-card">
+          <span class="use-ico" aria-hidden="true">📦</span>
+          <h3>택배·중고거래용</h3>
+          <p>개인 번호를 노출하지 않고 택배 수령이나 중고거래용 번호로 씁니다.</p>
+        </article>
+        <article class="use-card">
+          <span class="use-ico" aria-hidden="true">✈️</span>
+          <h3>해외여행·출장</h3>
+          <p>기존 유심은 그대로 두고 현지 eSIM만 추가합니다. 로밍 걱정 없이 여행할 수 있습니다.</p>
+        </article>
+        <article class="use-card">
+          <span class="use-ico" aria-hidden="true">💬</span>
+          <h3>듀얼 카카오톡</h3>
+          <p>갤럭시에서는 카카오톡 계정 두 개를 한 폰에서 따로 씁니다. 아이폰은 듀얼 카카오톡을 지원하지 않습니다.</p>
+        </article>
+        <article class="use-card">
+          <span class="use-ico" aria-hidden="true">🔔</span>
+          <h3>주차 연락처·회원가입</h3>
+          <p>주차 알림이나 사이트 가입용 번호로 써서 개인 번호를 스팸에서 지킵니다.</p>
+        </article>
+      </div>
+      <p class="sg-note">💡 <b>번호와 통신사는 그대로, 기능은 두 배.</b> 예를 들어 유심은 K사, eSIM은 K망 또는 L망으로 번호를 하나 더 쓸 수 있습니다. 갤럭시 듀얼 카카오톡은 <b>설정 → 유용한 기능 → 듀얼 메신저 → 카카오톡</b>을 켜고, 새로 생긴 카카오톡 아이콘에서 새 계정으로 로그인하면 됩니다.</p>
+  </div>
+</section>
+
+<section class="section" id="compare">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">USIM vs eSIM</p>
+      <h2>유심과 eSIM, 무엇이 다른가요</h2>
+      <p class="section-sub">둘 다 번호를 쓰는 SIM이지만, 실물이냐 내장이냐가 다릅니다.</p>
+    </div>
+      <div class="sg-panel">
+        <div class="table-wrap">
+          <table class="compare">
+            <caption class="sr-only">유심과 eSIM 비교</caption>
+            <thead><tr><th scope="col">구분</th><th scope="col">유심(USIM)</th><th scope="col">eSIM</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">형태</th><td>플라스틱 카드(물리 칩)</td><td>기기에 내장된 디지털 칩</td></tr>
+            <tr><th scope="row">발급 비용</th><td>5,500~8,800원</td><td>2,750원(재발급 시)</td></tr>
+            <tr><th scope="row">삽입 방식</th><td>유심 슬롯에 직접 삽입</td><td>QR코드 등으로 등록(삽입 불필요)</td></tr>
+            <tr><th scope="row">분실·파손</th><td>분실·파손 우려 있음</td><td>분실 위험 없음</td></tr>
+            <tr><th scope="row">지원 단말기</th><td>대부분의 스마트폰</td><td>최신 스마트폰 위주</td></tr>
+            <tr><th scope="row">기기 변경 시</th><td>기존 유심을 새 기기에 꽂으면 됨</td><td>새 기기에서 재발급 필요(비용 발생)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+  </div>
+</section>
+
+<section class="section" id="network">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">L망 ONLY</p>
+      <h2>되는 망은 L망(LG U+) 하나입니다</h2>
+      <p class="section-sub">현장 확인 결과, eSIM은 L망(LG U+) 선불·후불만 개통됩니다. K망(KT) eSIM은 개통되지 않습니다.</p>
+    </div>
+      <div class="sg-panel">
+        <div class="table-wrap">
+          <table class="compare">
+            <caption class="sr-only">K망·L망 eSIM 지원 비교</caption>
+            <thead><tr><th scope="col">구분</th><th scope="col">K망(KT)</th><th scope="col">L망(LG U+)</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">지원 여부</th><td>미지원 (개통 불가)</td><td>선불·후불 모두 가능</td></tr>
+            <tr><th scope="row">필요한 정보</th><td>—</td><td>모델번호 + 일련번호(OMD)</td></tr>
+            <tr><th scope="row">발급비</th><td>—</td><td>2,750원</td></tr>
+            <tr><th scope="row">입력 방법</th><td>—</td><td>모델번호·일련번호 직접 입력</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tiny" style="margin-top:10px">K망은 선불·후불 모두 eSIM으로 개통할 수 없습니다. L망 선불은 개통 절차의 마지막 단계에서 eSIM 결제(2,750원)가 진행됩니다.</p>
+      </div>
+      <div class="sg-warn"><b>K망(KT) eSIM은 현재 개통되지 않습니다.</b> eSIM을 원하시면 <b>L망(LG U+) 선불·후불</b>로 진행하세요.</div>
+  </div>
+</section>
+
+<section class="section" id="eligible">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">ELIGIBLE</p>
+      <h2>누가, 어떤 폰에서 되나</h2>
+      <p class="section-sub">eSIM 개통 전에 본인 자격과 기종 지원 여부를 먼저 확인하세요.</p>
+    </div>
+      <div class="sg-panel">
+        <ul class="sg-do">
+          <li><b>가능</b> — 만 19세 이상 내국인 · <b>본인 명의 번호 보유자</b> · L망(LG U+) 선불·후불</li>
+          <li><b>불가</b> — 미성년자, 법인, 외국인(여권), <b>타인 명의 회선·타인 명의 유심 혼용</b>, K망(KT) eSIM</li>
+          <li><b>아이폰</b> — iPhone XS, XS Max, XR 및 이후 모델</li>
+          <li><b>갤럭시</b> — Z Flip4, Z Fold4 이후 모델 및 해외 eSIM 지원 기종</li>
+          <li>해외 직구 아이폰은 *#06#으로 EID가 나오는지 먼저 확인하세요.</li>
+        </ul>
+      </div>
+      <div class="sg-warn"><b>eSIM은 L망(LG U+) 선불·후불만 개통됩니다.</b> K망(KT) eSIM은 미지원입니다. <b>본인 명의 번호</b>가 없으면 타인 명의로도 개통할 수 없습니다.</div>
+  </div>
+</section>
+
+<section class="section" id="check">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">*#06#</p>
+      <h2>EID·IMEI 확인은 *#06#으로</h2>
+      <p class="section-sub">전화 앱의 통화 키패드에서 확인합니다.</p>
+    </div>
+      <div class="sg-steps">
+        <article class="sg-step">
+          <div class="sg-step-head">
+            <span class="sg-num" aria-hidden="true">01</span>
+            <div>
+              <span class="sg-kicker">STEP 01</span>
+              <h3>키패드에 *#06# 입력</h3>
+            </div>
+          </div>
+          <p class="sg-lead">전화 앱을 열고 통화 키패드에 <b>*#06#</b>을 입력하면 기기 정보 화면이 저절로 나타납니다.</p>
+        </article>
+        <article class="sg-step">
+          <div class="sg-step-head">
+            <span class="sg-num" aria-hidden="true">02</span>
+            <div>
+              <span class="sg-kicker">STEP 02</span>
+              <h3>EID · IMEI1 · IMEI2 확인</h3>
+            </div>
+          </div>
+          <p class="sg-lead">EID(15자리 이상), IMEI1(15자리), IMEI2(15자리)가 표시되면 eSIM 개통이 가능합니다.</p>
+        </article>
+        <article class="sg-step">
+          <div class="sg-step-head">
+            <span class="sg-num" aria-hidden="true">03</span>
+            <div>
+              <span class="sg-kicker">STEP 03</span>
+              <h3>아이폰은 설정에서도 확인</h3>
+            </div>
+          </div>
+          <p class="sg-lead">설정 → 일반 → 정보에서 EID, IMEI1, IMEI2 값을 직접 확인할 수 있습니다.</p>
+        </article>
+      </div>
+  </div>
+</section>
+
+<section class="section" id="lnet">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">L망 · 선불/후불</p>
+      <h2>L망 선불·후불 eSIM 절차</h2>
+      <p class="section-sub">L망 eSIM은 모델번호와 일련번호(OMD)가 필요하고, 발급비 2,750원이 있습니다.</p>
+    </div>
+      <div class="sg-steps">
+        <article class="sg-step">
+          <div class="sg-step-head">
+            <span class="sg-num" aria-hidden="true">01</span>
+            <div>
+              <span class="sg-kicker">STEP 01</span>
+              <h3>사용방식·유심유형 선택</h3>
+            </div>
+          </div>
+          <p class="sg-lead">선불 또는 후불을 고르고, 유심 보유 여부 선택 → 유심유형에서 <b>ESIM</b>을 선택합니다.</p>
+        </article>
+        <article class="sg-step">
+          <div class="sg-step-head">
+            <span class="sg-num" aria-hidden="true">02</span>
+            <div>
+              <span class="sg-kicker">STEP 02</span>
+              <h3>모델번호·OMD 일련번호 입력</h3>
+            </div>
+          </div>
+          <p class="sg-lead">eSIM 모델번호와 일련번호(OMD)를 입력합니다. 아이폰은 설정 → 일반 → 정보에서 확인하고, 안드로이드는 OMD 형식(예: SM-S936N)입니다.</p>
+        </article>
+        <article class="sg-step">
+          <div class="sg-step-head">
+            <span class="sg-num" aria-hidden="true">03</span>
+            <div>
+              <span class="sg-kicker">STEP 03</span>
+              <h3>사용방식 버튼 → eSIM 비용 결제(2,750원)</h3>
+            </div>
+          </div>
+          <p class="sg-lead">입력 후 사용방식 버튼을 눌러 진행합니다. 신용카드 정보를 넣고 <b>2,750원</b>을 결제합니다. L망 선불은 개통 절차 마지막 단계에서 결제합니다.</p>
+        </article>
+        <article class="sg-step">
+          <div class="sg-step-head">
+            <span class="sg-num" aria-hidden="true">04</span>
+            <div>
+              <span class="sg-kicker">STEP 04</span>
+              <h3>요금제 선택 → 사전체크·결제 → 개통 완료</h3>
+            </div>
+          </div>
+          <p class="sg-lead">요금제를 고르고 입력 정보를 최종 확인한 뒤 결제하면 개통이 완료됩니다. 설치 방법에 따라 eSIM을 활성화하세요.</p>
+        </article>
+      </div>
+  </div>
+</section>
+
+<section class="section" id="install">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">INSTALL</p>
+      <h2>개통 후 설치 방법 — Wi-Fi에서 프로파일 다운로드</h2>
+      <p class="section-sub">개통이 끝나면 Wi-Fi 환경에서 eSIM 프로파일을 다운로드해 QR 등록(또는 자동 다운로드)으로 활성화합니다.</p>
+    </div>
+      <div class="sg-warn"><b>eSIM 프로파일 다운로드와 설치는 Wi-Fi에서 하세요.</b> eSIM을 쓰려면 데이터가 연결돼 있어야 하고, 도중에 끊기면 다시 받아야 할 수 있습니다.</div>
+      <div class="sg-steps">
+        <article class="sg-step">
+          <div class="sg-step-head">
+            <span class="sg-num" aria-hidden="true">01</span>
+            <div>
+              <span class="sg-kicker">아이폰 1</span>
+              <h3>설정 → 셀룰러 → eSIM 추가</h3>
+            </div>
+          </div>
+          <p class="sg-lead">설정 앱을 열고 셀룰러를 선택합니다. SIMs 섹션에서 <b>eSIM 추가</b>를 탭합니다.</p>
+        </article>
+        <article class="sg-step">
+          <div class="sg-step-head">
+            <span class="sg-num" aria-hidden="true">02</span>
+            <div>
+              <span class="sg-kicker">아이폰 2</span>
+              <h3>QR 코드 사용 → 스캔 → 완료</h3>
+            </div>
+          </div>
+          <p class="sg-lead"><b>QR 코드 사용</b>을 탭해 QR을 스캔하고, 활성화 화면에서 완료를 누릅니다. 기본 회선·iMessage·셀룰러 데이터를 메인으로 설정합니다.</p>
+        </article>
+        <article class="sg-step">
+          <div class="sg-step-head">
+            <span class="sg-num" aria-hidden="true">03</span>
+            <div>
+              <span class="sg-kicker">갤럭시 1</span>
+              <h3>설정 → 연결 → SIM 카드 관리자</h3>
+            </div>
+          </div>
+          <p class="sg-lead">연결 메뉴에서 <b>SIM 카드 관리자</b>를 탭합니다.</p>
+        </article>
+        <article class="sg-step">
+          <div class="sg-step-head">
+            <span class="sg-num" aria-hidden="true">04</span>
+            <div>
+              <span class="sg-kicker">갤럭시 2</span>
+              <h3>+ 모바일 요금제 추가</h3>
+            </div>
+          </div>
+          <p class="sg-lead">eSIM 섹션에서 <b>모바일 요금제 추가</b>를 누르면 eSIM 정보가 자동으로 다운로드됩니다. 확인을 누릅니다.</p>
+        </article>
+      </div>
+  </div>
+</section>
+
+<section class="section" id="caution">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">CAUTION</p>
+      <h2>꼭 확인할 주의사항</h2>
+      <p class="section-sub">개통 전에 한 번 읽어 주세요. 비용이 생기거나 연결이 안 되는 경우가 있습니다.</p>
+    </div>
+      <div class="sg-panel">
+        <ul class="sg-do">
+          <li><b>삭제 ≠ 해지</b> — eSIM을 삭제해도 요금제는 해지되지 않습니다. 해지는 고객센터에 따로 신청하세요.</li>
+          <li><b>NFC 교통카드 미지원</b> — eSIM을 쓰는 동안에는 NFC 기반 교통카드를 쓸 수 없습니다. NFC 유심을 함께 쓰거나 삼성페이 교통카드를 추가하면 됩니다.</li>
+          <li><b>재발급 2,750원</b> — 기기 변경·분실·삭제 시 새 기기에서 재발급해야 하고 2,750원이 청구됩니다. 기존 기기의 eSIM 정보는 삭제하세요.</li>
+          <li><b>본인 명의 번호만</b> — 본인 명의 번호가 반드시 있어야 하며, <b>타인 명의 회선·타인 명의 유심 혼용으로는 eSIM 개통이 불가</b>합니다. eSIM 사용 중 타인 명의 유심을 넣으면 명의 불일치로 일시정지되고 정지 비용이 청구됩니다.</li>
+          <li><b>동시 통화 불가</b> — 유심으로 통화 중일 때 eSIM으로 걸려오는 전화는 받을 수 없습니다. 한 번에 한 SIM으로만 통화합니다.</li>
+          <li><b>Wi-Fi 환경</b> — eSIM 다운로드에는 데이터가 필요합니다. Wi-Fi에서 설치하세요.</li>
+          <li><b>K망(KT) eSIM 미지원</b> — 현재 eSIM은 L망(LG U+) 선불·후불만 개통됩니다. K망(KT) 요금제는 eSIM으로 개통할 수 없습니다.</li>
+          <li><b>기기 정보 확인</b> — 등록 정보가 틀리면 개통이 안 되거나 재다운로드(비용)가 필요합니다.</li>
+        </ul>
+      </div>
+  </div>
+</section>
+
+<section class="section section-faq" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="section-head">
+      <p class="eyebrow">FAQ</p>
+      <h2>자주 묻는 질문</h2>
+      <p class="section-sub">여기에 없는 내용은 카톡으로 남겨주세요. 화면을 보면서 하나씩 답해드립니다.</p>
+    </div>
+
+    <div class="accordion" id="accordion">
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false" aria-controls="gacc1" id="gaccb1">
+          <span>eSIM 개통 후 삭제하면 자동으로 해지되나요?</span>
+          <span class="acc-icon" aria-hidden="true"></span>
+        </button>
+        <div class="acc-panel" id="gacc1" role="region" aria-labelledby="gaccb1" hidden>
+          <p>아니요. eSIM을 삭제하는 것만으로는 요금제가 해지되지 않습니다. 해지는 고객센터에 따로 신청해야 합니다.</p>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false" aria-controls="gacc2" id="gaccb2">
+          <span>eSIM으로 교통카드를 쓸 수 있나요?</span>
+          <span class="acc-icon" aria-hidden="true"></span>
+        </button>
+        <div class="acc-panel" id="gacc2" role="region" aria-labelledby="gaccb2" hidden>
+          <p>eSIM은 NFC 기능을 지원하지 않아 교통카드를 쓸 수 없습니다. NFC 유심을 함께 쓰거나 삼성페이 교통카드를 추가하면 사용할 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false" aria-controls="gacc3" id="gaccb3">
+          <span>휴대폰을 분실·파손하거나 eSIM을 삭제하면 어떻게 하나요?</span>
+          <span class="acc-icon" aria-hidden="true"></span>
+        </button>
+        <div class="acc-panel" id="gacc3" role="region" aria-labelledby="gaccb3" hidden>
+          <p>eSIM을 재발급해야 합니다. 재발급 비용 2,750원이 청구됩니다.</p>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false" aria-controls="gacc4" id="gaccb4">
+          <span>유심으로 통화 중일 때 eSIM으로 걸려오는 전화를 받을 수 있나요?</span>
+          <span class="acc-icon" aria-hidden="true"></span>
+        </button>
+        <div class="acc-panel" id="gacc4" role="region" aria-labelledby="gaccb4" hidden>
+          <p>하나의 SIM을 사용 중일 때에는 다른 SIM으로 걸려오는 전화를 받을 수 없습니다.</p>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false" aria-controls="gacc5" id="gaccb5">
+          <span>Wi-Fi 없이 eSIM 개통이 되나요?</span>
+          <span class="acc-icon" aria-hidden="true"></span>
+        </button>
+        <div class="acc-panel" id="gacc5" role="region" aria-labelledby="gaccb5" hidden>
+          <p>eSIM을 다운로드할 때 데이터 사용이 가능해야 하므로, 가급적 Wi-Fi 환경에서 신청한 뒤 설치하세요.</p>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false" aria-controls="gacc6" id="gaccb6">
+          <span>타인 명의 번호나 타인 명의 유심으로도 eSIM을 쓸 수 있나요?</span>
+          <span class="acc-icon" aria-hidden="true"></span>
+        </button>
+        <div class="acc-panel" id="gacc6" role="region" aria-labelledby="gaccb6" hidden>
+          <p>불가합니다. eSIM은 본인 명의 번호가 있어야 개통되고, 타인 명의 회선·타인 명의 유심 혼용으로는 개통할 수 없습니다. eSIM 사용 중 타인 명의 유심을 넣으면 명의 불일치로 일시정지되고 정지 비용이 청구됩니다.</p>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false" aria-controls="gacc7" id="gaccb7">
+          <span>기기를 바꾸면 eSIM은 어떻게 되나요?</span>
+          <span class="acc-icon" aria-hidden="true"></span>
+        </button>
+        <div class="acc-panel" id="gacc7" role="region" aria-labelledby="gaccb7" hidden>
+          <p>새 기기에서 eSIM을 재발급해야 합니다. 재발급 비용 2,750원이 부과되며, 기존 기기의 eSIM 정보는 삭제하세요.</p>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false" aria-controls="gacc8" id="gaccb8">
+          <span>eSIM은 누가 개통할 수 있나요?</span>
+          <span class="acc-icon" aria-hidden="true"></span>
+        </button>
+        <div class="acc-panel" id="gacc8" role="region" aria-labelledby="gaccb8" hidden>
+          <p>만 19세 이상 내국인이면서 <b>본인 명의 번호</b>가 있는 분만 가능합니다. 미성년자·법인·외국인(여권)은 안 되고, 타인 명의 회선이나 타인 명의 유심 혼용으로도 개통할 수 없습니다. 망은 현재 <b>L망(LG U+) 선불·후불</b>만 지원합니다(K망 미지원).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="related" style="padding-top:0">
+  <div class="wrap">
+    <div class="err-related" style="margin-top:0">
+      <h3>같이 보면 좋은 가이드</h3>
+      <ul class="related-links">
+        <li><a href="../face-auth/">안면인증 가이드 — 링크 3분·완료 10분, 7단계와 실패 원인 8가지, 3회 실패 시 건너뛰기까지.</a></li>
+        <li><a href="../line-limit/">180일 회선제한·가입제한 — 180일 3회선 한도표와 엠세이퍼 가입제한 09:00~22:00 해제 순서.</a></li>
+        <li><a href="../prepaid-cancel/">선불폰 해지·일시정지 — 잔액 0원 → 15일 수신 전용 → 30일 후 자동해지(총 45일), 일시정지 요금·해제.</a></li>
+        <li><a href="../extra-services/">선불 부가서비스 — KT망 선불 8종 단가표, LG망과의 차이, 해외로밍, 신청·해지 방법.</a></li>
+        <li><a href="../errors/">개통 오류 해결 42종 — 증상으로 찾기</a></li>
+        <li><a href="../self-open.html">셀프개통 13단계 실화면 가이드</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section-cta">
+  <div class="wrap">
+    <div class="how-cta reveal" style="margin-top:0">
+      <div>
+        <strong>내 폰이 eSIM을 지원하는지 먼저 확인하세요.</strong>
+        <p>접수 전 카톡·문자로 단말기 및 현재 망 지원 여부를 먼저 확인해 드립니다. 기종과 원하는 망(KT/LG)을 알려 주세요.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">⚡ 셀프개통 바로가기</a>
+        <a class="btn btn-sms" href="sms:01077034456?body=%5B%EC%83%88%EB%B4%84%ED%86%B5%EC%8B%A0%20%EA%B0%9C%ED%86%B5%EC%98%88%EC%95%BD%5D%0A%EC%9D%B4%EB%A6%84%3A%0A%EC%A7%80%EC%97%AD%3A%0A%EB%B0%A9%EC%8B%9D%28%EC%85%80%ED%94%84%2F%EB%B0%A9%EB%AC%B8%29%3A%0A%ED%86%B5%EC%8B%A0%EB%A7%9D%28KT%2FLG%29%3A">📱 문자 10초 예약</a>
+        <a class="btn btn-outline" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">💬 카톡 상담</a>
+      </div>
+    </div>
+    <div class="gd-notice gd-notice-bottom" role="note"><p><b>접수 전 확인:</b> 카톡·문자로 단말기 및 현재 망 지원 여부를 먼저 확인해 드립니다. 기종(예: iPhone 15 / 갤럭시 S24)과 원하는 망(KT/LG)을 함께 보내 주시면 빠릅니다.</p></div>
+
+    <p class="section-note">이 가이드는 2026년 12월 18일 앤텔레콤 공식 안내를 기준으로 정리했습니다. 정책·요금·화면 구성은 시점에 따라 달라질 수 있으며, 실제 진행 시에는 개통 화면 안내가 우선합니다.</p>
+  </div>
+</section>
+</main>
+
+
+
+
+
+
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="25" height="25" fill="none">
+          <path d="M16.6 27c-.5-7.6 3.2-13.2 9.4-14 .9 8.2-3.2 13.6-9.4 14z" fill="currentColor"/>
+          <path d="M15.4 27c.5-6.4-2.7-11.2-8.4-11.9-.8 7 2.7 11.6 8.4 11.9z" fill="currentColor" opacity=".5"/>
+        </svg>
+      </span>
+      <div>
+        <strong>새봄통신</strong>
+        <p>새로운 연결, 새로운 시작</p>
+        <p class="footer-brand-sub">앤텔레콤 인증 온라인 판매점</p>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>바로 연결</h4>
+      <ul>
+        <li><a href="../../plans.html">상담 추천 요금제 21종 보기</a></li>
+        <li><a href="../../guide/errors/">개통 오류 해결 42종</a></li>
+        <li><a href="../../guide/self-open.html">셀프개통 13단계 가이드</a></li>
+        <li><a href="../../index.html#qualify">개통 자격진단 신청</a></li>
+        <li><a href="../../index.html#usim">유심 가이드</a></li>
+        <li><a href="../../blog.html">홈페이지 블로그</a></li>
+        <li><a href="../../dealers/sample.html">창업 복제 데모</a></li>
+        <li><a href="../../partner.html">창업·제휴 안내</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>상담 시간</h4>
+      <ul class="plain">
+        <li>문자 · 언제든 접수</li>
+        <li>카톡 · 주말·공휴일 포함</li>
+        <li>회신 · 확인 순서대로</li>
+        <li>개통 접수 · 신규 08:00~21:50</li>
+        <li>개통 접수 · 번호이동 월~토 10:00~19:50</li>
+      </ul>
+    </div>
+  </div>
+
+            <!-- GUIDE-HUB-2026-12-18 START -->
+  <div class="wrap guide-hub" aria-label="가이드 모음">
+    <p class="gh-title"><span aria-hidden="true">📚</span> 가이드 모음</p>
+    <ul class="gh-list">
+      <li><a href="../../guide/self-open.html">셀프개통 13단계</a></li>
+      <li><a href="../../guide/errors/">개통 오류 해결 42종</a></li>
+      <li><a href="../../guide/face-auth/">안면인증 7단계</a></li>
+      <li><a href="../../guide/line-limit/">180일 회선제한·가입제한</a></li>
+      <li><a href="../../guide/prepaid-cancel/">선불폰 해지·일시정지</a></li>
+      <li><a href="../../guide/extra-services/">선불 부가서비스</a></li>
+      <li><a href="../../guide/esim/">eSIM 셀프개통</a></li>
+    </ul>
+  </div>
+  <!-- GUIDE-HUB-2026-12-18 END -->
+  <div class="wrap footer-bottom">
+    <div class="footer-identity">
+      <p class="fi-owner">새봄통신 <span>|</span> 앤텔레콤 정식 등록 온라인 판매점 <span>·</span> 문의 010-7703-4456</p>
+      <ul class="fi-links">
+        <li><a href="../../centers.html">방문센터 75곳</a></li>
+        <li><a href="../../terms.html">이용약관</a></li>
+        <li><a href="../../privacy.html">개인정보처리방침</a></li>
+        <li><a href="../../refund.html">환불규정</a></li>
+      </ul>
+    </div>
+
+    <p class="disclaimer">
+      이 페이지의 요금·개통 조건은 2026년 12월 18일 앤텔레콤 인증 온라인 판매점(<a href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">n-telecom.co.kr/saebom</a>) 기준으로 정리한 안내입니다. 실제 가입 가능 여부·요금·제공량은 접수 시점의 심사와 공식 약관에 따르며 페이지 내용과 다를 수 있습니다. 개통은 앤텔레콤 비대면 개통 페이지에서 진행됩니다. 새봄통신은 상담 단계에서 신분증 사본·인증번호·주민등록번호를 먼저 요구하지 않습니다.
+    </p>
+    <p class="copyright">© 2026 새봄통신 · 앤텔레콤 인증 온라인 판매점</p>
+  </div>
+</footer>
+
+<div class="mobile-bar" id="mobileBar">
+  <a class="mb-btn mb-kakao" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.4-9.4 7.6 0 2.7 1.7 5 4.2 6.4l-1 3.3c-.1.3.2.6.5.4l3.9-2.4c.6.1 1.2.1 1.8.1 5.2 0 9.4-3.4 9.4-7.8S17.2 3.2 12 3.2z" fill="currentColor"/></svg>
+    카톡 상담
+  </a>
+  <a class="mb-btn mb-sms" href="sms:01077034456?body=%5B%EC%83%88%EB%B4%84%ED%86%B5%EC%8B%A0%20%EA%B0%9C%ED%86%B5%EC%98%88%EC%95%BD%5D%0A%EC%9D%B4%EB%A6%84%3A%0A%EC%A7%80%EC%97%AD%3A%0A%EB%B0%A9%EC%8B%9D%28%EC%85%80%ED%94%84%2F%EB%B0%A9%EB%AC%B8%29%3A%0A%ED%86%B5%EC%8B%A0%EB%A7%9D%28KT%2FLG%29%3A">📱 문자 예약</a>
+  <a class="mb-btn mb-open" href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">⚡ 셀프개통</a>
+  <a class="mb-btn mb-blog" href="../../blog.html">📚 블로그</a>
+</div>
+
+<script src="../../script.js"></script>
+</body>
+</html>

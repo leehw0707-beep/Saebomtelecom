@@ -4722,3 +4722,190 @@ body.menu-open { overflow: hidden; }
 .qf-consent-msg { margin: 0; font-size: 12.5px; font-weight: 700; line-height: 1.55; color: #B45309; }
 .qf-consent-msg[hidden] { display: none; }
 /* ===== CONSENT END ===== */
+/* CENTER-DETAIL-2026-12-18 START — /centers/{slug}/ 개별 페이지 + centers 카드 링크 */
+.ct-card { cursor: pointer; }
+.ct-name a.ct-link { color: inherit; text-decoration: none; }
+.ct-name a.ct-link:hover { text-decoration: underline; }
+.ct-more { display: inline-flex; align-items: center; gap: 4px; margin-top: -1px; font-size: 12px; font-weight: 800; color: #1B7F5C; text-decoration: none; letter-spacing: -.01em; }
+.ct-more:hover { text-decoration: underline; }
+.ct-more span { font-weight: 600; color: #6C7C74; }
+.cd-hero { padding-bottom: clamp(22px, 3vw, 38px); }
+.cd-hero .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.cd-hero .hero-copy { max-width: 900px; }
+.cd-hero h1 { margin-bottom: 12px; }
+.cd-hero .hero-sub { max-width: 760px; }
+.cd-badges { display: flex; flex-wrap: wrap; gap: 7px; margin: 15px 0 0; padding: 0; list-style: none; }
+.cd-badges li { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; background: #EAF6F0; border: 1px solid rgba(11,70,43,.24); color: #0B462B; font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.5; }
+.cd-notice { margin: 16px 0 0; padding: 13px 16px; border-radius: 14px; background: #F4FAF7; border: 1px solid rgba(11,70,43,.24); border-left: 5px solid #1B7F5C; font-size: 13.8px; line-height: 1.68; color: #35443D; max-width: 820px; }
+.cd-notice b { color: #07301D; }
+.cd-notice .bi-en { display: block; margin-top: 5px; font-size: 12.5px; color: #6C7C74; }
+.cd-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.cd-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.cd-step { padding: 18px 18px 19px; border: 1px solid rgba(11,70,43,.14); border-radius: 16px; background: #fff; box-shadow: 0 2px 8px rgba(11,70,43,.06); }
+.cd-step .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #1B7F5C; color: #fff; font-size: 13px; font-weight: 800; line-height: 1; }
+.cd-step h3 { margin: 10px 0 6px; font-size: 16px; font-weight: 800; color: #07301D; line-height: 1.4; letter-spacing: -.02em; }
+.cd-step p { margin: 0; font-size: 14px; line-height: 1.68; color: #35443D; }
+.cd-step p .bi-en { display: block; margin-top: 5px; font-size: 12.5px; color: #6C7C74; }
+.cd-prep { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.cd-prep-item { display: flex; gap: 12px; padding: 17px 18px; border: 1px solid rgba(11,70,43,.14); border-radius: 16px; background: #fff; box-shadow: 0 2px 8px rgba(11,70,43,.06); }
+.cd-prep-item .ico { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: #EAF6F0; font-size: 19px; line-height: 1; }
+.cd-prep-item h3 { margin: 0 0 4px; font-size: 15.5px; font-weight: 800; color: #07301D; line-height: 1.4; letter-spacing: -.02em; }
+.cd-prep-item p { margin: 0; font-size: 13.8px; line-height: 1.68; color: #35443D; }
+.cd-prep-item .bi-en { display: block; margin-top: 4px; font-size: 12.3px; color: #6C7C74; }
+.cd-hours { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 14px; }
+.cd-hour { padding: 18px 18px 17px; border: 1px solid rgba(11,70,43,.14); border-radius: 16px; background: #fff; box-shadow: 0 2px 8px rgba(11,70,43,.06); }
+.cd-hour .k { font-size: 13px; font-weight: 800; color: #0B462B; }
+.cd-hour .v { margin-top: 6px; font-size: 22px; font-weight: 800; color: #07301D; letter-spacing: -.03em; line-height: 1.25; }
+.cd-hour .n { margin-top: 5px; font-size: 12.5px; line-height: 1.55; color: #6C7C74; }
+.cd-note { margin: 12px 0 0; font-size: 13px; line-height: 1.65; color: #6C7C74; }
+.cd-note b { color: #07301D; }
+.cd-faq { display: grid; gap: 9px; }
+.cd-faq details { border: 1px solid rgba(11,70,43,.14); border-radius: 14px; background: #fff; overflow: hidden; }
+.cd-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 18px; font-size: 15px; font-weight: 800; color: #07301D; cursor: pointer; list-style: none; line-height: 1.45; }
+.cd-faq summary::-webkit-details-marker { display: none; }
+.cd-faq summary::after { content: "+"; flex: none; font-size: 19px; font-weight: 800; color: #1B7F5C; line-height: 1; }
+.cd-faq details[open] summary::after { content: "−"; }
+.cd-faq details[open] summary { border-bottom: 1px dashed rgba(11,70,43,.14); }
+.cd-faq .a { padding: 14px 18px 17px; font-size: 14px; line-height: 1.74; color: #35443D; }
+.cd-faq .a b { color: #07301D; }
+.cd-faq .a .bi-en { display: block; margin-top: 5px; font-size: 12.5px; color: #6C7C74; }
+.cd-near { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 11px; margin-top: 4px; }
+.cd-near-card { display: flex; flex-direction: column; gap: 5px; padding: 15px 16px 14px; border: 1px solid rgba(11,70,43,.14); border-radius: 15px; background: #fff; box-shadow: 0 2px 8px rgba(11,70,43,.06); text-decoration: none; transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.cd-near-card:hover { border-color: #1B7F5C; box-shadow: 0 18px 40px -28px rgba(11,70,43,.45); transform: translateY(-2px); }
+.cd-near-card .k { font-size: 11.5px; font-weight: 800; color: #0B462B; letter-spacing: -.01em; }
+.cd-near-card strong { font-size: 15.5px; font-weight: 800; color: #07301D; letter-spacing: -.02em; line-height: 1.35; }
+.cd-near-card .en { font-size: 12px; font-weight: 600; color: #6C7C74; }
+.cd-near-card .go { margin-top: 3px; font-size: 12.5px; font-weight: 700; color: #1B7F5C; }
+.cd-back { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; padding: 10px 17px; border: 1px solid rgba(11,70,43,.24); border-radius: 999px; font-size: 13px; font-weight: 800; color: #0B462B; background: #fff; text-decoration: none; }
+.cd-back:hover { border-color: #1B7F5C; background: #EAF6F0; }
+.cd-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: clamp(20px, 3vw, 30px); border-radius: 22px; background: linear-gradient(120deg, #DCF3E7 0%, #F4FAF7 100%); border: 1px solid rgba(11,70,43,.24); }
+.cd-cta h2 { margin: 0 0 6px; font-size: clamp(19px, 2.4vw, 24px); font-weight: 800; color: #07301D; letter-spacing: -.03em; line-height: 1.35; }
+.cd-cta p { margin: 0; font-size: 14px; line-height: 1.65; color: #35443D; }
+.cd-cta-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+@media (max-width: 860px) {
+  .cd-steps { grid-template-columns: 1fr; }
+  .cd-prep { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .cd-hours { grid-template-columns: 1fr; }
+  .cd-hour .v { font-size: 20px; }
+  .cd-near { grid-template-columns: 1fr; }
+  .cd-near-card:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cd-near-card, .cd-near-card:hover { transform: none; }
+}
+/* CENTER-DETAIL-2026-12-18 END */
+
+/* ==== GUIDES42-2026-12-18 START ==== */
+/* 가이드 모음(푸터 허브) */
+.guide-hub { padding: 16px 0 2px; }
+.guide-hub .gh-title { font-size: 12.5px; font-weight: 800; letter-spacing: .02em; color: #fff; opacity: .92; margin-bottom: 8px; }
+.guide-hub .gh-list { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin: 0; }
+.guide-hub .gh-list li { margin: 0; }
+.guide-hub .gh-list a {
+  display: inline-block; padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  border: 1px solid rgba(255,255,255,.22); color: #fff; text-decoration: none; line-height: 1.35;
+  background: rgba(255,255,255,.06);
+}
+.guide-hub .gh-list a:hover, .guide-hub .gh-list a:focus-visible { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.5); }
+.gd-notice { margin: 0 auto; }
+.gd-notice p {
+  margin: 0; padding: 13px 16px; border-radius: 14px; font-size: 14px; line-height: 1.7;
+  border: 1px solid rgba(180,120,20,.35); background: #FFF7E6; color: #5F4300;
+}
+.gd-notice p b { color: #7A5200; }
+.gd-notice-top { padding-top: 18px; }
+.gd-notice-bottom { margin-top: 16px; }
+/* eSIM 1폰 2번호 6대 활용 카드 */
+.use-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.use-card { padding: 16px 16px 15px; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+.use-ico { display: block; font-size: 24px; line-height: 1.2; }
+.use-card h3 { margin-top: 8px; font-size: 16px; font-weight: 800; letter-spacing: -.03em; line-height: 1.4; }
+.use-card p { margin-top: 6px; font-size: 13.5px; line-height: 1.68; color: var(--body); }
+@media (max-width: 860px) { .use-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .use-grid { grid-template-columns: minmax(0, 1fr); } }
+/* eSIM 개통 전 필수 조건 체크 */
+.esim-check { padding: 18px 20px; border-radius: 18px; background: #fff; border: 1px solid var(--line); margin-bottom: 16px; }
+.esim-check-title { font-size: 15px; font-weight: 900; letter-spacing: -.02em; margin-bottom: 10px; }
+.esim-check ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.esim-check li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--cream, #F4FAF7); }
+.esim-ck { flex: 0 0 auto; display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 8px; font-size: 12px; font-weight: 900; color: #fff; }
+.esim-check li b { display: block; font-size: 13.5px; font-weight: 800; line-height: 1.45; }
+.esim-check li p { margin-top: 2px; font-size: 12.5px; line-height: 1.6; }
+@media (max-width: 760px) { .esim-check ul { grid-template-columns: minmax(0, 1fr); } }
+/* 홈·셀프개통 페이지 eSIM 배너 */
+.esim-banner { padding-top: 8px; }
+.eb-card { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 22px; align-items: center; padding: 28px 30px; border-radius: 24px; }
+.eb-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .08em; opacity: .92; }
+.eb-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.eb-card h2 { margin-top: 8px; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.3; letter-spacing: -.04em; font-weight: 900; color: #fff; }
+.eb-hl { opacity: .95; }
+.eb-sub { margin-top: 10px; font-size: 14.5px; line-height: 1.72; color: #E7F3ED; }
+.eb-sub b { color: #fff; }
+.eb-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.eb-chips li { font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.12); color: #fff; }
+.eb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.eb-actions .btn { font-size: 14.5px; }
+.eb-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.eb-steps li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16); color: #fff; font-size: 13px; font-weight: 700; line-height: 1.4; }
+.eb-steps li b { flex: 0 0 auto; display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 10px; background: rgba(255,255,255,.92); color: #0B462B; font-size: 11.5px; font-weight: 900; }
+@media (max-width: 900px) {
+  .eb-card { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; }
+}
+@media (max-width: 640px) {
+  .guide-hub .gh-list a { font-size: 11.5px; padding: 6px 10px; }
+  .gd-notice p { font-size: 13.5px; padding: 12px 14px; }
+  .eb-actions .btn { flex: 1 1 100%; justify-content: center; }
+}
+/* eSIM 원스톱 4단계 플로우 */
+.esim-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.esim-step { padding: 18px 16px 16px; border-radius: 16px; background: #fff; }
+.esim-step-n { display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; border-radius: 12px; color: #fff; font-weight: 900; font-size: 13.5px; letter-spacing: .02em; }
+.esim-kicker { display: block; margin-top: 10px; font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+.esim-step h3 { margin-top: 3px; font-size: 16.5px; line-height: 1.4; letter-spacing: -.03em; }
+.esim-step p { margin-top: 8px; font-size: 13.5px; line-height: 1.7; }
+.esim-step p b { font-weight: 800; }
+.esim-go { margin-top: 18px; padding: 22px 20px 18px; border-radius: 20px; text-align: center; }
+.esim-go-btn { display: inline-flex; justify-content: center; font-size: 18px !important; padding: 17px 26px !important; border-radius: 16px !important; font-weight: 800; letter-spacing: -.02em; width: auto; max-width: 100%; }
+.esim-go-note { margin-top: 10px; font-size: 13px; line-height: 1.65; }
+.esim-go-sub { margin-top: 16px; padding-top: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; border-top: 1px dashed rgba(255,255,255,.22); }
+.esim-sub-label { font-size: 12px; font-weight: 800; opacity: .8; margin-right: 2px; }
+.esim-go-sub .esim-sub-btn { font-size: 12.5px; padding: 9px 14px; border-radius: 999px; }
+@media (max-width: 980px) { .esim-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .esim-flow { grid-template-columns: minmax(0, 1fr); }
+  .esim-go-btn { width: 100%; font-size: 16px !important; padding: 15px 14px !important; }
+  .esim-go-sub .esim-sub-btn { flex: 1 1 auto; justify-content: center; }
+}
+/* 오류 42종 — 새 분류 색 */
+.err-cat-kmove { background: #FFF3E0; color: #9A5800; }
+.err-cat-lmove { background: #E9F5FB; color: #17607F; }
+/* eSIM 플로우 — 새봄 팔레트 */
+.esim-step { border: 1px solid var(--line); box-shadow: 0 10px 24px -22px rgba(11, 70, 43, .55); }
+.esim-step-n { background: var(--forest); }
+.esim-kicker { color: var(--emerald); }
+.esim-step h3 { color: var(--forest); }
+.esim-step p { color: var(--body); }
+.esim-step p b { color: var(--forest); }
+.esim-go { background: linear-gradient(150deg, #0B462B 0%, #14624A 100%); color: #E7F3ED; box-shadow: 0 24px 44px -28px rgba(11, 70, 43, .7); }
+.esim-go-note { color: #CFE6DA; }
+.esim-go-note b { color: #fff; }
+.esim-go-sub .esim-sub-btn { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
+.esim-go-sub .esim-sub-btn:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+.esim-go-sub .esim-sub-btn.btn-sms { background: rgba(255,255,255,.12); }
+/* eSIM 1폰 2번호 카드·배너 — 새봄 팔레트 */
+.esim-check-title { color: var(--forest); }
+.esim-ck { background: var(--emerald); }
+.esim-check li b { color: var(--forest); }
+.esim-check li p { color: var(--body); }
+.esim-check li p b { color: var(--forest); }
+.use-card { box-shadow: 0 10px 24px -24px rgba(11, 70, 43, .55); }
+.use-ico { color: var(--forest); }
+.use-card h3 { color: var(--forest); }
+.eb-card { background: linear-gradient(140deg, #07301D 0%, #0B462B 48%, #14624A 100%); box-shadow: 0 28px 54px -32px rgba(11, 70, 43, .75); }
+.eb-dot { background: #A7E7C8; }
+.eb-steps li b { color: #0B462B; }
+.eb-actions .btn-outline.eb-btn { color: #fff; border-color: rgba(255,255,255,.5); background: transparent; }
+.eb-actions .btn-outline.eb-btn:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+/* ==== GUIDES42-2026-12-18 END ==== */

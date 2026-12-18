@@ -10,3 +10,6 @@
 # 주의: Netlify 시절의 `200` 리라이트 규칙(예: /paju /paju.html 200)은
 # Cloudflare Pages에서 목적지 /paju.html이 다시 308로 /paju로 돌아가
 # 무한 리디렉트(308 루프)를 만들므로 넣지 않습니다. 규칙은 꼭 필요할 때만 추가하세요.
+
+# CENTERS-2026-12-18 — 방문센터 75곳 개별 페이지(/centers/{slug}/) 추가. 목록 주소 /centers/ 는 /centers 로 정리
+/centers/ /centers 301

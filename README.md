@@ -336,3 +336,12 @@ GitHub `leehw0707-beep/Saebomtelecom` `main` 브랜치에 연결되어 있어 `g
 - **② 친구 추천 둘 다 5,000원 (3개월 유지 기준)**: `#benefits` 둘째 카드(`#refer-friend`). 친구가 개통 문의 때 카톡·문자에 소개인 이름·번호를 남기고 친구 회선이 3개월 이상 정상 유지되면 각각 5,000원(상품권 또는 다음 충전 대납). `partner.html` 히어로 아래 `.bn-partner-note`에서 창업·제휴(딜러) 수수료와 별개 제도임을 명시.
 - **③ 후기 인증 + 30일 이상 개통 시 첫 충전금 10% 지원 (첫 충전 1회 한정 · 1인 1회)**: `#benefits` 셋째 카드(`#review`) — 🎉 오픈 기념 연말 한정 이벤트(2026-12-31까지). 구글 리뷰·인스타그램 스토리·카톡 후기 중 1가지 인증, 파주 개통이든 전국 75개 방문센터 개통이든 카톡으로 직접 처리.
 - 스타일: `styles.css` 끝 `/* WEAPONS-2026-12-18 START */ ~ END`. 생성기 `saebom/build-weapons-2026-12-18.py`(재실행 안전, 마커 `WEAPONS:BENEFITS`·`WEAPONS:PARTNER-NOTE`), 검증 `saebom/verify-weapons-2026-12-18.py`.
+
+
+## 방문센터 75곳 개별 페이지 `/centers/{slug}/` (2026-12-18)
+
+- `centers.html`의 검증된 앤텔레콤 공식 개통센터 75곳을 **센터마다 개별 SEO 페이지** `/centers/{slug}/index.html`로 생성(75장, slug는 `/centers`의 영문 지점명 기반 — 3개 사이트 공통 slug: 예 `gasan-station-bp`).
+- 각 페이지 구성: 센터명·시도/시군구 뱃지 → **"새봄통신이 전국 앤텔레콤 공식 개통센터(BP) 방문 예약을 무료로 연결해 드립니다"** 정직 안내(직영점 아님) → 문자 10초 예약(`sms:` 센터명 자동 프리필 + PC 모달) · 카톡 1:1 예약 → 예약 3단계 → 방문 전 준비물 체크(신분증 원본·ARC/여권·유심 8,800원·예약 코드) → 접수 시간(신규 08:00~21:50 · 번호이동 월~토 10:00~19:50) → FAQ → 같은 권역 다른 센터 3~5곳 → 전체 목록 링크. 공통 헤더·모바일 햄버거·푸터·모바일바·`styles.css`·`script.js`·Breadcrumb/LocalBusiness/FAQPage JSON-LD.
+- `centers.html` 카드: 제목 링크(`a.ct-link`) + `센터 안내 보기 →`(`a.ct-more`) + 카드 클릭 이동 스크립트(`CENTER-CARD-LINK 2026-12-18`, 버튼·링크 클릭은 그대로). `styles.css` 끝 `/* CENTER-DETAIL-2026-12-18 START */ ~ END`.
+- `sitemap.xml`에 75개 센터 URL(`/centers/{slug}/`) 추가, `_redirects`에 `/centers/ /centers 301`(목록 슬래시 정리).
+- 생성기 `saebom/build-centers-guide-2026-12-18.py`(재실행 안전) · 검증 `saebom/verify-centers-guide-2026-12-18.py`.
