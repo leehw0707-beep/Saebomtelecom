@@ -27,8 +27,9 @@ saebom-telecom-site/
 ├── guide/self-open.html # 실화면 13단계 셀프개통 가이드 — /guide/self-open 로 연결
 ├── guide/errors/index.html # 개통 실패 해결 20종(검색·분류 탭) — /guide/errors 로 연결 (2026-12-18 추가)
 ├── dealers/sample.html  # 파트너 복제 시스템 데모 — /dealers/sample 로 연결
-├── blog.html           # 블로그 허브 — /blog 로 연결 (카테고리 필터 + 글 카드 7장)
-├── blog/               # 글 상세 7편 — /blog/<슬러그> 로 연결
+├── blog.html           # 블로그 허브 — /blog 로 연결 (카테고리 필터 + 글 카드 8장)
+├── blog/               # 글 상세 8편 — /blog/<슬러그> 로 연결
+│   ├── post-08-usim-protection.html   # 유심보호서비스 해지·재가입 4단계
 │   ├── post-07-mvnohub.html           # 알뜰폰허브 신청 전 확인 7가지
 │   ├── notice-self-open.html          # 셀프개통 따라하기 (공지)
 │   ├── post-06-msafer.html            # 엠세이퍼 가입제한 해제
@@ -165,6 +166,7 @@ saebom-telecom-site/
 
 | 슬러그 | 제목 | 분류 | 기준일 |
 | --- | --- | --- | --- |
+| `post-08-usim-protection` | 유심보호서비스란? 기기변경 전 해지·재가입 순서 4단계 | 보안·투폰 | 2026-12-19 |
 | `post-07-mvnohub` | 알뜰폰허브, 신청 버튼 누르기 전에 확인할 7가지 | 알뜰요금 | 2026-12-18 |
 | `notice-self-open` | 온라인 셀프개통, 첫 화면에서 멈추지 않는 순서 | 셀프개통 (공지) | 2026-12-17 |
 | `post-06-msafer` | 엠세이퍼 가입제한, 건 적 없는데 개통이 막혔다면 | 보안·투폰 | 2026-12-17 |
