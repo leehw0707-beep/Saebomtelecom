@@ -27,15 +27,16 @@ saebom-telecom-site/
 ├── guide/self-open.html # 실화면 13단계 셀프개통 가이드 — /guide/self-open 로 연결
 ├── guide/errors/index.html # 개통 실패 해결 20종(검색·분류 탭) — /guide/errors 로 연결 (2026-12-18 추가)
 ├── dealers/sample.html  # 파트너 복제 시스템 데모 — /dealers/sample 로 연결
-├── blog.html           # 블로그 허브 — /blog 로 연결 (카테고리 필터 + 글 카드 6장)
-├── blog/               # 글 상세 6편 — /blog/<슬러그> 로 연결
+├── blog.html           # 블로그 허브 — /blog 로 연결 (카테고리 필터 + 글 카드 7장)
+├── blog/               # 글 상세 7편 — /blog/<슬러그> 로 연결
+│   ├── post-07-mvnohub.html           # 알뜰폰허브 신청 전 확인 7가지
 │   ├── notice-self-open.html          # 셀프개통 따라하기 (공지)
 │   ├── post-06-msafer.html            # 엠세이퍼 가입제한 해제
 │   ├── post-05-two-phone.html         # 투폰 개통·카톡
 │   ├── post-04-cost.html              # 선불폰 첫 달 비용
 │   ├── post-02-number-move.html       # 번호이동 사전동의
 │   └── post-01-convenience-usim.html  # 편의점 유심 셀프개통
-├── sitemap.xml         # 24개 URL (홈·방문센터·약관 3종·요금제·파트너·거점 7·블로그 허브·글 6·가이드 2·복제 데모)
+├── sitemap.xml         # 전체 URL 목록 (홈·방문센터 75곳·약관 3종·요금제·파트너·거점 7·블로그 허브·글 7·가이드·오류·복제 데모)
 ├── robots.txt          # 전체 허용 + sitemap 위치
 ├── _redirects          # Cloudflare Pages용 — 규칙 없이 안내 주석만 (확장자 없는 clean URL은 Pages가 자동 서빙. 200 리라이트는 308 루프라 제거)
 ├── styles.css          # 디자인 시스템 (진한 초록 #0B462B · 민트 #1B7F5C · 크림 #F4FAF7)
@@ -164,6 +165,7 @@ saebom-telecom-site/
 
 | 슬러그 | 제목 | 분류 | 기준일 |
 | --- | --- | --- | --- |
+| `post-07-mvnohub` | 알뜰폰허브, 신청 버튼 누르기 전에 확인할 7가지 | 알뜰요금 | 2026-12-18 |
 | `notice-self-open` | 온라인 셀프개통, 첫 화면에서 멈추지 않는 순서 | 셀프개통 (공지) | 2026-12-17 |
 | `post-06-msafer` | 엠세이퍼 가입제한, 건 적 없는데 개통이 막혔다면 | 보안·투폰 | 2026-12-17 |
 | `post-05-two-phone` | 투폰 개통, 공기계에 유심만 넣으면 될까? | 보안·투폰 | 2026-12-16 |
