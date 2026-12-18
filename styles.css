@@ -4349,3 +4349,74 @@ section[id], span[id] { scroll-margin-top: var(--scroll-offset); }
   .footer-identity { gap: 8px; }
   .fi-owner { font-size: 12px; }
 }
+
+/* WEAPONS-2026-12-18 START */
+/* 3대 무기: 한 달 먼저 써보기 · 친구 추천 5,000원 · 후기 인증 첫 충전 10% */
+.section-benefits { background: linear-gradient(180deg, #fff 0%, #F1FAF6 100%); padding: clamp(46px, 6vw, 78px) 0; }
+.bn-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+.bn-card {
+  position: relative; display: flex; flex-direction: column; gap: 10px;
+  background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius-lg);
+  padding: 28px 22px 22px; box-shadow: var(--shadow-md);
+  scroll-margin-top: var(--scroll-offset); min-width: 0;
+}
+.bn-card::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 6px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: linear-gradient(90deg, var(--forest), var(--emerald));
+}
+.bn-card:nth-child(2)::before { background: linear-gradient(90deg, #14624A, #2FA37A); }
+.bn-card:nth-child(3)::before { background: linear-gradient(90deg, #0B462B, #A7E7C8); }
+.bn-card-review { background: linear-gradient(180deg, #fff 0%, #F4FAF7 100%); border-color: rgba(11, 70, 43, .28); }
+.bn-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.bn-tag {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+  background: var(--forest); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .01em;
+  line-height: 1.4;
+}
+.bn-card-review .bn-tag { background: var(--coral-deep, #B94A32); }
+.bn-num { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--emerald); flex: none; }
+.bn-card h3 { font-size: clamp(1.12rem, 1.7vw, 1.4rem); line-height: 1.36; letter-spacing: -0.04em; color: var(--forest-deep); margin: 4px 0 0; }
+.bn-limit {
+  align-self: flex-start; display: inline-block; margin-top: -4px; padding: 3px 10px; border-radius: 8px;
+  background: #FFE9E1; color: #A6391F; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em;
+}
+.bn-desc { font-size: 14.5px; color: var(--body); line-height: 1.78; }
+.bn-desc b { color: var(--forest); font-weight: 800; }
+.bn-points, .bn-steps { display: grid; gap: 6px; margin: 2px 0; font-size: 13.5px; color: var(--body); line-height: 1.66; }
+.bn-points li { position: relative; padding-left: 15px; }
+.bn-points li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--emerald); }
+.bn-steps { counter-reset: bns; }
+.bn-steps li { position: relative; padding-left: 27px; counter-increment: bns; }
+.bn-steps li::before {
+  content: counter(bns); position: absolute; left: 0; top: 2px; width: 19px; height: 19px; border-radius: 50%;
+  background: var(--mint-soft); color: var(--forest); font-size: 11.5px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.bn-note { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line-strong); font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+.bn-cta {
+  display: inline-flex; align-items: center; justify-content: center; margin-top: 4px; padding: 12px 16px;
+  border-radius: 999px; background: var(--forest); color: #fff; font-size: 14px; font-weight: 800;
+  transition: transform .18s ease, background .18s ease;
+}
+.bn-cta:hover { background: var(--emerald); transform: translateY(-1px); }
+/* 창업·제휴 페이지 — 고객 추천과 딜러 수수료 구분 안내 */
+.bn-partner-wrap { padding-top: 0; }
+.bn-partner-note {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px;
+  margin: 0 0 clamp(14px, 2vw, 24px); padding: 16px 20px;
+  background: var(--cream); border: 1.5px solid var(--line-strong); border-left: 6px solid var(--emerald);
+  border-radius: var(--radius-sm); font-size: 13.5px; color: var(--body); line-height: 1.7;
+}
+.bn-pn-tag { flex: none; padding: 3px 9px; border-radius: 999px; background: var(--forest); color: #fff; font-size: 11.5px; font-weight: 800; }
+.bn-partner-note p { flex: 1 1 320px; margin: 0; min-width: 0; }
+.bn-partner-note strong { color: var(--forest-deep); }
+.bn-partner-note a { color: var(--emerald); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 980px) {
+  .bn-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .bn-card { padding: 24px 16px 18px; }
+  .bn-desc { font-size: 14px; }
+}
+/* WEAPONS-2026-12-18 END */
