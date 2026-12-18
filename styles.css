@@ -4831,12 +4831,12 @@ body.menu-open { overflow: hidden; }
 .esim-check ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .esim-check li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--cream, #F4FAF7); }
 .esim-ck { flex: 0 0 auto; display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 8px; font-size: 12px; font-weight: 900; color: #fff; }
-.esim-check li b { display: block; font-size: 13.5px; font-weight: 800; line-height: 1.45; }
+.esim-check li > div > b { display: block; font-size: 13.5px; font-weight: 800; line-height: 1.45; }
 .esim-check li p { margin-top: 2px; font-size: 12.5px; line-height: 1.6; }
 @media (max-width: 760px) { .esim-check ul { grid-template-columns: minmax(0, 1fr); } }
 /* 홈·셀프개통 페이지 eSIM 배너 */
 .esim-banner { padding-top: 8px; }
-.eb-card { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 22px; align-items: center; padding: 28px 30px; border-radius: 24px; }
+.eb-card { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 22px; align-items: center; padding: 28px 30px; border-radius: 24px; color: #fff; }
 .eb-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .08em; opacity: .92; }
 .eb-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
 .eb-card h2 { margin-top: 8px; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.3; letter-spacing: -.04em; font-weight: 900; color: #fff; }
@@ -4897,7 +4897,7 @@ body.menu-open { overflow: hidden; }
 /* eSIM 1폰 2번호 카드·배너 — 새봄 팔레트 */
 .esim-check-title { color: var(--forest); }
 .esim-ck { background: var(--emerald); }
-.esim-check li b { color: var(--forest); }
+.esim-check li > div > b { color: var(--forest); }
 .esim-check li p { color: var(--body); }
 .esim-check li p b { color: var(--forest); }
 .use-card { box-shadow: 0 10px 24px -24px rgba(11, 70, 43, .55); }

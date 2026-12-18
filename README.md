@@ -345,3 +345,14 @@ GitHub `leehw0707-beep/Saebomtelecom` `main` 브랜치에 연결되어 있어 `g
 - `centers.html` 카드: 제목 링크(`a.ct-link`) + `센터 안내 보기 →`(`a.ct-more`) + 카드 클릭 이동 스크립트(`CENTER-CARD-LINK 2026-12-18`, 버튼·링크 클릭은 그대로). `styles.css` 끝 `/* CENTER-DETAIL-2026-12-18 START */ ~ END`.
 - `sitemap.xml`에 75개 센터 URL(`/centers/{slug}/`) 추가, `_redirects`에 `/centers/ /centers 301`(목록 슬래시 정리).
 - 생성기 `saebom/build-centers-guide-2026-12-18.py`(재실행 안전) · 검증 `saebom/verify-centers-guide-2026-12-18.py`.
+
+
+## 2단계 — 가이드 5종 신설 + 오류 42종 확장 + eSIM 원스톱 (2026-12-18)
+
+- **가이드 5종 신설**(`guide/<slug>/index.html`, 주소 `/guide/<slug>/`): `face-auth`(안면인증 7단계·접속 3가지·3회 실패 건너뛰기·실패 원인 8가지 표·FAQ 9) · `line-limit`(180일 한도표 내국인 3·외국인 2·법인 4회선, credit.or.kr 조회, 엠세이퍼 가입제한 09:00~22:00 해제) · `prepaid-cancel`(잔액 0원→15일 수신 전용→30일 후 자동해지=총 45일, 해지 방식별 재개통, 일시정지 하루 146원·연 2회·90일) · `extra-services`(KT망 부가서비스 8종 단가표·LG망 차이·해외로밍·신청/해지) · `esim`(아래).
+- **eSIM(`/guide/esim/`) — 현장 확인 반영**: **L망(LG U+) 선불·후불만 개통**(K망 eSIM 미지원) · 만 19세 이상 내국인 · **본인 명의 번호 보유자만**(타인 명의·타인 명의 유심 혼용 불가) · `*#06#` EID 확인 · 1폰 2번호 6대 활용 · 모델번호+OMD 일련번호 입력 + 발급비 2,750원 · Wi-Fi에서 프로파일 다운로드/QR 등록 · 주의사항(삭제≠해지, NFC 교통카드 미지원, 기변 재발급 2,750원, 동시 통화 불가 등).
+  - 상단 **개통 전 필수 조건 체크 4가지** → **원스톱 4단계 플로우**(① `*#06#` EID 확인 → ② L망(LG U+) 선택 → ③ [유심보유 → 유심유형: ESIM] → ④ 발급비 2,750원 결제·프로파일 다운로드) → 바로 아래 주 CTA **`⚡ 상담 없이 바로 eSIM 셀프개통 시작하기`**(`https://www.n-telecom.co.kr/saebom`, 새창, 전용 링크 안내) → 보조 버튼 `막힐 때만` 카톡/문자 문의.
+  - 상단·하단에 "접수 전 카톡·문자로 단말기 및 현재 망 지원 여부를 먼저 확인해 드립니다" 안내.
+- **`/guide/errors/` 20종 → 42종**: 공통 12 · 안면인증 10 · K망(KT) 5 · L망(LG) 5 · K번호이동 5 · L번호이동 5. 필터 탭 7개(전체/공통/안면인증/K망(KT)/L망(LG)/K번호이동/L번호이동), 검색은 42종 전수 동작(real-time), 상단 **필독 블록**(안면인증 3분/10분, 아이폰 1회성 링크).
+- **연결**: 전 페이지 푸터에 `📚 가이드 모음` 허브(7링크) · `index.html`과 `/guide/self-open/`에 **eSIM 배너**(`#esim`, 4단계·후킹·주 CTA) · 각 가이드 하단에 관련 가이드 링크 · `sitemap.xml`에 5 URL 추가(`/guide/face-auth/` `/guide/line-limit/` `/guide/prepaid-cancel/` `/guide/extra-services/` `/guide/esim/`).
+- 생성기 `saebom/build-guides42-2026-12-18.py`(+`guides42_errors_data.py`·`guides42_guides_data.py`·`guides42_existing.json`) · 검증 `saebom/verify-guides42-2026-12-18.py`(831항목: 정적 479 + Playwright 로컬 352) · CSS `styles.css` 끝 `/* ==== GUIDES42-2026-12-18 START ==== */`.
