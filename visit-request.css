@@ -436,3 +436,63 @@
   .vr-promo-actions, .vr-promo-actions .btn { width: 100%; }
   .vr-promo-actions .btn { justify-content: center; text-align: center; }
 }
+
+/* ===== 4-WEAPON 2026-12-19: customer type · 30-min slot · eSIM · receipt ===== */
+.vr-docbox {
+  margin-top: 2px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--vr-info-bg);
+  border: 1.5px solid var(--vr-line-strong);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--vr-bodytext);
+  word-break: keep-all;
+}
+.vr-docbox[hidden] { display: none; }
+.vr-docbox b { color: var(--vr-ink); }
+.vr-docbox ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 3px; }
+.vr-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--vr-ink);
+  cursor: pointer;
+}
+.vr-check input {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin: 2px 0 0;
+  accent-color: var(--vr-p1);
+}
+.vr-esimbox {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--vr-info-bg);
+  border: 1.5px solid var(--vr-line-strong);
+}
+.vr-esimbox[hidden] { display: none; }
+.vr-esimbox .vr-hint { margin: 0; }
+.vr-receipt-line {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--vr-pill-bg);
+  border: 1.5px solid var(--vr-notice-line);
+  color: var(--vr-pill-ink);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.45;
+  text-align: center;
+  word-break: keep-all;
+}
+.vr-receipt-line[hidden] { display: none; }
+.vr-receipt-line b { font-size: 17px; letter-spacing: .02em; }
+.vr-receipt-line span { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; opacity: .82; }

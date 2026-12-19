@@ -46,6 +46,22 @@
     return n.getFullYear() + "-" + pad2(n.getMonth() + 1) + "-" + pad2(n.getDate()) + " " + pad2(n.getHours()) + ":" + pad2(n.getMinutes());
   }
 
+  /* 접수번호: PREFIX-YYYYMMDD-XXXX (혼동하기 쉬운 0/O/1/I 제외) */
+  function makeReceipt() {
+    var n = new Date();
+    var dateStr = "" + n.getFullYear() + pad2(n.getMonth() + 1) + pad2(n.getDate());
+    var chars = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+    var s = "";
+    try {
+      var arr = new Uint32Array(4);
+      (window.crypto || window.msCrypto).getRandomValues(arr);
+      for (var i = 0; i < 4; i++) s += chars.charAt(arr[i] % chars.length);
+    } catch (e) {
+      for (var j = 0; j < 4; j++) s += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return (CFG.receiptPrefix || "SB") + "-" + dateStr + "-" + s;
+  }
+
   function wrapLines(mctx, text, maxWidth, fontStr) {
     mctx.font = fontStr;
     var out = [];
@@ -141,19 +157,30 @@
 
     var y = stampBase + 34;
 
-    /* ---- 3. 입력 정보 카드 ---- */
+    /* ---- 2-2. 접수번호 밴드 ---- */
     var cardX = 48, cardW = W - 96, cardPad = 34;
     var innerX = cardX + cardPad, innerW = cardW - cardPad * 2;
+    if (d.receipt) {
+      var rbH = 104;
+      rr(cardX, y, cardW, rbH, 24, { fill: C.simBg, stroke: C.simLine, lw: 3 });
+      text(innerX, y + 36, K.labels.receipt, f(700, 24), C.simInk, "left", "alphabetic");
+      text(innerX, y + 86, d.receipt, f(800, 44), C.simInk, "left", "alphabetic");
+      y += rbH + 22;
+    }
+
+    /* ---- 3. 입력 정보 카드 ---- */
     var labelW = K.labelWidth || 206, gap = 22, valW = innerW - labelW - gap;
 
     var rows = [
       [K.labels.name, d.name],
       [K.labels.phone, d.phone],
+      [K.labels.customer, d.custLabel],
       [K.labels.center, d.centerLabel],
       [K.labels.when, d.when],
       [K.labels.net, d.net],
       [K.labels.type, d.type]
     ];
+    if (d.usimLabel) rows.push([K.labels.usim, d.usimLabel]);
     if (d.memo) rows.push([K.labels.memo, d.memo]);
 
     var labelF = f(600, 25);
@@ -304,6 +331,13 @@
   var dateEl = $("vrDate");
   var timeEl = $("vrTime");
   var memoEl = $("vrMemo");
+  var docBox = $("vrDocBox");
+  var esimEl = $("vrEsim");
+  var esimBox = $("vrEsimBox");
+  var esimL = $("vrEsimL");
+  var esimOwn = $("vrEsimOwn");
+  var receiptLine = $("vrReceiptLine");
+  var receiptNo = $("vrReceiptNo");
   var errEl = $("vrError");
   var resultWrap = $("vrResult");
   var placeholder = $("vrPlaceholder");
@@ -377,15 +411,77 @@
 
   function prefillFromQuery() {
     var q = getParam("center");
-    if (!q) return;
-    var hit = findCenter(q);
-    if (hit) {
-      centerSel.value = hit.slug;
-    } else {
-      centerSel.value = "__direct__";
-      if (centerDirect) centerDirect.value = q;
+    if (q) {
+      var hit = findCenter(q);
+      if (hit) {
+        centerSel.value = hit.slug;
+      } else {
+        centerSel.value = "__direct__";
+        if (centerDirect) centerDirect.value = q;
+      }
+      syncCenterDirect();
     }
-    syncCenterDirect();
+    var cq = getParam("cust");
+    if (cq) {
+      var map = { adult: "adult", minor: "minor", foreign: "foreign", foreigner: "foreign", corp: "corp" };
+      var cv = map[String(cq).toLowerCase()];
+      if (cv) {
+        var els = form.querySelectorAll('input[name="vrCust"]');
+        for (var k = 0; k < els.length; k++) els[k].checked = (els[k].value === cv);
+        syncCustDocs();
+      }
+    }
+    if (getParam("esim") === "1" && esimEl) {
+      esimEl.checked = true;
+      syncEsim();
+    }
+  }
+
+  /* ---------- 30분 단위 희망 시간 슬롯 ---------- */
+  function buildTimeSlots() {
+    if (!timeEl || timeEl.tagName !== "SELECT") return;
+    var start = CFG.timeStart == null ? 9 : CFG.timeStart;
+    var end = CFG.timeEnd == null ? 22 : CFG.timeEnd;
+    var html = '<option value="">' + esc(CFG.timeTbd || "시간 협의") + "</option>";
+    for (var m = start * 60; m <= end * 60; m += 30) {
+      var hh = pad2(Math.floor(m / 60)), mm = pad2(m % 60);
+      var label = hh + ":" + mm;
+      html += '<option value="' + label + '">' + label + "</option>";
+    }
+    timeEl.innerHTML = html;
+  }
+
+  /* ---------- 고객 유형 · 필요 서류 안내 ---------- */
+  function currentCust() {
+    var els = form.querySelectorAll('input[name="vrCust"]');
+    for (var i = 0; i < els.length; i++) if (els[i].checked) return els[i].value;
+    return "adult";
+  }
+
+  function custLabelOf(v) {
+    return (CFG.custLabels || {})[v] || v;
+  }
+
+  function syncCustDocs() {
+    if (!docBox) return;
+    var v = currentCust();
+    var html = (CFG.custDocs || {})[v] || "";
+    docBox.innerHTML = html;
+    docBox.hidden = !html;
+    docBox.setAttribute("data-cust", v);
+  }
+
+  /* ---------- eSIM 준비 상태 ---------- */
+  function syncEsim() {
+    var on = !!(esimEl && esimEl.checked);
+    if (esimBox) esimBox.hidden = !on;
+    if (on) {
+      var nets = form.querySelectorAll('input[name="vrNet"]');
+      for (var i = 0; i < nets.length; i++) nets[i].checked = (nets[i].value === "LG U+");
+    } else {
+      if (esimL) esimL.checked = false;
+      if (esimOwn) esimOwn.checked = false;
+    }
   }
 
   /* ---------- 값 읽기 ---------- */
@@ -429,17 +525,29 @@
     var types = form.querySelectorAll('input[name="vrType"]');
     for (var j = 0; j < types.length; j++) if (types[j].checked) type = types[j].value;
     var memo = memoEl ? memoEl.value.trim() : "";
+    var cust = currentCust();
+    var esim = !!(esimEl && esimEl.checked);
 
     if (!name) { showError(CFG.errors.name); if (nameEl) nameEl.focus(); return null; }
     if (phoneD.length < 9 || phoneD.length > 11) { showError(CFG.errors.phone); if (phoneEl) phoneEl.focus(); return null; }
     if (!c) { showError(CFG.errors.center); if (centerSel) centerSel.focus(); return null; }
     if (!dateV) { showError(CFG.errors.date); if (dateEl) dateEl.focus(); return null; }
+    if (esim) {
+      if (cust !== "adult") { showError(CFG.errors.esimAdult); return null; }
+      if (!(esimL && esimL.checked) || !(esimOwn && esimOwn.checked)) { showError(CFG.errors.esimCheck); return null; }
+      net = "LG U+";
+    }
     showError("");
 
+    if (!state.receipt) state.receipt = makeReceipt();
     var when = dateText(dateV) + " " + (timeV || CFG.timeTbd);
     return {
+      receipt: state.receipt,
       name: name,
       phone: formatPhone(phoneRaw),
+      cust: cust,
+      custLabel: custLabelOf(cust),
+      usimLabel: esim ? (CFG.esimLabel || "eSIM") : "",
       centerLabel: centerLabelOf(c),
       centerName: c.name,
       when: when,
@@ -453,12 +561,15 @@
   function buildSummary(d) {
     var L = CFG.smsLabels;
     var out = [CFG.smsHeader];
+    out.push(L.receipt + ": " + d.receipt);
     out.push(L.center + ": " + d.centerLabel);
     out.push(L.name + ": " + d.name);
     out.push(L.phone + ": " + d.phone);
+    out.push(L.customer + ": " + d.custLabel);
     out.push(L.when + ": " + d.when);
     out.push(L.net + ": " + d.net);
     out.push(L.type + ": " + d.type);
+    if (d.usimLabel) out.push(L.usim + ": " + d.usimLabel);
     if (d.memo) out.push(L.memo + ": " + d.memo);
     if (CFG.simNoteSms) out.push(CFG.simNoteSms);
     if (CFG.smsFooter) out.push(CFG.smsFooter);
@@ -485,7 +596,7 @@
     replay(ctx, built.ops);
 
     state.lastCanvas = canvas;
-    var fname = CFG.filePrefix + "_" + fileSafe(d.name) + "_" + (d.stamp.slice(0, 10).replace(/-/g, "") + "_" + d.stamp.slice(11).replace(":", "")) + ".png";
+    var fname = CFG.filePrefix + "_" + fileSafe(d.name) + "_" + String(d.receipt || "").replace(/[^A-Za-z0-9-]/g, "") + ".png";
     state.filename = fname;
 
     if (canvas.toBlob) {
@@ -522,6 +633,10 @@
       if (previewImg) previewImg.src = state.url;
       if (placeholder) placeholder.hidden = true;
       if (resultWrap) resultWrap.hidden = false;
+      if (receiptLine && receiptNo) {
+        receiptNo.textContent = d.receipt || "";
+        receiptLine.hidden = !d.receipt;
+      }
 
       if (smsEl) smsEl.setAttribute("href", "sms:" + CFG.phoneRaw + "?body=" + encodeURIComponent(state.summary));
       if (smsPreview) smsPreview.textContent = state.summary;
@@ -587,6 +702,20 @@
 
   on(centerSel, "change", syncCenterDirect);
 
+  Array.prototype.forEach.call(form.querySelectorAll('input[name="vrCust"]'), function (el) {
+    on(el, "change", syncCustDocs);
+  });
+
+  on(esimEl, "change", syncEsim);
+  Array.prototype.forEach.call(form.querySelectorAll('input[name="vrNet"]'), function (el) {
+    on(el, "change", function () {
+      if (el.value === "KT" && el.checked && esimEl && esimEl.checked) {
+        esimEl.checked = false;
+        syncEsim();
+      }
+    });
+  });
+
   on(phoneEl, "blur", function () {
     var d = digits(phoneEl.value);
     if (d.length === 10 || d.length === 11) phoneEl.value = formatPhone(d);
@@ -597,11 +726,15 @@
     if (centerSel) centerSel.value = "";
     if (centerDirect) centerDirect.value = "";
     syncCenterDirect();
+    syncCustDocs();
+    syncEsim();
     showError("");
-    state.blob = null; state.data = null; state.summary = "";
+    state.blob = null; state.data = null; state.summary = ""; state.receipt = null;
     if (resultWrap) resultWrap.hidden = true;
     if (placeholder) placeholder.hidden = false;
     if (previewImg) previewImg.removeAttribute("src");
+    if (receiptLine) receiptLine.hidden = true;
+    if (receiptNo) receiptNo.textContent = "";
     if (nameEl) nameEl.focus();
   });
 
@@ -640,7 +773,10 @@
 
   /* ---------- 초기화 ---------- */
   buildSelect();
+  buildTimeSlots();
   syncCenterDirect();
+  syncCustDocs();
+  syncEsim();
   prefillFromQuery();
   if (dateEl) {
     try {

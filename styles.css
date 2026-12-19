@@ -4916,3 +4916,40 @@ body.menu-open { overflow: hidden; }
 
 /* ===== 2026-12-18: 푸터 독립 채널 고지 ===== */
 .footer-license { margin: 12px auto 0; font-size: 11.5px; line-height: 1.7; color: rgba(231, 243, 237, .42); }
+
+/* EDITOR-NOTE-2026-12-19 — 편집정보 박스 + 지역 더보기 칩 */
+.editor-note {
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  border: 1px solid rgba(15, 23, 42, .14);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, .03);
+  font-size: 12px;
+  line-height: 1.6;
+  color: inherit;
+  text-align: left;
+  word-break: keep-all;
+}
+.editor-note b { font-weight: 700; }
+.region-more-links {
+  margin: 22px 0 6px;
+  padding: 16px 18px;
+  border: 1px solid rgba(15, 23, 42, .12);
+  border-radius: 16px;
+  background: #fff;
+}
+.rml-title { margin: 0 0 10px; font-size: 14px; font-weight: 800; color: inherit; }
+.rml-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.rml-chips a {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, .16);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  color: inherit;
+}
+.rml-chips a:hover { border-color: currentColor; }
