@@ -541,7 +541,7 @@
     <div class="ynb-head">
       <p class="ynb-eyebrow">BP FINDER</p>
       <h2 id="bpfTitle">내 근처 방문지점, 동네 이름으로 바로 찾기</h2>
-      <p class="ynb-sub">동네·구·역·시 이름을 넣으면 전국 <strong>75곳</strong> 앤텔레콤 대리점(BP) 중 가까운 곳을 바로 보여드립니다. 지점마다 방문 예약 문자가 열립니다.</p>
+      <p class="ynb-sub">동네·구·역·시 이름을 넣으면 전국 <strong>75곳</strong> 앤텔레콤 대리점(BP) 중 가까운 곳을 거리 배지와 함께 가까운 순으로 보여드립니다. 지점마다 방문 예약 문자가 열립니다.</p>
     </div>
 
     <div class="bpf" data-bpf>
@@ -549,16 +549,22 @@
         <label class="bpf-label" for="bpfInput">지역·지점 검색</label>
         <div class="bpf-inputrow">
           <svg class="bpf-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M16 16l4.2 4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <input id="bpfInput" class="bpf-input" type="search" inputmode="search" autocomplete="off" placeholder="동네·구·역·시 입력 (예: 파주, 일산, 건대, 부산)" data-bpf-input aria-describedby="bpfCount" />
+          <input id="bpfInput" class="bpf-input" type="search" inputmode="search" autocomplete="off" placeholder="동네·구·역·시 입력 (예: 파주, 일산, 강남, 서면, 해운대)" data-bpf-input aria-describedby="bpfCount" />
           <button type="button" class="bpf-reset" data-bpf-reset hidden>초기화</button>
         </div>
       </form>
       <div class="bpf-quick" role="group" aria-label="빠른 지역 선택"><button type="button" class="bpf-chip" data-bpf-q="서울" aria-pressed="false">서울</button><button type="button" class="bpf-chip" data-bpf-q="경기" aria-pressed="false">경기</button><button type="button" class="bpf-chip" data-bpf-q="인천" aria-pressed="false">인천</button><button type="button" class="bpf-chip" data-bpf-q="부산" aria-pressed="false">부산</button><button type="button" class="bpf-chip" data-bpf-q="대구" aria-pressed="false">대구</button><button type="button" class="bpf-chip" data-bpf-q="광주" aria-pressed="false">광주</button><button type="button" class="bpf-chip" data-bpf-q="대전" aria-pressed="false">대전</button><button type="button" class="bpf-chip" data-bpf-q="울산" aria-pressed="false">울산</button></div>
+      <p class="bpf-hotlabel">인기 지역</p>
+      <div class="bpf-quick bpf-quick-hot" role="group" aria-label="인기 지역"><button type="button" class="bpf-chip bpf-chip-hot" data-bpf-q="파주" aria-pressed="false">파주</button><button type="button" class="bpf-chip bpf-chip-hot" data-bpf-q="일산" aria-pressed="false">일산</button><button type="button" class="bpf-chip bpf-chip-hot" data-bpf-q="강남" aria-pressed="false">강남</button><button type="button" class="bpf-chip bpf-chip-hot" data-bpf-q="홍대" aria-pressed="false">홍대</button><button type="button" class="bpf-chip bpf-chip-hot" data-bpf-q="서면" aria-pressed="false">서면</button><button type="button" class="bpf-chip bpf-chip-hot" data-bpf-q="해운대" aria-pressed="false">해운대</button><button type="button" class="bpf-chip bpf-chip-hot" data-bpf-q="수원" aria-pressed="false">수원</button><button type="button" class="bpf-chip bpf-chip-hot" data-bpf-q="동탄" aria-pressed="false">동탄</button></div>
+      <div class="bpf-georow">
+        <button type="button" class="bpf-geo" data-bpf-geo>📍 내 위치로 가까운 곳 찾기</button>
+        <span class="bpf-geomsg" data-bpf-geomsg hidden></span>
+      </div>
       <p class="bpf-count" id="bpfCount" data-bpf-count aria-live="polite"><b>전국 75곳 · 전체 방문지점</b></p>
       <div class="bpf-grid" data-bpf-grid></div>
       <p class="bpf-empty" data-bpf-empty hidden>이 지역에 등록된 방문지점이 없습니다. 가까운 권역을 검색하거나, 지점이 멀면 <b>비대면 셀프개통</b>(신규 매일 08:00~21:50)을 이용해 주세요.</p>
       <button type="button" class="bpf-morebtn" data-bpf-more hidden>더 보기</button>
-      <p class="bpf-note">표시된 지역은 지점명과 시·군·구 기준입니다. <b>상세 주소·전화·지점별 운영 시간은 예약 확인 후 안내</b>합니다. 지도 버튼은 지점명과 지역으로 지도 서비스를 검색합니다.</p>
+      <p class="bpf-note">지도 버튼은 <b>앤텔레콤 센터 안내(2026-12-20 확인)</b> 기준 도로명 주소로 네이버지도·카카오맵·구글지도를 엽니다. 주소가 확인되지 않은 지점은 예약 후 약도를 바로 안내합니다.</p>
       <div class="bpf-foot">
         <a class="bpf-all" href="centers.html">전체 75곳 방문센터 목록 보기 →</a>
         <a class="bpf-all bpf-all-alt" href="/visit-request">방문개통 요청서 만들기 →</a>
@@ -568,6 +574,12 @@
   </div>
 </section>
 <!-- BPF-WIDGET 2026-12-20 END -->
+
+
+
+
+
+
 
 
 
