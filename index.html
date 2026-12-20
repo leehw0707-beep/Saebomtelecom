@@ -125,6 +125,7 @@
   <link rel="stylesheet" href="/channelio.css" data-channelio="2026-12-20" />
 
 <link rel="stylesheet" href="./conversion-kit.css" data-kit="2026-12-20" />
+<link rel="stylesheet" href="./lead-reviews.css" data-lead="2026-12-20" />
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -489,7 +490,69 @@
 </section>
 <!-- HERO-PARTNER-BAND END -->
 
-<!-- UPGRADE-YESNO-BPF 2026-12-20 START -->
+<!-- LEAD-WIDGET-REVIEWS 2026-12-20 START -->
+<!-- ============ 10초 체크: 내 상황 → 결과 카톡/문자로 받기 ============ -->
+<section class="lr-sec lr-check-sec" id="ten-check" aria-labelledby="lrCheckTitle">
+  <div class="wrap">
+    <div class="lr-head">
+      <p class="lr-eyebrow">10-SECOND CHECK</p>
+      <h2 id="lrCheckTitle">내 상황 10초 체크 → 결과를 카톡·문자로 받기</h2>
+      <p class="lr-sub">세 가지만 누르면 <strong>예상 가능 여부</strong> · <strong>첫 결제 예상 금액</strong> · <strong>주의 한 줄</strong>을 바로 보여드립니다. 입력한 내용은 저장되지 않습니다.</p>
+    </div>
+
+    <div class="lr-widget" data-lr-widget data-lr-brand="saebom" data-lr-phone="01077034456" data-lr-kakao="https://pf.kakao.com/_DBGeX/chat">
+      <div class="lr-steps">
+        <div class="lr-step">
+          <p class="lr-q"><span class="lr-q-no">1</span>지금 상황은?</p>
+          <div class="lr-chips" role="group" aria-label="지금 상황">
+            <button type="button" class="lr-chip" data-lr-group="situation" data-lr-value="unpaid" aria-pressed="false">타사 미납·정지</button>
+            <button type="button" class="lr-chip" data-lr-group="situation" data-lr-value="mnp" aria-pressed="false">번호 그대로 이동</button>
+            <button type="button" class="lr-chip" data-lr-group="situation" data-lr-value="new" aria-pressed="false">새 번호·세컨폰</button>
+          </div>
+        </div>
+        <div class="lr-step">
+          <p class="lr-q"><span class="lr-q-no">2</span>원하는 데이터는?</p>
+          <div class="lr-chips" role="group" aria-label="원하는 데이터">
+            <button type="button" class="lr-chip" data-lr-group="data" data-lr-value="12" aria-pressed="false">가볍게 12,100원</button>
+            <button type="button" class="lr-chip" data-lr-group="data" data-lr-value="39" aria-pressed="false">무제한 39,600원</button>
+            <button type="button" class="lr-chip" data-lr-group="data" data-lr-value="46" aria-pressed="false">5G 464 46,400원</button>
+          </div>
+        </div>
+        <div class="lr-step">
+          <p class="lr-q"><span class="lr-q-no">3</span>유심은 있나요?</p>
+          <div class="lr-chips" role="group" aria-label="유심 유무">
+            <button type="button" class="lr-chip" data-lr-group="usim" data-lr-value="have" aria-pressed="false">있음</button>
+            <button type="button" class="lr-chip" data-lr-group="usim" data-lr-value="none" aria-pressed="false">없음</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lr-result" data-lr-result aria-live="polite">
+        <p class="lr-ph" data-lr-ph>위에서 세 가지를 고르면 여기에 <b>예상 가능 여부 · 첫 결제 예상 금액 · 주의 한 줄</b>이 바로 나옵니다.</p>
+        <div class="lr-res-body" data-lr-body hidden>
+          <span class="lr-res-badge" data-lr-badge></span>
+          <p class="lr-res-title" data-lr-title></p>
+          <p class="lr-res-desc" data-lr-desc></p>
+          <p class="lr-res-plan" data-lr-plan></p>
+          <div class="lr-res-price">
+            <p class="lr-res-price-label">첫 결제 예상 금액</p>
+            <p class="lr-res-price-num"><strong data-lr-total></strong><span data-lr-total-unit>원</span></p>
+            <p class="lr-res-price-break" data-lr-break></p>
+            <p class="lr-res-price-note" data-lr-usimnote></p>
+          </div>
+          <p class="lr-res-warn"><span class="lr-res-warn-ico" aria-hidden="true">!</span><span data-lr-warn></span></p>
+          <div class="lr-res-actions">
+            <a class="lr-btn lr-btn-kakao" data-lr-kakao-btn href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">💬 이 결과 그대로 카톡 보내기</a>
+            <a class="lr-btn lr-btn-sms" data-lr-sms-btn href="sms:01077034456?body=%5B%EC%83%88%EB%B4%84%ED%86%B5%EC%8B%A0%2010%EC%B4%88%20%EC%B2%B4%ED%81%AC%20%EA%B2%B0%EA%B3%BC%5D">📱 이 결과 문자로 받기·예약</a>
+          </div>
+          <p class="lr-copy-status" data-lr-copy-status role="status" aria-live="polite"></p>
+          <p class="lr-tiny">이 결과는 일반적인 안내입니다. 실제 개통 가능 여부와 금액은 접수 시점의 확인으로 확정됩니다. 버튼을 누르면 <b>결과가 복사</b>되고 카톡 창 또는 문자 앱이 열립니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="ynb-sec" id="yesno" aria-labelledby="ynbTitle">
   <div class="wrap">
     <div class="ynb-head">
@@ -1604,6 +1667,77 @@
   </div>
 </section>
 
+<!-- ============ 실제 개통 후기 & 상황별 안내 ============ -->
+<section class="lr-sec lr-reviews-sec" id="real-reviews" aria-labelledby="lrRevTitle">
+  <div class="wrap">
+    <div class="lr-head">
+      <p class="lr-eyebrow">REAL REVIEWS &amp; EXAMPLES</p>
+      <h2 id="lrRevTitle">실제 개통 후기 &amp; 상황별 안내</h2>
+      <p class="lr-sub">후기는 지어내지 않습니다. <strong>실제로 개통하신 고객이 보내주신 후기</strong>만 이 자리에 올라가고, 상황별 안내는 <strong>예시</strong>라고 정직하게 표시합니다. 개통 전 상담 사례는 <strong>‘실제 상담 사례’</strong>로 후기와 구분해 표시합니다.</p>
+    </div>
+
+    <div class="lr-reviews" data-lr-reviews data-lr-brand="saebom" data-src="./reviews.json">
+      <div class="lr-empty" data-lr-empty>
+        <span class="lr-empty-badge" data-lr-event>오픈 기념 · 첫 후기 안내 (~12/31)</span>
+        <span class="lr-empty-badge" data-lr-event-off hidden>첫 후기 안내</span>
+        <h3>실제 개통 후기를 기다리고 있어요</h3>
+        <p>아직 공개된 개통 후기가 없습니다. 후기를 지어내지 않으며, 실제로 개통하신 분이 보내주신 후기가 도착하면 이 자리에 그대로 올라갑니다.</p>
+        <div class="lr-empty-benefit" data-lr-event>
+          <strong>~12/31 · 30일 이상 요금제 개통 후 후기 인증 시 첫 충전금 10% 추가</strong>
+          <span>첫 충전 1회 한정 · 1인 1회 · 혜택을 받은 후기에는 ‘혜택 제공’ 표시가 함께 붙습니다.</span>
+        </div>
+        <div class="lr-empty-benefit" data-lr-event-off hidden>
+          <strong>실제 개통 후기를 기다리고 있어요 · 카톡으로 솔직한 이용 후기를 남겨 주세요</strong>
+          <span>후기는 지어내지 않으며, 실제로 개통하신 분이 보내주신 후기만 이 자리에 올라갑니다.</span>
+        </div>
+        <a class="lr-btn lr-btn-kakao" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">💬 후기 보내기 (카톡)</a>
+        <p class="lr-tiny">고객이 보내고 동의한 후기만, 이름은 이니셜로 올립니다.</p>
+      </div>
+    </div>
+
+    <div class="lr-examples">
+      <div class="lr-examples-head">
+        <span class="lr-ex-badge">안내 예시 · 실제 고객 후기 아님</span>
+        <h3>상황별 개통 안내 예시</h3>
+        <p>아래 3장은 실제 고객 후기가 아니라, 자주 묻는 상황별 개통 안내를 예시로 정리한 것입니다. 실제 가능 여부와 금액은 접수 시점에 확정됩니다.</p>
+      </div>
+      <div class="lr-ex-grid">
+        <article class="lr-ex-card">
+          <div class="lr-ex-top"><span class="lr-ex-no">01</span><span class="lr-ex-tag">안내 예시</span></div>
+          <h4>타사 미납·정지 중 새 번호</h4>
+          <p>타사 통신비 미납·정지는 선불 신규개통과 별개입니다. 본인 명의 새 번호로 개통 가능한 경우가 많고, 앤텔레콤 자사 미납·엠세이퍼 가입제한·최근 180일 3회선 초과는 별도로 확인합니다.</p>
+          <dl class="lr-ex-facts">
+            <div><dt>첫 결제</dt><dd>17,100원~<span class="lr-kr">12,100원 요금제 + 다이소 고고비 유심 5,000원 기준</span></dd></div>
+            <div><dt>접수 시간</dt><dd>당일 신규 08:00~21:50</dd></div>
+          </dl>
+          <p class="lr-ex-note">안내 예시 · 실제 고객 후기 아님</p>
+        </article>
+        <article class="lr-ex-card">
+          <div class="lr-ex-top"><span class="lr-ex-no">02</span><span class="lr-ex-tag">안내 예시</span></div>
+          <h4>기존 번호 그대로 번호이동</h4>
+          <p>미납이 있으면 완납 후 이동할 수 있고, 최근 3개월 안에 개통·명의변경·번호이동 이력이 있으면 해제 절차가 필요합니다. 기존 회선은 먼저 해지하지 마세요.</p>
+          <dl class="lr-ex-facts">
+            <div><dt>첫 결제</dt><dd>20,900원~<span class="lr-kr">12,100원 요금제 + 유심 8,800원 기준</span></dd></div>
+            <div><dt>접수 시간</dt><dd>월~토 10:00~19:50<span class="lr-kr">일요일·신정·설날·추석 당일 불가</span></dd></div>
+          </dl>
+          <p class="lr-ex-note">안내 예시 · 실제 고객 후기 아님</p>
+        </article>
+        <article class="lr-ex-card">
+          <div class="lr-ex-top"><span class="lr-ex-no">03</span><span class="lr-ex-tag">안내 예시</span></div>
+          <h4>5G 단말기·데이터 넉넉히</h4>
+          <p>L망 5G 선불 464(20GB+·46,400원)입니다. 5G 단말기에서만 사용할 수 있고, 통화·문자는 기본제공입니다.</p>
+          <dl class="lr-ex-facts">
+            <div><dt>첫 결제</dt><dd>55,200원<span class="lr-kr">46,400원 요금제 + 유심 8,800원</span></dd></div>
+            <div><dt>요금제</dt><dd>L망 5G 선불 464<span class="lr-kr">20GB+ · 46,400원 · 5G 단말기 필요</span></dd></div>
+          </dl>
+          <p class="lr-ex-note">안내 예시 · 실제 고객 후기 아님</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- LEAD-WIDGET-REVIEWS 2026-12-20 END -->
+
 <!-- ============ FAQ ============ -->
 <section class="section section-faq" id="faq">
   <div class="wrap faq-wrap">
@@ -1987,6 +2121,7 @@
 </script>
 
 <script src="./bp-finder.js"></script>
+<script src="./lead-reviews.js"></script>
 <!-- CHANNELIO 2026-12-20 START -->
 <button type="button" id="ch-custom-launcher" class="ch-launcher" aria-label="채널톡 상담 열기">
   <span class="ch-launcher-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.4-9.4 7.6 0 2.7 1.7 5 4.2 6.4l-1 3.3c-.1.3.2.6.5.4l3.9-2.4c.6.1 1.2.1 1.8.1 5.2 0 9.4-3.4 9.4-7.8S17.2 3.2 12 3.2z"/></svg></span>
