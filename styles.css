@@ -1073,6 +1073,13 @@ section[id], span[id] { scroll-margin-top: var(--scroll-offset); }
   color: var(--emerald);
   border: 1px solid rgba(27, 127, 92, .2);
 }
+.plan-badge.badge-5g {
+  background: linear-gradient(90deg, #C2410C, #EA580C);
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: .03em;
+  box-shadow: 0 4px 10px -4px rgba(194, 65, 12, .7);
+}
 .plan-card h3 {
   font-size: 16.5px;
   letter-spacing: -0.035em;
