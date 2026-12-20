@@ -21,6 +21,7 @@
 .ann-emoji{font-size:15px;line-height:1}
 .ann-text{min-width:0}
 .ann-text b{font-weight:800}
+.ann-bar .ann-text,.ann-bar .ann-text b,.ann-bar .ann-link,.ann-bar .ann-go{color:#fff}
 .ann-go{display:inline-flex;align-items:center;gap:3px;flex-shrink:0;padding:3px 11px;border-radius:999px;
   background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);font-size:12.5px;font-weight:800;white-space:nowrap}
 .ann-close{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;
@@ -48,6 +49,7 @@ body[data-ann-shift="1"] .site-header{top:var(--ann-h,44px)}
 .kit-emblem .ke-text{display:flex;flex-direction:column;min-width:0}
 .kit-emblem .ke-text b{font-size:14.5px;font-weight:800;letter-spacing:-.01em;color:var(--kit-1)}
 .kit-emblem .ke-text i{font-style:normal;font-size:12px;font-weight:700;color:var(--kit-body);opacity:.85}
+.hero .kit-emblem{display:flex;width:fit-content;margin:0 0 14px}
 @media (max-width:480px){
   .kit-emblem{padding:7px 12px 7px 8px;gap:8px}
   .kit-emblem svg{width:40px;height:40px}
