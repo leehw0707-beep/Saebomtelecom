@@ -1,0 +1,26 @@
+/* ============================================================
+   CHANNELIO 2026-12-20 — Channel Talk custom launcher (saebom)
+   모바일 하단 고정 CTA 바 위로 자동 배치(인라인 스크립트가 bottom 계산)
+   ============================================================ */
+#ch-custom-launcher.ch-launcher{
+  position:fixed; right:16px; bottom:24px; z-index:95;
+  display:inline-flex; align-items:center; gap:7px;
+  padding:11px 15px 11px 13px; border:1.5px solid rgba(255,255,255,.35); border-radius:999px;
+  background:#0B462B; color:#fff; cursor:pointer; font-family:inherit;
+  font-size:13.5px; font-weight:800; line-height:1.2; letter-spacing:-.01em;
+  box-shadow:0 12px 28px -10px rgba(11,70,43,.55), 0 2px 6px rgba(15,23,42,.16);
+  transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+  -webkit-tap-highlight-color:transparent; text-align:left;
+}
+#ch-custom-launcher.ch-launcher:hover{transform:translateY(-2px); filter:brightness(1.07)}
+#ch-custom-launcher.ch-launcher:active{transform:translateY(0)}
+#ch-custom-launcher.ch-launcher:focus-visible{outline:3px solid #FFE7A8; outline-offset:2px}
+.ch-launcher-ico{display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; flex:none}
+.ch-launcher-ico svg{display:block; width:20px; height:20px}
+.ch-launcher-label{white-space:nowrap}
+@media (max-width:560px){
+  #ch-custom-launcher.ch-launcher{right:12px; padding:10px 13px 10px 11px; font-size:12.5px; gap:6px}
+  .ch-launcher-ico{width:20px; height:20px}
+  .ch-launcher-ico svg{width:18px; height:18px}
+}
+@media print{ #ch-custom-launcher.ch-launcher{display:none!important} }
