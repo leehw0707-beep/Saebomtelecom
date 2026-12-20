@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="./styles.css" />
+<link rel="stylesheet" href="./bp-finder.css" />
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {
@@ -455,6 +456,135 @@
 </section>
 <!-- HERO-PARTNER-BAND END -->
 
+<!-- UPGRADE-YESNO-BPF 2026-12-20 START -->
+<section class="ynb-sec" id="yesno" aria-labelledby="ynbTitle">
+  <div class="wrap">
+    <div class="ynb-head">
+      <p class="ynb-eyebrow">1-MINUTE GUIDE</p>
+      <h2 id="ynbTitle">1분이면 개통 방법이 정해집니다</h2>
+      <p class="ynb-sub"><strong>“신용카드 또는 네이버 인증서가 있나요?”</strong> 하나만 누르면 비대면 셀프개통과 방문개통 중 오늘 가능한 방법을 알려드립니다.</p>
+    </div>
+
+    <div class="ynb" data-yn>
+      <div class="ynb-q">
+        <p class="ynb-q-kicker">Q. 1분 개통 방법 찾기</p>
+        <p class="ynb-q-text">신용카드 또는 네이버 인증서가 있나요?</p>
+        <p class="ynb-q-sub">YES → 집에서 비대면 셀프개통 · NO → 가까운 방문지점에서 대면 개통</p>
+        <div class="ynb-btns" role="group" aria-label="신용카드 또는 네이버 인증서 보유 여부">
+          <button type="button" class="ynb-btn ynb-yes" data-yn-btn="yes" aria-pressed="false"><b>YES</b><span>비대면 셀프개통</span></button>
+          <button type="button" class="ynb-btn ynb-no" data-yn-btn="no" aria-pressed="false"><b>NO</b><span>방문 개통</span></button>
+        </div>
+      </div>
+
+      <p class="ynb-ph" data-yn-ph>위 <b>YES</b> 또는 <b>NO</b>를 눌러 주세요. 준비물과 바로 할 수 있는 방법을 보여드립니다.</p>
+
+      <div class="ynb-panel ynb-panel-yes" data-yn-panel="yes" hidden>
+        <div class="ynb-panel-head">
+          <span class="ynb-badge ynb-badge-yes">YES — 비대면 셀프개통 가능</span>
+          <h3>집에서 5분, 유심만 있으면 오늘 접수됩니다</h3>
+          <p>본인 명의 간편인증서(카카오·토스·PASS·KB국민·신한) 또는 네이버 인증서가 있고, 신분증 원본이 있으면 비대면으로 접수합니다. 결제는 본인 명의 카드·계좌로 합니다.</p>
+        </div>
+        <div class="ynb-cols">
+          <div class="ynb-box">
+            <h4>먼저 준비할 유심 — 통신망에 맞게 하나만</h4>
+            <ul class="ynb-list"><li><b>L망(LG U+)</b> 다이소 고고비 유심 5,000원(NFC 미지원) · 모두의 유심 원칩 8,800원(이마트24·스토리웨이)</li><li><b>K망(KT)</b> KT 바로유심 8,800원(CU·GS25·이마트24)</li><li><b>유심 없이</b> L망 eSIM 발급비 2,750원 — eSIM 지원 기기, 만 19세 이상 내국인·본인 명의 번호 보유자만</li></ul>
+            <p class="ynb-tiny">개통 완료 확인 전에는 유심을 꽂지 마세요. 유심 재고와 가격은 매장마다 다를 수 있습니다.</p>
+          </div>
+          <div class="ynb-box">
+            <h4>접수 시간</h4>
+            <ul class="ynb-time">
+              <li><span>신규 개통</span><b>매일 08:00~21:50</b></li>
+              <li><span>번호이동</span><b>월~토 10:00~19:50</b></li>
+            </ul>
+            <p class="ynb-tiny">네이버 인증서는 앤텔레콤 멤버십 앱으로 개통합니다. 카톡에 <b>‘네이버 인증서로 개통’</b>이라고 남겨 주세요. 미성년자·법인·외국인(여권)은 방문 대면으로 진행합니다.</p>
+          </div>
+        </div>
+        <div class="ynb-actions">
+          <a class="ynb-act ynb-act-1" href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">⚡ 셀프개통 바로가기</a>
+          <a class="ynb-act ynb-act-2" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">💬 카톡으로 셀프개통 상담</a>
+          <a class="ynb-act ynb-act-3" href="guide/self-open.html">📖 셀프개통 13단계 가이드</a>
+        </div>
+      </div>
+
+      <div class="ynb-panel ynb-panel-no" data-yn-panel="no" hidden>
+        <div class="ynb-panel-head">
+          <span class="ynb-badge ynb-badge-no">NO — 방문 개통 추천</span>
+          <h3>신분증 원본만 챙겨 가까운 방문지점에서 개통하세요</h3>
+          <p>전국 75곳 앤텔레콤 대리점(BP)이 새봄통신의 방문 예약을 무료로 연결합니다. 아래 BP FINDER에서 동네·역 이름으로 가까운 지점을 찾아보세요.</p>
+        </div>
+        <div class="ynb-box">
+          <h4>방문 전 준비물</h4>
+          <ul class="ynb-list"><li><b>신분증 원본</b> 외국인은 여권 또는 ARC 원본</li><li><b>본인 명의 휴대폰</b> 번호이동이면 기존 유심·기기 정보도 함께</li><li><b>유심</b> 미리 산 유심(편의점·다이소) 지참 가능 · 현장 수령은 지점 재고 확인 · 별도 개통수수료 없음</li><li><b>예약 코드</b> 예약 후 회신받은 예약 확인 문구</li></ul>
+        </div>
+        <div class="ynb-actions">
+          <button type="button" class="ynb-act ynb-act-1" data-bpf-goto>📍 BP FINDER로 가까운 지점 찾기</button>
+          <a class="ynb-act ynb-act-2" href="sms:01077034456?body=%5B%EC%83%88%EB%B4%84%ED%86%B5%EC%8B%A0%20%EA%B0%9C%ED%86%B5%EC%98%88%EC%95%BD%5D%0A%EC%9D%B4%EB%A6%84%3A%0A%EC%A7%80%EC%97%AD%3A%0A%EB%B0%A9%EC%8B%9D(%EC%85%80%ED%94%84%2F%EB%B0%A9%EB%AC%B8)%3A%0A%ED%86%B5%EC%8B%A0%EB%A7%9D(KT%2FLG)%3A">📱 문자 10초 예약</a>
+          <a class="ynb-act ynb-act-2" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">💬 카톡 상담</a>
+          <a class="ynb-act ynb-act-3" href="/visit-request">🧾 방문개통 요청서 만들기</a>
+        </div>
+        <p class="ynb-tiny">방문 예약은 담당자 확인 연락 후 확정되며, 상세 위치는 예약 확인 때 안내합니다.</p>
+      </div>
+
+      <div class="ynb-mnp">
+        <h4>번호이동 전 3가지만 확인하세요</h4>
+        <ol class="ynb-mnp-list"><li><b>최근 3개월 안에 개통·명의변경·번호이동을 했나요?</b><span>이력이 있으면 번호이동이 막힙니다. 별도 해제 절차가 있으니 먼저 확인하세요.</span></li><li><b>밀린 요금(미납)이나 정지된 회선이 있나요?</b><span>미납은 완납 후 다시 신청, 부정사용 정지 번호는 새 번호 신규가입으로 가야 합니다.</span></li><li><b>약정·할부금이 남았나요?</b><span>번호이동은 가능하지만 사전동의에서 할인반환금·남은 할부금을 확인하고 동의합니다. 기존 회선은 먼저 해지하지 마세요.</span></li></ol>
+        <a class="ynb-mnp-link" href="/blog/post-10-mnp-checklist">번호이동 체크 5가지 자세히 보기 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- UPGRADE-YESNO-BPF 2026-12-20 END -->
+
+<!-- BPF-WIDGET 2026-12-20 START -->
+<section class="bpf-sec" id="bp-finder" aria-labelledby="bpfTitle">
+  <div class="wrap">
+    <div class="ynb-head">
+      <p class="ynb-eyebrow">BP FINDER</p>
+      <h2 id="bpfTitle">내 근처 방문지점, 동네 이름으로 바로 찾기</h2>
+      <p class="ynb-sub">동네·구·역·시 이름을 넣으면 전국 <strong>75곳</strong> 앤텔레콤 대리점(BP) 중 가까운 곳을 바로 보여드립니다. 지점마다 방문 예약 문자가 열립니다.</p>
+    </div>
+
+    <div class="bpf" data-bpf>
+      <form class="bpf-search" role="search" onsubmit="return false;" action="#">
+        <label class="bpf-label" for="bpfInput">지역·지점 검색</label>
+        <div class="bpf-inputrow">
+          <svg class="bpf-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M16 16l4.2 4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="bpfInput" class="bpf-input" type="search" inputmode="search" autocomplete="off" placeholder="동네·구·역·시 입력 (예: 파주, 일산, 건대, 부산)" data-bpf-input aria-describedby="bpfCount" />
+          <button type="button" class="bpf-reset" data-bpf-reset hidden>초기화</button>
+        </div>
+      </form>
+      <div class="bpf-quick" role="group" aria-label="빠른 지역 선택"><button type="button" class="bpf-chip" data-bpf-q="서울" aria-pressed="false">서울</button><button type="button" class="bpf-chip" data-bpf-q="경기" aria-pressed="false">경기</button><button type="button" class="bpf-chip" data-bpf-q="인천" aria-pressed="false">인천</button><button type="button" class="bpf-chip" data-bpf-q="부산" aria-pressed="false">부산</button><button type="button" class="bpf-chip" data-bpf-q="대구" aria-pressed="false">대구</button><button type="button" class="bpf-chip" data-bpf-q="광주" aria-pressed="false">광주</button><button type="button" class="bpf-chip" data-bpf-q="대전" aria-pressed="false">대전</button><button type="button" class="bpf-chip" data-bpf-q="울산" aria-pressed="false">울산</button></div>
+      <p class="bpf-count" id="bpfCount" data-bpf-count aria-live="polite"><b>전국 75곳 · 전체 방문지점</b></p>
+      <div class="bpf-grid" data-bpf-grid></div>
+      <p class="bpf-empty" data-bpf-empty hidden>이 지역에 등록된 방문지점이 없습니다. 가까운 권역을 검색하거나, 지점이 멀면 <b>비대면 셀프개통</b>(신규 매일 08:00~21:50)을 이용해 주세요.</p>
+      <button type="button" class="bpf-morebtn" data-bpf-more hidden>더 보기</button>
+      <p class="bpf-note">표시된 지역은 지점명과 시·군·구 기준입니다. <b>상세 주소·전화·지점별 운영 시간은 예약 확인 후 안내</b>합니다. 지도 버튼은 지점명과 지역으로 지도 서비스를 검색합니다.</p>
+      <div class="bpf-foot">
+        <a class="bpf-all" href="centers.html">전체 75곳 방문센터 목록 보기 →</a>
+        <a class="bpf-all bpf-all-alt" href="/visit-request">방문개통 요청서 만들기 →</a>
+      </div>
+      <noscript><p class="bpf-note">목록은 <a href="centers.html">방문센터 75곳</a> 페이지에서 보실 수 있습니다.</p></noscript>
+    </div>
+  </div>
+</section>
+<!-- BPF-WIDGET 2026-12-20 END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!-- WEAPONS:BENEFITS -->
 <section class="section section-benefits" id="benefits" aria-labelledby="benefitsTitle">
   <div class="wrap">
@@ -497,7 +627,7 @@
       </article>
 
       <article class="bn-card bn-card-review" id="review">
-        <div class="bn-head"><span class="bn-tag">🎉 오픈 기념 연말 이벤트 (~12/31)</span><span class="bn-num" aria-hidden="true">03</span></div>
+        <div class="bn-head"><span class="bn-tag">🎉 오픈 기념 연말 이벤트 (~12/31) <span class="evd" data-ev-dday></span></span><span class="bn-num" aria-hidden="true">03</span></div>
         <h3>후기 인증하면<br />첫 충전금 10% 지원</h3>
         <p class="bn-limit">첫 충전 1회 한정 · 1인 1회</p>
         <p class="bn-desc"><b>2026년 12월 31일까지</b>의 오픈 기념 연말 이벤트입니다. <b>30일 이상 요금제</b>로 개통한 고객이 구글 리뷰·인스타그램 스토리·카톡 후기 중 하나를 인증하면, <b>첫 충전 1회 한정</b>으로 첫 충전금의 <b>10%</b>를 더해 드립니다. 파주에서 개통했든 전국 75개 방문센터에서 개통했든 저희와 카톡으로 직접 처리해 드려요.</p>
@@ -1798,5 +1928,6 @@
 })();
 </script>
 
+<script src="./bp-finder.js"></script>
 </body>
 </html>

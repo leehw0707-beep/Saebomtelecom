@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="./bp-finder.css" />
 <script>document.documentElement.classList.add('js');</script>
 <title>방문센터 — 전국 앤텔레콤 방문지점 75곳 (권역 필터·지점 검색) | 새봄통신</title>
 <meta name="description" content="앤텔레콤과 계약된 전국 방문지점 75곳을 서울·경기·인천·충청·경상·전라·강원·제주 권역 필터와 지점 이름·시군구 검색으로 찾아봅니다. 지점마다 방문 개통 예약 문자가 열리고, 지점이 멀면 비대면 셀프개통(신규 08:00~21:50)으로 전국 어디서나 개통할 수 있습니다. 2026-12-18 확인." />
@@ -206,7 +207,7 @@
       <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span> 방문센터 · 앤텔레콤 방문지점 75곳</p>
       <h1 class="reveal">전국 <span class="hl">75곳</span>,<br />가까운 지점에서<br />개통합니다</h1>
       <p class="hero-sub reveal">
-        앤텔레콤과 계약된 <strong>전국 방문지점 <strong>75곳</strong>입니다. 권역을 고르거나 지점 이름·시군구로 찾아보세요.<br class="pc" />
+        앤텔레콤과 계약된 <strong>전국 방문지점 75곳</strong>입니다. 권역을 고르거나 지점 이름·시군구로 찾아보세요.<br class="pc" />
         방문이 어려우면 <strong>비대면 셀프개통</strong>은 전국 어디서나 08:00~21:50 접수됩니다.
       </p>
       <p class="gmeta"><span>목록 확인 2026-12-18</span><span>앤텔레콤 방문지점 안내 기준</span></p>
@@ -303,7 +304,7 @@
 <section class="section section-plans-full" id="list">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">FIND A CENTER</p>
+      <p class="eyebrow">BP FINDER · FIND A CENTER</p>
       <h2>권역을 고르거나, 동네 이름으로 찾으세요</h2>
       <p class="section-sub">권역 8개 · 지점 75곳. 검색창에는 <strong>지점 이름이나 시·군·구</strong>를 넣으면 됩니다. 예: 파주, 금천, 부산</p>
     </div>
@@ -314,7 +315,19 @@
         <button class="pl-reset" type="button" data-ct-reset>검색·필터 초기화</button>
       </div>
 
-      <div class="ct-search">
+      
+
+
+
+
+
+      <!-- BPF-HUB 2026-12-20 START -->
+<div class="bpf-hub" data-bpf-hub>
+  <p class="bpf-hub-title">BP FINDER · 빠른 지역</p>
+  <div class="bpf-quick bpf-quick-hub" role="group" aria-label="빠른 지역 선택"><button type="button" class="bpf-chip" data-bpf-hub-q="서울" aria-pressed="false">서울</button><button type="button" class="bpf-chip" data-bpf-hub-q="경기" aria-pressed="false">경기</button><button type="button" class="bpf-chip" data-bpf-hub-q="인천" aria-pressed="false">인천</button><button type="button" class="bpf-chip" data-bpf-hub-q="부산" aria-pressed="false">부산</button><button type="button" class="bpf-chip" data-bpf-hub-q="대구" aria-pressed="false">대구</button><button type="button" class="bpf-chip" data-bpf-hub-q="광주" aria-pressed="false">광주</button><button type="button" class="bpf-chip" data-bpf-hub-q="대전" aria-pressed="false">대전</button><button type="button" class="bpf-chip" data-bpf-hub-q="울산" aria-pressed="false">울산</button></div>
+</div>
+<!-- BPF-HUB 2026-12-20 END -->
+<div class="ct-search">
         <label class="ct-search-label" for="ctInput">지점 찾기</label>
         <input id="ctInput" class="ct-search-input" type="search" placeholder="지점 이름 또는 시·군·구 (예: 파주, 강남, 부산)" data-ct-input autocomplete="off" />
       </div>
@@ -1319,5 +1332,6 @@
   });
 })();
 </script>
+<script src="./bp-finder.js"></script>
 </body>
 </html>
