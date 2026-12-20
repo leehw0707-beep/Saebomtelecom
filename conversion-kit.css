@@ -1,0 +1,176 @@
+/* ============================================================
+   CONVERSION KIT 2026-12-20 (saebom)
+   1) 상단 슬림 공지 바  2) 시니어 친화 방문개통 히어로·Q&A
+   3) 안면인증 도우미    4) 온라인 개통 판매점 신뢰 엠블럼
+   ============================================================ */
+:root{
+  --kit-1:#07301D; --kit-2:#0B462B; --kit-acc:#A7E7C8;
+  --kit-soft:#E7F7EE; --kit-cream:#F4FAF7;
+  --kit-ink:#0F172A; --kit-body:#35443D; --kit-line:rgba(11,70,43,.14);
+  --kit-btn1:#1B7F5C; --kit-btn2:#0B462B;
+}
+
+/* ---------- 1. 상단 슬림 공지 바 ---------- */
+.ann-bar{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:8px 46px 8px 16px;background:linear-gradient(90deg,var(--kit-1) 0%,var(--kit-2) 100%);
+  color:#fff;font-size:14px;font-weight:700;line-height:1.35;letter-spacing:-.01em;text-align:center;z-index:66}
+.ann-bar.is-hidden{display:none!important}
+.ann-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;min-width:0;
+  color:inherit;text-decoration:none}
+.ann-link:hover .ann-go{text-decoration:underline}
+.ann-emoji{font-size:15px;line-height:1}
+.ann-text{min-width:0}
+.ann-text b{font-weight:800}
+.ann-go{display:inline-flex;align-items:center;gap:3px;flex-shrink:0;padding:3px 11px;border-radius:999px;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);font-size:12.5px;font-weight:800;white-space:nowrap}
+.ann-close{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;
+  border:0;background:rgba(255,255,255,.18);color:#fff;font-size:18px;line-height:1;cursor:pointer;padding:0;
+  display:flex;align-items:center;justify-content:center;font-family:inherit}
+.ann-close:hover{background:rgba(255,255,255,.34)}
+.ann-close:focus-visible{outline:3px solid var(--kit-acc);outline-offset:2px}
+.ann-short{display:none}
+@media (max-width:640px){
+  .ann-bar{padding:7px 40px 7px 12px;font-size:12.5px}
+  .ann-full{display:none}
+  .ann-short{display:inline}
+  .ann-go{font-size:11.5px;padding:2px 9px}
+}
+/* 헤더가 fixed인 사이트(개통하는 언니)만 body[data-ann-shift="1"] 사용 */
+body[data-ann-shift="1"] .ann-bar{position:sticky;top:0}
+body[data-ann-shift="1"] .site-header{top:var(--ann-h,44px)}
+@media print{.ann-bar{display:none!important}}
+
+/* ---------- 4. 신뢰 엠블럼 (온라인 개통 판매점 · 앤텔레콤 파트너) ---------- */
+.kit-emblem{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:8px 14px 8px 10px;
+  border-radius:16px;background:#fff;border:1.5px solid var(--kit-line);
+  box-shadow:0 8px 20px -14px rgba(15,23,42,.4);color:var(--kit-1);text-align:left;line-height:1.25}
+.kit-emblem svg{flex:none;display:block}
+.kit-emblem .ke-text{display:flex;flex-direction:column;min-width:0}
+.kit-emblem .ke-text b{font-size:14.5px;font-weight:800;letter-spacing:-.01em;color:var(--kit-1)}
+.kit-emblem .ke-text i{font-style:normal;font-size:12px;font-weight:700;color:var(--kit-body);opacity:.85}
+@media (max-width:480px){
+  .kit-emblem{padding:7px 12px 7px 8px;gap:8px}
+  .kit-emblem svg{width:40px;height:40px}
+  .kit-emblem .ke-text b{font-size:13.5px}
+  .kit-emblem .ke-text i{font-size:11.5px}
+}
+
+/* ---------- 2. 시니어 친화 방문개통 히어로 ---------- */
+.vs-hero{position:relative;overflow:hidden;
+  padding:clamp(32px,5vw,60px) 0 clamp(28px,4.4vw,50px);
+  background:radial-gradient(720px 380px at 88% 0%,var(--kit-soft) 0%,rgba(255,255,255,0) 70%),
+             linear-gradient(160deg,#FFFFFF 0%,var(--kit-cream) 100%);
+  border-bottom:1px solid var(--kit-line)}
+.vs-inner{max-width:980px;margin:0 auto;text-align:center}
+.vs-inner .kit-emblem{display:flex;width:fit-content;margin:0 auto 14px;box-shadow:0 10px 24px -18px rgba(15,23,42,.45)}
+.vs-kicker{display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;font-size:13px;font-weight:800;
+  letter-spacing:.1em;color:var(--kit-2);text-transform:uppercase}
+.vs-title{margin:0 0 14px;font-size:clamp(42px,8.2vw,86px);line-height:1.06;letter-spacing:-.045em;font-weight:900;
+  color:var(--kit-1);word-break:keep-all}
+.vs-title .vs-hl{color:var(--kit-2)}
+.vs-title .vs-en-title{display:block;margin-top:12px;font-size:.4em;line-height:1.2;letter-spacing:-.02em;font-weight:800;color:var(--kit-1)}
+.vs-sub{margin:0 auto;max-width:760px;font-size:clamp(17px,2.5vw,23px);line-height:1.5;font-weight:800;
+  color:var(--kit-body);word-break:keep-all}
+.vs-sub .vs-en{display:block;margin-top:6px;font-size:.9em;font-weight:600;opacity:.9}
+.vs-cta-row{margin:26px 0 6px}
+.vs-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:min(360px,88vw);
+  padding:20px 34px;border-radius:999px;background:linear-gradient(180deg,var(--kit-btn1) 0%,var(--kit-btn2) 100%);
+  color:#fff;font-size:clamp(20px,2.8vw,26px);font-weight:900;letter-spacing:-.02em;text-decoration:none;
+  box-shadow:0 18px 36px -16px var(--kit-btn2);transition:transform .15s ease,box-shadow .15s ease}
+.vs-btn:hover{transform:translateY(-2px);box-shadow:0 22px 40px -16px var(--kit-btn2)}
+.vs-btn:focus-visible{outline:3px solid var(--kit-acc);outline-offset:3px}
+.vs-btn .vs-arr{font-size:1.05em;line-height:1}
+.vs-cta-note{margin:12px 0 0;font-size:13.5px;font-weight:600;color:var(--kit-body);opacity:.8}
+.vs-hours{margin:26px auto 0;max-width:780px;padding:4px 22px 8px;border-radius:22px;background:#fff;
+  border:2px solid var(--kit-line);box-shadow:0 16px 34px -26px rgba(15,23,42,.45);text-align:left}
+.vs-hours-title{display:flex;align-items:center;gap:8px;margin:12px 0 2px;font-size:14.5px;font-weight:800;
+  letter-spacing:.05em;color:var(--kit-2)}
+.vs-hours ul{list-style:none;margin:0;padding:0}
+.vs-hours li{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-top:1px dashed var(--kit-line);font-weight:700}
+.vs-hours li:first-child{border-top:0}
+.vs-h-ico{flex:none;width:30px;height:30px;border-radius:10px;background:var(--kit-soft);
+  display:inline-flex;align-items:center;justify-content:center;font-size:16px;line-height:1}
+.vs-h-txt{min-width:0}
+.vs-h-k{display:block;font-size:13.5px;font-weight:800;letter-spacing:.02em;color:var(--kit-2)}
+.vs-h-v{display:block;font-size:clamp(16.5px,2.2vw,19.5px);font-weight:800;line-height:1.45;color:var(--kit-ink);word-break:keep-all}
+.vs-h-v .vs-en{display:block;font-size:.86em;font-weight:600;color:var(--kit-body)}
+@media (max-width:640px){
+  .vs-hours{padding:2px 16px 6px;border-radius:18px}
+  .vs-hours li{gap:10px;padding:12px 0}
+  .vs-btn{padding:18px 24px}
+}
+
+/* ---------- 2-b. Q&A 7문 아코디언 ---------- */
+.vs-qna{padding:clamp(28px,4.4vw,48px) 0;background:#fff;border-bottom:1px solid var(--kit-line)}
+.vs-qna-head{max-width:920px;margin:0 auto 16px;text-align:center}
+.vs-qna-eyebrow{margin:0 0 6px;font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--kit-2)}
+.vs-qna-title{margin:0 0 6px;font-size:clamp(24px,3.6vw,36px);font-weight:900;letter-spacing:-.03em;color:var(--kit-ink);word-break:keep-all}
+.vs-qna-sub{margin:0;font-size:15px;line-height:1.6;color:var(--kit-body)}
+.vs-qna-sub .vs-en{display:block;margin-top:5px;font-size:.92em;opacity:.9}
+.vs-q-list{max-width:920px;margin:0 auto;display:grid;gap:10px}
+.vs-q{background:#fff;border:1.5px solid var(--kit-line);border-radius:16px;overflow:hidden;transition:border-color .15s ease,box-shadow .15s ease}
+.vs-q[open]{border-color:var(--kit-2);box-shadow:0 12px 26px -22px rgba(15,23,42,.45)}
+.vs-q summary{position:relative;display:flex;align-items:center;gap:11px;padding:17px 50px 17px 18px;
+  font-size:clamp(16.5px,2.2vw,19px);font-weight:800;line-height:1.45;color:var(--kit-ink);cursor:pointer;
+  list-style:none;word-break:keep-all}
+.vs-q summary::-webkit-details-marker{display:none}
+.vs-q summary:hover{background:var(--kit-cream)}
+.vs-q summary:focus-visible{outline:3px solid var(--kit-acc);outline-offset:-3px}
+.vs-q .vs-q-no{flex:none;display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;
+  border-radius:9px;background:var(--kit-soft);color:var(--kit-1);font-size:13px;font-weight:900;line-height:1}
+.vs-q summary::after{content:"+";position:absolute;right:19px;top:50%;transform:translateY(-50%);
+  font-size:24px;font-weight:800;line-height:1;color:var(--kit-2)}
+.vs-q[open] summary::after{content:"\2212"}
+.vs-q-a{margin:0;padding:0 20px 18px 56px;font-size:clamp(15.5px,2vw,17.5px);line-height:1.72;color:var(--kit-body);word-break:keep-all}
+.vs-q-a .vs-en{display:block;margin-top:7px;font-size:.92em;line-height:1.62;opacity:.92}
+@media (max-width:640px){.vs-q-a{padding:0 18px 16px}}
+
+/* 기존 vr-hero 제목(h1→h2) 호환 */
+.vr-hero h2.vr-hero-h2{margin:8px 0 12px;font-size:clamp(25px,3.8vw,38px);line-height:1.28;letter-spacing:-.03em;
+  font-weight:800;color:var(--vr-ink,#0F172A);word-break:keep-all}
+
+/* ---------- 3. 안면인증 도우미 버튼 + 모달 ---------- */
+.fa-helper{position:fixed;left:16px;bottom:24px;z-index:94;display:inline-flex;align-items:center;gap:7px;
+  padding:11px 15px 11px 12px;border-radius:999px;border:1.5px solid var(--kit-line);background:#fff;
+  color:var(--kit-1);font-family:inherit;font-size:13.5px;font-weight:800;line-height:1.2;letter-spacing:-.01em;
+  cursor:pointer;text-align:left;box-shadow:0 12px 26px -10px rgba(15,23,42,.42),0 2px 6px rgba(15,23,42,.14);
+  transition:transform .15s ease,box-shadow .15s ease}
+.fa-helper:hover{transform:translateY(-2px)}
+.fa-helper:focus-visible{outline:3px solid var(--kit-acc);outline-offset:2px}
+.fa-helper-ico{font-size:16px;line-height:1}
+@media (max-width:560px){.fa-helper{left:12px;padding:10px 13px 10px 10px;font-size:12.5px}}
+body.fa-open{overflow:hidden}
+.fa-modal[hidden]{display:none!important}
+.fa-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center}
+.fa-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.62)}
+.fa-panel{position:relative;width:100%;max-width:640px;max-height:90vh;overflow-y:auto;background:#fff;
+  border-radius:24px 24px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 30px 70px -30px rgba(15,23,42,.6)}
+.fa-x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--kit-line);
+  background:#fff;color:var(--kit-ink);font-size:17px;line-height:1;cursor:pointer;padding:0;
+  display:flex;align-items:center;justify-content:center;font-family:inherit}
+.fa-x:hover{background:var(--kit-cream)}
+.fa-kicker{margin:0 0 4px;font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--kit-2)}
+.fa-title{margin:0 0 6px;padding-right:44px;font-size:clamp(20px,3vw,25px);font-weight:900;letter-spacing:-.02em;color:var(--kit-ink);word-break:keep-all}
+.fa-lead{margin:0 0 14px;font-size:14.5px;line-height:1.6;color:var(--kit-body);word-break:keep-all}
+.fa-lead .fa-en{display:block;margin-top:5px;font-size:.95em;opacity:.95}
+.fa-steps{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:9px;counter-reset:fa}
+.fa-steps li{position:relative;padding:13px 14px 13px 46px;border-radius:14px;border:1.5px solid var(--kit-line);
+  background:var(--kit-cream);font-size:15px;line-height:1.6;color:var(--kit-body);word-break:keep-all;counter-increment:fa}
+.fa-steps li::before{content:counter(fa);position:absolute;left:11px;top:12px;width:25px;height:25px;border-radius:8px;
+  background:var(--kit-1);color:#fff;font-size:12.5px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.fa-steps li b{display:block;margin-bottom:2px;font-size:15.5px;font-weight:800;color:var(--kit-ink)}
+.fa-steps li .fa-en{display:block;margin-top:3px;font-size:14px;opacity:.95}
+.fa-steps li.fa-key{border-color:var(--kit-2);background:#fff;box-shadow:0 10px 24px -20px rgba(15,23,42,.5)}
+.fa-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fa-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:14px 12px;border-radius:14px;
+  font-family:inherit;font-size:15px;font-weight:800;line-height:1.3;text-decoration:none;border:0;cursor:pointer;text-align:center}
+.fa-btn-kakao{background:#FEE500;color:#3A1D1D}
+.fa-btn-chat{background:var(--kit-1);color:#fff}
+.fa-btn-sms{grid-column:1/-1;background:#fff;color:var(--kit-1);border:1.5px solid var(--kit-line)}
+.fa-tip{margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--kit-body);opacity:.85;text-align:center}
+@media (min-width:641px){
+  .fa-modal{align-items:center;padding:24px}
+  .fa-panel{border-radius:24px;padding:26px 26px 22px}
+}
+@media (prefers-reduced-motion:reduce){.ann-bar,.vs-btn,.fa-helper,.vs-q{transition:none}}
