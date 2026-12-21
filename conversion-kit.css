@@ -188,3 +188,120 @@ body.fa-open{overflow:hidden}
   .fa-panel{border-radius:24px;padding:26px 26px 22px}
 }
 @media (prefers-reduced-motion:reduce){.ann-bar,.vs-btn,.fa-helper,.vs-q{transition:none}}
+/* ============================================================
+   XMAS PROMO 2026-12-21 — 12월 프로모션(D-10) 크리스마스 시즌 비주얼
+   노출 기간: 2026-12-01 00:00 ~ 2026-12-31 23:59:59 KST
+   JS가 html.xmas-on / #annBar.is-xmas 를 토글 → 기간 종료 시 자동 해제·464 띠 복귀
+   무거운 외부 이미지·GIF 없이 인라인 SVG + CSS 애니메이션만 사용
+   ============================================================ */
+/* --- 기간 토글: 기본은 464 공지, .is-xmas 일 때만 크리스마스 프로모션 --- */
+.ann-bar:not(.is-xmas) .ann-x{display:none!important}
+.ann-bar.is-xmas .ann-base{display:none!important}
+
+/* --- 상단 띠: 딥 크리스마스 레드 → 루비 그라데이션 + 골드 쉬머 스윕 --- */
+.ann-bar.is-xmas{overflow:hidden;padding:8px 46px 8px 14px;
+  background:linear-gradient(100deg,#991B1B 0%,#DC2626 46%,#B91C1C 100%);
+  box-shadow:inset 0 2px 0 rgba(253,230,138,.42),inset 0 -2px 0 rgba(127,29,29,.55)}
+.ann-bar.is-xmas::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(420px 80px at 18% 0%,rgba(255,214,102,.30),transparent 70%),
+             radial-gradient(420px 90px at 82% 100%,rgba(255,214,102,.18),transparent 70%)}
+.ann-bar.is-xmas::after{content:"";position:absolute;top:-10%;bottom:-10%;left:-40%;width:40%;pointer-events:none;
+  background:linear-gradient(100deg,transparent 0%,rgba(255,226,140,.10) 30%,rgba(255,236,170,.58) 50%,rgba(255,226,140,.10) 70%,transparent 100%);
+  transform:translateX(0) skewX(-14deg);animation:xmasSweep 4.4s ease-in-out infinite}
+.ann-bar.is-xmas .ann-link{position:relative;z-index:1}
+.ann-bar.is-xmas .ann-close{z-index:2;background:rgba(127,29,29,.5);border:1px solid rgba(253,230,138,.62)}
+.ann-bar.is-xmas .ann-close:hover{background:rgba(127,29,29,.82)}
+.ann-tree{display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:0;
+  filter:drop-shadow(0 0 5px rgba(255,214,102,.65));animation:xmasTreeGlow 2.4s ease-in-out infinite}
+.ann-tree svg{display:block}
+.ann-bar.is-xmas .ann-pill-gold{background:linear-gradient(180deg,#FEF3C7 0%,#FBBF24 100%);color:#7F1D1D;
+  border:1px solid #FDE68A;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 10px rgba(251,191,36,.5);
+  font-weight:900;letter-spacing:.02em}
+.ann-bar.is-xmas .ann-text,.ann-bar.is-xmas .ann-text b{color:#fff}
+.ann-bar.is-xmas .ann-gold{color:#FFE27A;text-shadow:0 1px 0 rgba(127,29,29,.55)}
+.ann-bar.is-xmas .ann-go{background:rgba(127,29,29,.42);border:1px solid #FDE68A;color:#FEF3C7}
+.ann-kr{display:block;font-weight:700;opacity:.96}
+.tb{transform-box:fill-box;transform-origin:center;animation:xmasTwinkle 1.5s ease-in-out infinite}
+.tb2{animation-delay:.18s}.tb3{animation-delay:.36s}.tb4{animation-delay:.54s}.tb5{animation-delay:.72s}
+.tb6{animation-delay:.9s}.tb7{animation-delay:1.08s}.tb8{animation-delay:1.26s}.tb9{animation-delay:1.44s}
+@keyframes xmasSweep{0%{transform:translateX(0) skewX(-14deg)}60%,100%{transform:translateX(360%) skewX(-14deg)}}
+@keyframes xmasTwinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.28;transform:scale(.72)}}
+@keyframes xmasTreeGlow{0%,100%{filter:drop-shadow(0 0 4px rgba(255,214,102,.55))}50%{filter:drop-shadow(0 0 9px rgba(255,214,102,.95))}}
+@keyframes xpTwinkle{0%,100%{opacity:.18;transform:scale(.8) rotate(0deg)}50%{opacity:.95;transform:scale(1.18) rotate(18deg)}}
+@media (max-width:640px){
+  .ann-bar.is-xmas{padding:5px 34px 5px 8px;font-size:11px;line-height:1.32}
+  .ann-bar.is-xmas .ann-link{gap:3px 5px}
+  .ann-tree svg{width:19px;height:22px}
+  .ann-bar.is-xmas .ann-pill-gold{font-size:9px;padding:1px 6px;letter-spacing:.01em}
+  .ann-bar.is-xmas .ann-go{display:none}
+  .ann-kr{font-size:10.5px;line-height:1.3}
+}
+
+/* --- 홈 이벤트 섹션: 크리스마스 프로모션 카드 --- */
+.xmas-promo{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;
+  max-width:966px;margin:0 auto clamp(18px,2.4vw,24px);padding:18px 22px;border-radius:20px;
+  border:2px solid #F5C451;color:#fff;
+  background:radial-gradient(520px 200px at 0% 0%,rgba(255,226,140,.24),transparent 70%),
+             linear-gradient(110deg,#7F1D1D 0%,#991B1B 34%,#B91C1C 68%,#7F1D1D 100%);
+  box-shadow:0 18px 40px -26px rgba(127,29,29,.65),0 0 0 4px rgba(245,196,81,.14)}
+.xmas-promo[hidden]{display:none!important}
+.xmas-promo::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(360px 140px at 100% 0%,rgba(255,214,102,.20),transparent 70%),
+             radial-gradient(360px 140px at 0% 100%,rgba(255,214,102,.14),transparent 70%)}
+.xmas-promo::after{content:"";position:absolute;top:-15%;bottom:-15%;left:-35%;width:30%;pointer-events:none;
+  background:linear-gradient(100deg,transparent 0%,rgba(255,236,170,.06) 30%,rgba(255,236,170,.42) 50%,rgba(255,236,170,.06) 70%,transparent 100%);
+  transform:translateX(0) skewX(-14deg);animation:xmasSweep 5.2s ease-in-out infinite}
+.xmas-promo > *{position:relative;z-index:1}
+.xp-sparkle{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:0}
+.xp-sp{position:absolute;font-style:normal;color:#FFE9A8;opacity:.2;line-height:1;text-shadow:0 0 8px rgba(255,214,102,.8);
+  animation:xpTwinkle 2.8s ease-in-out infinite}
+.xp-sp1{top:5%;left:2.6%;font-size:14px}
+.xp-sp2{top:5%;right:3%;font-size:13px;animation-delay:.5s}
+.xp-sp3{bottom:6%;right:2.4%;font-size:15px;animation-delay:1.05s}
+.xp-sp4{top:6%;left:45%;font-size:15px;color:#FFFFFF;animation-delay:1.5s}
+.xp-sp5{bottom:7%;left:29%;font-size:12px;animation-delay:2.05s}
+.xp-tree{display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:0;
+  filter:drop-shadow(0 0 10px rgba(255,214,102,.55));animation:xmasTreeGlow 2.4s ease-in-out infinite}
+.xp-tree svg{display:block}
+.xp-body{min-width:0}
+.xp-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 6px;font-size:12px;font-weight:800;line-height:1.4}
+.xp-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;
+  background:linear-gradient(180deg,#FEF3C7 0%,#FBBF24 100%);color:#7F1D1D;font-weight:900;letter-spacing:.02em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 12px rgba(251,191,36,.55)}
+.xp-dday{color:#FDE68A;display:inline-flex;align-items:center;gap:4px}
+.xp-dday .evd,.xp-dday .xp-evd{margin:0;background:rgba(127,29,29,.55);color:#FDE68A;border:1px solid rgba(253,230,138,.55);font-size:11px}
+.xp-title{margin:0 0 6px;font-size:clamp(17px,2.3vw,23px);line-height:1.34;font-weight:900;letter-spacing:-.02em;color:#fff;word-break:keep-all}
+.xp-gold{color:#FFE27A;text-shadow:0 1px 0 rgba(127,29,29,.55)}
+.xp-desc{margin:0 0 6px;font-size:14px;line-height:1.62;color:#FFF7E6;word-break:keep-all}
+.xp-desc b{color:#FFE27A;font-weight:800}
+.xp-cond{margin:0;font-size:12px;font-weight:700;line-height:1.55;color:#FDE68A;opacity:.96;word-break:keep-all}
+.xp-kr{display:block;margin:4px 0 0;font-size:12.5px;font-weight:700;line-height:1.55;color:#FDE68A;word-break:keep-all}
+.xp-actions{display:flex;flex-direction:column;gap:8px;flex:none}
+.xp-cta{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border-radius:999px;
+  background:linear-gradient(180deg,#FEF3C7 0%,#FBBF24 100%);color:#7F1D1D;font-size:13.5px;font-weight:900;
+  text-decoration:none;white-space:nowrap;box-shadow:0 8px 18px -10px rgba(0,0,0,.6)}
+.xp-cta:hover{filter:brightness(1.06)}
+.xp-cta-ghost{background:rgba(127,29,29,.38);color:#FEF3C7;border:1.5px solid #FDE68A;box-shadow:none}
+@media (max-width:760px){
+  .xmas-promo{grid-template-columns:auto minmax(0,1fr);gap:8px 10px;padding:12px 12px}
+  .xp-tree svg{width:40px;height:46px}
+  .xp-actions{grid-column:1/-1;flex-direction:row}
+  .xp-cta{flex:1;padding:10px 12px;font-size:12.5px}
+  .xp-title{font-size:16px;line-height:1.32}
+  .xp-desc{font-size:12.5px;line-height:1.52}
+  .xp-cond,.xp-kr{font-size:11.5px;line-height:1.46}
+  .xp-kicker{font-size:11px;margin-bottom:4px}
+  .xp-sp4{left:52%}
+}
+/* 연말 이벤트 카드·배너 골드 포인트 (기간 중에만) */
+html.xmas-on .bn-event-banner img{box-shadow:0 0 0 3px #F5C451,0 0 0 7px rgba(245,196,81,.28),0 16px 38px rgba(8,34,26,.22)}
+html.xmas-on .bn-card-review{border-color:#E5B541;box-shadow:0 0 0 3px rgba(245,196,81,.22),0 16px 34px -24px rgba(153,27,27,.45)}
+@media print{.xmas-promo{display:none!important}}
+@media (prefers-reduced-motion:reduce){
+  .ann-bar.is-xmas::after,.xmas-promo::after,.ann-tree,.xp-tree,.tb,.xp-sp{animation:none!important}
+  .ann-tree,.xp-tree{filter:none}
+  .xp-sp{opacity:.55}
+}
+/* ============================================================
+   XMAS PROMO 2026-12-21 END
+   ============================================================ */
