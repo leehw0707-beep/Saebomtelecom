@@ -1376,7 +1376,8 @@ section[id], span[id] { scroll-margin-top: var(--scroll-offset); }
 .site-footer {
   background: var(--forest-deep);
   color: rgba(231, 243, 237, .68);
-  padding: clamp(40px, 5vw, 60px) 0 26px;
+  /* 2026-12-21: 우하단 채널톡 런처(고정)가 마지막 푸터 문구를 가리지 않도록 하단 여백 확보(런처 top ≈ 70px + 26px) */
+  padding: clamp(40px, 5vw, 60px) 0 96px;
 }
 .footer-grid {
   display: grid;
@@ -1507,7 +1508,8 @@ section[id], span[id] { scroll-margin-top: var(--scroll-offset); }
   .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .footer-brand { grid-column: 1 / -1; }
   .mobile-bar { display: flex; }
-  .site-footer { padding-bottom: calc(28px + 78px); }
+  /* 2026-12-21: 모바일바(≈67px)+런처(42px)+간격 위로 푸터 고지가 올라오도록 150px */
+  .site-footer { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
 }
 
 @media (max-width: 720px) {

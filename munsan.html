@@ -471,6 +471,8 @@ ChannelIO('boot', {
       if (cs.display !== "none" && cs.visibility !== "hidden" && cs.position === "fixed" && r.height > 0 && Math.abs(parseFloat(cs.bottom || "0")) < 1) h = Math.max(h, r.height);
     }
     b.style.bottom = "calc(" + (h > 0 ? h + 14 : 24) + "px + env(safe-area-inset-bottom, 0px))";
+    var y = window.pageYOffset || document.documentElement.scrollTop || window.scrollY || 0;
+    b.classList.toggle("is-shown", y > 40);
   }
   function init() {
     var b = el(); if (!b) return;
