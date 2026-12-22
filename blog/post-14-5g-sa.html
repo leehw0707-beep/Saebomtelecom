@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="naver-site-verification" content="ba8b66cd0b44ebe143015fb3717b16be2dc4415a" />
+<meta name="naver-site-verification" content="8e66e52285d52e3f5fe9b3eb41cd9e8edee7f299" />
+<meta name="google-site-verification" content="93lSqKahSKAftzVvS9qh0cc-LTsHopldof3S3ZnzXws" />
+<meta name="google-site-verification" content="DeJWRx2lU-KcfSn7Wek-RWPlHYSOkKoIqjcBaaKwg4k" />
+<title>5G 단독모드(SA) 조건 총정리 — LTE 유심이 '회색 메뉴'를 만드는 이유와 알뜰폰 망별 현황 · 새봄통신</title>
+<meta name="description" content="5G 단독모드(SA)는 LTE망 없이 5G망만으로 연결합니다. LG유플러스 11/30·SK텔레콤 12/1 상용화, KT는 2021년부터. 지원 기종·최신 소프트웨어·SUCI 지원 5G 유심(또는 eSIM)·5G 요금제를 갖추면 별도 신청 없이 자동 적용됩니다. 알뜰폰 망별 현황과 아이폰·갤럭시 설정 확인법, 20GB 소진 계산까지 정리합니다." />
+<link rel="canonical" href="https://saebomtelecom.pages.dev/blog/post-14-5g-sa" />
+<meta name="theme-color" content="#0B462B" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="5G 단독모드(SA) 조건 총정리 — LTE 유심이 '회색 메뉴'를 만드는 이유와 알뜰폰 망별 현황" />
+<meta property="og:description" content="5G 단독모드(SA)는 LTE망 없이 5G망만으로 연결합니다. LG유플러스 11/30·SK텔레콤 12/1 상용화, KT는 2021년부터. 지원 기종·최신 소프트웨어·SUCI 지원 5G 유심(또는 eSIM)·5G 요금제를 갖추면 별도 신청 없이 자동 적용됩니다. 알뜰폰 망별 현황과 아이폰·갤럭시 설정 확인법, 20GB 소진 계산까지 정리합니다." />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content="https://saebomtelecom.pages.dev/blog/post-14-5g-sa" />
+<meta property="article:published_time" content="2026-12-22" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B462B'/%3E%3Cpath d='M32 47V29' stroke='%23A7E7C8' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 31c0-8 5.6-13 14-13 0 8-5.6 13-14 13z' fill='%23A7E7C8'/%3E%3Cpath d='M32 38c-7.4 0-12-4.4-12-11 7.4 0 12 4.4 12 11z' fill='%231B7F5C'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="../styles.css" />
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "5G 단독모드(SA) 조건 총정리 — LTE 유심이 '회색 메뉴'를 만드는 이유와 알뜰폰 망별 현황",
+  "description": "5G 단독모드(SA)는 LTE망 없이 5G망만으로 연결합니다. LG유플러스 11/30·SK텔레콤 12/1 상용화, KT는 2021년부터. 지원 기종·최신 소프트웨어·SUCI 지원 5G 유심(또는 eSIM)·5G 요금제를 갖추면 별도 신청 없이 자동 적용됩니다. 알뜰폰 망별 현황과 아이폰·갤럭시 설정 확인법, 20GB 소진 계산까지 정리합니다.",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "inLanguage": "ko",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://saebomtelecom.pages.dev/blog/post-14-5g-sa"
+  },
+  "url": "https://saebomtelecom.pages.dev/blog/post-14-5g-sa",
+  "image": "https://saebomtelecom.pages.dev/assets/blog/cover-post-14-5g-sa.webp",
+  "articleSection": [
+    "셀프개통",
+    "알뜰요금"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "새봄통신",
+    "url": "https://saebomtelecom.pages.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "새봄통신",
+    "url": "https://saebomtelecom.pages.dev/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://saebomtelecom.pages.dev/assets/hero-usim.png"
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "새봄통신",
+      "item": "https://saebomtelecom.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "블로그",
+      "item": "https://saebomtelecom.pages.dev/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "알뜰폰 eSIM 개통 조건과 12월 혜택",
+      "item": "https://saebomtelecom.pages.dev/blog/post-13-esim-activation"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "eSIM으로 개통하면 유심값을 아끼나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "유심을 따로 살 필요가 없어 준비가 간단해집니다. eSIM 발급비는 2,750원 기준이고, 2026년 12월 31일 23:59까지 L망 정액·약정 선불 eSIM 비용 지원이 진행됩니다. 적용 조건은 신청 화면 안내를 확인해 주세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "12월 혜택은 어떤 조건에서 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기간은 2026-12-01 ~ 2026-12-31 23:59:59(KST)이고, 대상은 L망 정액·약정 선불 eSIM입니다. L망 선불 eSIM 비용 지원과 함께, 카카오페이·토스로 3만 원 이상 충전·리필하면 스타벅스 아메리카노 쿠폰 1매가 적용됩니다. 기간이 지나면 자동 종료됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "아이폰·갤럭시 모두 eSIM이 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아이폰은 XS·XR 이후 기종이면 eSIM을 지원하고, 갤럭시 등 안드로이드는 기종별로 달라 설정의 SIM 관리자 메뉴에서 확인할 수 있습니다. 전화 키패드에 *#06#을 입력해 EID가 표시되면 eSIM 지원 기종입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "개통 전에 막힐 수 있는 조건이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "엠세이퍼 가입제한, 내국인 180일 이내 신규 3회선 한도, 번호이동의 경우 기존 회선 미납 여부를 확인합니다. 가입제한은 09:00~22:00에 본인이 해제할 수 있고, 해제 후에는 신청 화면을 처음부터 다시 열어야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "12월 31일에 신청하면 당일 개통되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "신규가입 접수는 매일 08:00~21:50, 번호이동은 월~토 10:00~19:50입니다. 31일은 접수 마감과 프로모션 종료(23:59:59)가 겹치므로 기종 확인과 가입제한 해제를 미리 해 두고 오전에 신청하는 편이 안전합니다."
+      }
+    }
+  ]
+}
+</script>
+  <link rel="stylesheet" href="/channelio.css" data-channelio="2026-12-20" />
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="새봄통신 홈으로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="25" height="25" fill="none">
+          <path d="M16.6 27c-.5-7.6 3.2-13.2 9.4-14 .9 8.2-3.2 13.6-9.4 14z" fill="currentColor"/>
+          <path d="M15.4 27c.5-6.4-2.7-11.2-8.4-11.9-.8 7 2.7 11.6 8.4 11.9z" fill="currentColor" opacity=".5"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>새봄통신</strong>
+        <em>새로운 연결, 새로운 시작</em>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/centers">방문센터</a>
+      <a href="/plans">요금제</a>
+      <a href="/#qualify">개통 자격진단</a>
+      <a href="/guide/self-open">셀프개통</a>
+      <a href="../guide/errors/">오류해결</a>
+      <a href="/#regions">주요 지역</a>
+      <a class="is-active" href="/blog" aria-current="page">블로그</a>
+      <a class="nav-partner" href="/partner">창업·제휴</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기"
+            aria-expanded="false" aria-controls="mobileMenu">
+      <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+
+
+    <div class="header-cta">
+      <a class="btn btn-sms btn-sm nav-sms" href="sms:01077034456?body=%5B%EC%83%88%EB%B4%84%ED%86%B5%EC%8B%A0%20%EA%B0%9C%ED%86%B5%EC%98%88%EC%95%BD%5D%0A%EC%9D%B4%EB%A6%84%3A%0A%EC%A7%80%EC%97%AD%3A%0A%EB%B0%A9%EC%8B%9D%28%EC%85%80%ED%94%84%2F%EB%B0%A9%EB%AC%B8%29%3A%0A%ED%86%B5%EC%8B%A0%EB%A7%9D%28KT%2FLG%29%3A">📱 문자 예약</a>
+      <a class="btn btn-primary btn-sm js-kakao" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.4-9.4 7.6 0 2.7 1.7 5 4.2 6.4l-1 3.3c-.1.3.2.6.5.4l3.9-2.4c.6.1 1.2.1 1.8.1 5.2 0 9.4-3.4 9.4-7.8S17.2 3.2 12 3.2z" fill="currentColor"/></svg>
+        카톡 상담
+      </a>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <div class="wrap mobile-menu-inner">
+      <p class="mm-title">메뉴</p>
+      <nav class="mm-nav" aria-label="모바일 메뉴">
+        <a href="/centers">방문센터</a>
+        <a href="/plans">요금제</a>
+        <a href="/#qualify">개통 자격진단</a>
+        <a href="/guide/self-open">셀프개통</a>
+        <a href="../guide/errors/">오류해결</a>
+        <a href="/#regions">주요 지역</a>
+        <a class="is-active" href="/blog" aria-current="page">블로그</a>
+        <a class="nav-partner" href="/partner">창업·제휴</a>
+      </nav>
+      <div class="mm-cta">
+        <a class="btn btn-sms" href="sms:01077034456?body=%5B%EC%83%88%EB%B4%84%ED%86%B5%EC%8B%A0%20%EA%B0%9C%ED%86%B5%EC%98%88%EC%95%BD%5D%0A%EC%9D%B4%EB%A6%84%3A%0A%EC%A7%80%EC%97%AD%3A%0A%EB%B0%A9%EC%8B%9D%28%EC%85%80%ED%94%84%2F%EB%B0%A9%EB%AC%B8%29%3A%0A%ED%86%B5%EC%8B%A0%EB%A7%9D%28KT%2FLG%29%3A">📱 문자 예약</a>
+        <a class="btn btn-primary" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">💬 카톡 상담</a>
+      </div>
+      <p class="mm-note">신규 <b>08:00~21:50</b> · 번호이동 <b>월~토 10:00~19:50</b><br />문자·카톡은 24시간 접수, 상담·답변은 매일 09:00~23:59</p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<nav class="wrap crumbs" aria-label="현재 위치">
+  <ol>
+    <li><a href="/">새봄통신</a></li>
+    <li><a href="/blog">블로그</a></li>
+    <li><span aria-current="page">5G 단독모드(SA) 조건 총정리</span></li>
+  </ol>
+</nav>
+
+<article class="post">
+  <div class="wrap post-wrap">
+    <header class="post-head">
+      <p class="post-kicker">
+        <span class="pk-cat">셀프개통</span>
+        <span class="pk-cat">알뜰요금</span>
+        <span class="pk-time">읽는 시간 8분</span>
+      </p>
+      <h1>5G 단독모드(SA) 조건 총정리 — LTE 유심이 '회색 메뉴'를 만드는 이유와 알뜰폰 망별 현황</h1>
+      <p class="post-lead">5G 단독모드(SA)는 LTE망 없이 5G망만으로 연결하는 방식입니다. LG유플러스(11/30)와 SK텔레콤(12/1)이 상용화했고 KT는 2021년부터 운영 중입니다. <strong>지원 기종·최신 소프트웨어·SUCI 지원 5G 유심(또는 eSIM)·5G 요금제</strong> 네 조건을 모두 갖추면 별도 신청 없이 자동 적용됩니다. LTE 유심을 그대로 옮겨 꽂았을 때 SUCI를 지원하지 않으면 아이폰 '5G 단독모드' 메뉴가 회색으로 비활성화됩니다.</p>
+      <p class="post-meta">
+        <span>2026년 12월 22일 발행</span>
+        <span>새봄통신</span>
+        <span>2026년 12월 22일 기준</span>
+      </p>
+      <figure class="post-cover">
+        <img src="/assets/blog/cover-post-14-5g-sa.webp" alt="5G 단독모드와 LTE 유심 회색 메뉴 안내 카드" width="1200" height="900" loading="eager" fetchpriority="high" />
+      </figure>
+    </header>
+
+    <nav class="post-toc" aria-label="이 글 목차">
+      <p>이 글의 순서</p>
+      <ol>
+        <li><a href="#summary">1. 30초 요약 — 5G SA는 '자동 적용'입니다</a></li>
+        <li><a href="#compare">2. NSA와 SA, 표로 한 번에 비교</a></li>
+        <li><a href="#devices">3. 통신사별 지원 기종과 확대 일정</a></li>
+        <li><a href="#mvno">4. 알뜰폰은 어디까지 되나 — 망별 현황</a></li>
+        <li><a href="#settings">5. 설정에서 확인하는 방법 — 아이폰·갤럭시</a></li>
+        <li><a href="#data">6. 5G 요금제 20GB, 하루 사용량별 소진 계산</a></li>
+        <li><a href="#faq">7. 자주 묻는 질문</a></li>
+      </ol>
+    </nav>
+
+    <div class="post-body">
+<p>“5G 폰인데 5G 단독모드 메뉴가 회색이에요.” 12월 들어 가장 많이 받는 질문 중 하나입니다. 5G 단독모드(SA)는 새로 생긴 별도 요금제가 아니라, <strong>지원 기종과 유심·요금제 조건이 맞으면 자동으로 켜지는 네트워크 방식</strong>입니다. 문제는 예전 LTE 유심을 새 폰에 그대로 옮겨 꽂았다면 <strong>SUCI</strong>라는 5G 보안 규격이 없어 메뉴가 비활성화될 수 있다는 점입니다.</p>
+
+<div class="post-summary">
+  <p class="ps-title">3줄 요약</p>
+  <ul>
+    <li>5G 단독모드는 <strong>지원 기종 + 최신 SW + SUCI 5G 유심(또는 eSIM) + 5G 요금제</strong> 조건이 맞으면 <span class="post-hl">별도 신청·추가 요금 없이 자동 적용</span>됩니다.</li>
+    <li>SUCI를 지원하지 않는 LTE 유심은 아이폰 '5G 단독모드' 메뉴가 회색, 갤럭시 '5G 통화'가 비활성화됩니다. eSIM은 교체 없이 바로 쓸 수 있습니다.</li>
+    <li>알뜰폰은 <strong>LG U+망이 12월 7일부터</strong> 이용 가능(공지 기준)이고, SKT·KT 망 알뜰폰은 가입한 사업자 공지로 확인해야 합니다.</li>
+  </ul>
+</div>
+
+<h2 id="summary">1. 30초 요약 — 5G SA는 '자동 적용'입니다</h2>
+<p>LG유플러스는 2026년 11월 30일, SK텔레콤은 12월 1일 5G 단독모드(SA) 상용 서비스를 시작했습니다. KT는 2021년부터 운영해 왔습니다. 통신사 안내에 따르면 조건을 모두 갖춘 고객은 휴대폰 소프트웨어를 최신 버전으로 업데이트하면 되고, 따로 신청하거나 요금을 더 내지 않습니다.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th style="width:24%">구분</th><th style="width:42%">맞아야 하는 조건</th><th style="width:34%">안 맞을 때</th></tr></thead>
+  <tbody>
+    <tr><td><b>① 기종·SW</b></td><td>5G SA 지원 기종 + 최신 소프트웨어</td><td>메뉴가 안 보이거나 비활성</td></tr>
+    <tr><td><b>② 유심</b></td><td>SUCI를 지원하는 5G 유심 또는 eSIM</td><td>아이폰 회색 · 갤럭시 '5G 통화' 꺼짐</td></tr>
+    <tr><td><b>③ 요금제</b></td><td>5G 요금제(통합요금제 포함)</td><td>LTE 요금제는 사용 불가</td></tr>
+    <tr><td><b>신청·요금</b></td><td>조건 충족 시 별도 신청 없이 자동 적용</td><td>추가 요금 없음</td></tr>
+  </tbody>
+</table>
+</div>
+
+<figure class="post-figure">
+  <img src="/assets/blog/post-14-photo1.webp" alt="서울 거리에서 휴대폰을 확인하는 모습" width="1100" height="825" loading="lazy" />
+  <figcaption>5G 단독모드 여부는 상단 '5G' 아이콘이 아니라 설정 메뉴에서 확인합니다. (서울 남대문시장길 일대)</figcaption>
+</figure>
+
+<h2 id="compare">2. NSA와 SA, 표로 한 번에 비교</h2>
+<p>기존 5G(NSA)는 LTE망과 5G망을 함께 묶어 쓰고, 5G 단독모드(SA)는 5G망만으로 연결합니다. 통신사 안내 기준으로 5G SA는 반응 속도, 가입자 정보 암호화(SUCI), LTE·5G 동시 사용 구간이 줄어드는 배터리 효율 개선을 기대할 수 있습니다. 다만 체감 차이는 장소와 기종에 따라 다릅니다.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th style="width:18%">구분</th><th style="width:41%">BEFORE · 5G NSA</th><th style="width:41%">AFTER · 5G 단독모드(SA)</th></tr></thead>
+  <tbody>
+    <tr><td><b>연결 방식</b></td><td>LTE망과 5G망을 함께 연결</td><td>5G망만 단독으로 연결</td></tr>
+    <tr><td><b>유심</b></td><td>LTE 유심도 그대로 사용</td><td>SUCI 지원 5G 유심 또는 eSIM</td></tr>
+    <tr><td><b>보안</b></td><td>해당 없음</td><td>SUCI 암호화 전송으로 보안 강화</td></tr>
+    <tr><td><b>배터리</b></td><td>LTE·5G 동시 사용 구간 있음</td><td>그 구간이 줄어 효율 개선 기대</td></tr>
+    <tr><td><b>요금제</b></td><td>해당 없음</td><td>5G 요금제(통합요금제 포함)만</td></tr>
+    <tr><td><b>끄기</b></td><td>해당 없음</td><td>아이폰은 설정에서 끄기 가능 · 갤럭시는 끄는 기능 없음</td></tr>
+  </tbody>
+</table>
+</div>
+
+<figure class="post-figure">
+  <img src="/assets/blog/post-14-compare.webp" alt="5G NSA와 5G 단독모드(SA) 비교 카드" width="1200" height="900" loading="lazy" />
+  <figcaption>5G NSA와 5G 단독모드(SA)의 연결 방식·유심·요금제 조건 비교 (2026-12-22 기준).</figcaption>
+</figure>
+
+<h2 id="devices">3. 통신사별 지원 기종과 확대 일정</h2>
+<p>5G 단독모드는 최신 기종부터 순차 적용됐고, 통신사마다 우선 지원 기종이 조금씩 다릅니다. 자급제 갤럭시는 통신 3사가 해당 기종 지원을 마친 뒤 자급제용 소프트웨어 업데이트를 받아야 켜진다고 보도됐습니다.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th style="width:20%">통신사 (개시일)</th><th style="width:46%">지금 우선 지원</th><th style="width:34%">다음 확대</th></tr></thead>
+  <tbody>
+    <tr><td><b>SKT (12/1~)</b></td><td>갤럭시 S25·S26 시리즈, Z 폴드7·플립7·플립7 FE, 아이폰 17·18 시리즈, 아이폰 듀오 등 18종</td><td>2027년 상반기 갤럭시 S24·아이폰 14~16, 하반기 갤럭시 S20~S23·타 제조사</td></tr>
+    <tr><td><b>LG U+ (11/30~)</b></td><td>갤럭시 S26 시리즈, Z 폴드7·플립7·플립7 FE, 아이폰 17·18 시리즈, 아이폰 에어·듀오 (갤럭시 S25는 12월 중 업데이트)</td><td>제조사 소프트웨어 일정에 맞춰 순차 확대</td></tr>
+    <tr><td><b>KT (2021~)</b></td><td>KT 앱·114 안내에서 지원 기종 확인</td><td>해당 없음</td></tr>
+  </tbody>
+</table>
+</div>
+
+<figure class="post-figure">
+  <img src="/assets/blog/post-14-check.webp" alt="5G 단독모드 내 폰 확인 4가지 카드" width="1200" height="900" loading="lazy" />
+  <figcaption>내 폰이 5G 단독모드 대상인지 확인할 네 가지 — 기종·SW, 유심(SUCI), 요금제, 신청·요금.</figcaption>
+</figure>
+
+<h2 id="mvno">4. 알뜰폰은 어디까지 되나 — 망별 현황</h2>
+<p>알뜰폰은 통신사망을 빌려 쓰므로 어느 망인지에 따라 상황이 다릅니다. LG U+망 알뜰폰은 12월 4일 공지로 12월 7일부터 5G SA 이용이 가능하다고 안내했습니다. 조건은 동일하며, LTE 요금제는 대상이 아니고 SUCI를 지원하지 않는 유심은 교체가 필요합니다.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th style="width:22%">망</th><th style="width:78%">알뜰폰 5G 단독모드 현황 (2026-12-22 기준)</th></tr></thead>
+  <tbody>
+    <tr><td><b>LG U+망</b></td><td>12월 7일부터 이용 가능 — 지원 기종·SUCI 지원 유심/eSIM·5G 요금제 충족 시 자동 적용</td></tr>
+    <tr><td><b>SKT 망</b></td><td>12월 1일 발표는 SKT 자사 고객 기준 — 알뜰폰 적용 일정은 가입한 사업자 공지로 확인</td></tr>
+    <tr><td><b>KT 망</b></td><td>KT 망 알뜰폰 적용 여부·일정은 가입한 사업자 공지·114에서 확인 필요</td></tr>
+  </tbody>
+</table>
+</div>
+<p>새봄통신이 취급하는 앤텔레콤(L망·K망)의 5G 단독모드 지원 시점은 <strong>상품별로 공지가 확인되는 대로</strong> 안내해 드립니다. 공지 전에는 단정하지 않습니다. 5G 단독모드만 보고 요금제를 급하게 바꿀 필요는 없으며, 기존 5G(NSA) 서비스는 그대로 유지됩니다.</p>
+
+<h2 id="settings">5. 설정에서 확인하는 방법 — 아이폰·갤럭시</h2>
+<p>5G 단독모드가 적용돼도 상단 표시는 기존처럼 '5G'로 나옵니다. 설정 메뉴에서 직접 확인해야 합니다. 아이폰은 <strong>설정 → 셀룰러 → 셀룰러 데이터 옵션 → 음성 및 데이터 → '5G 단독모드'</strong>, 갤럭시는 <strong>설정 → 연결 → 모바일 네트워크 → '5G 통화'</strong>입니다.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th style="width:28%">증상</th><th style="width:30%">원인</th><th style="width:42%">할 일</th></tr></thead>
+  <tbody>
+    <tr><td>아이폰 '5G 단독모드'가 회색</td><td>유심이 SUCI 미지원</td><td>유심 교체 (신분증·휴대폰 지참, 통신사 매장 기준 무료)</td></tr>
+    <tr><td>아이폰에 메뉴가 안 보임</td><td>LTE 요금제</td><td>5G 요금제인지 확인 후 요금제 변경</td></tr>
+    <tr><td>갤럭시 '5G 통화'가 안 켜짐</td><td>SUCI 미지원 유심 (고장 아님)</td><td>유심 교체</td></tr>
+    <tr><td>기존 유심을 새 폰에 옮겨 끼움</td><td>단말 정보 미변경</td><td>통신사 앱에서 확정기변</td></tr>
+    <tr><td>갤럭시 업데이트 후 '5G'가 안 뜸</td><td>네트워크 모드 설정</td><td>네트워크 모드 '5G/LTE/3G 자동 연결' 선택 후 재부팅</td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>끄고 싶다면</strong> 아이폰은 설정 → 셀룰러 → 셀룰러 데이터 옵션 → 음성 및 데이터에서 '5G 단독모드'를 끌 수 있습니다. 갤럭시는 소프트웨어 업데이트 후 자동 적용되며 <strong>끄는 기능이 없고, 업데이트 후 이전 버전으로 되돌릴 수 없습니다.</strong></p>
+
+<figure class="post-figure">
+  <img src="/assets/blog/post-14-photo2.webp" alt="서울 지하철 승강장에서 휴대폰을 확인하는 승객들" width="1100" height="825" loading="lazy" />
+  <figcaption>같은 지하철 역사 안에서도 위치에 따라 5G SA·5G NSA·LTE로 자동 전환됩니다. (서울 지하철 승강장)</figcaption>
+</figure>
+
+<h2 id="data">6. 5G 요금제 20GB, 하루 사용량별 소진 계산</h2>
+<p>5G 단독모드는 <strong>5G 요금제</strong>에서만 켜집니다. 새봄통신에서 취급하는 L망(LG U+) <strong>5G 선불 464</strong>는 30일 46,400원에 데이터 20GB, 소진 후 최대 3Mbps, 통화·문자 기본제공, 부가·영상 50분이 포함됩니다(5G 단말기 필요).</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th style="width:30%">하루 평균 사용량</th><th style="width:30%">30일 예상 사용량</th><th style="width:40%">20GB 소진 시점</th></tr></thead>
+  <tbody>
+    <tr><td>500MB</td><td>15GB</td><td>한 달 내내 안 소진 (5GB 남음)</td></tr>
+    <tr><td>1GB</td><td>30GB</td><td>약 20일째</td></tr>
+    <tr><td>2GB</td><td>60GB</td><td>약 10일째</td></tr>
+    <tr><td>3GB</td><td>90GB</td><td>약 7일째</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="tiny">※ 일정한 사용량을 가정한 계산입니다. 20GB를 다 써도 최대 3Mbps로 계속 이용할 수 있습니다.</p>
+
+<figure class="post-figure">
+  <img src="/assets/blog/post-14-data.webp" alt="L망 5G 선불 464 데이터 20GB 소진 계산표 카드" width="1200" height="900" loading="lazy" />
+  <figcaption>하루 평균 사용량에 따른 20GB 소진 시점 계산표. 요금·제공량은 가입 시점 안내를 다시 확인해 주세요.</figcaption>
+</figure>
+
+<h2 id="faq">7. 자주 묻는 질문</h2>
+<section class="post-faq">
+  <details>
+    <summary>5G 단독모드는 유료 부가서비스인가요?</summary>
+    <div class="faq-a">아닙니다. 조건을 갖추면 별도 신청 없이 자동 적용되고 추가 요금도 없습니다. 조건은 지원 기종·최신 소프트웨어, SUCI 지원 5G 유심 또는 eSIM, 5G 요금제(통합요금제 포함)입니다.</div>
+  </details>
+  <details>
+    <summary>LTE 유심을 그대로 꽂았는데 5G는 터집니다. 왜 단독모드만 안 되나요?</summary>
+    <div class="faq-a">지금 보이는 5G는 LTE망과 함께 쓰는 5G(NSA)일 수 있습니다. SUCI를 지원하지 않는 LTE 유심이면 5G 단독모드 메뉴가 비활성화되거나 켜지지 않습니다. 5G 유심이나 eSIM으로 바꾸면 조건이 맞습니다.</div>
+  </details>
+  <details>
+    <summary>eSIM도 교체해야 하나요?</summary>
+    <div class="faq-a">eSIM은 SUCI를 지원하므로 교체 없이 소프트웨어 업데이트 후 바로 이용할 수 있습니다.</div>
+  </details>
+  <details>
+    <summary>알뜰폰은 5G 단독모드가 아예 안 되나요?</summary>
+    <div class="faq-a">망과 사업자에 따라 다릅니다. LG U+망 알뜰폰은 12월 7일부터 이용 가능하다고 공지됐고, SKT·KT 망 알뜰폰은 가입한 사업자 공지나 114 안내로 내 회선 기준 확인이 정확합니다.</div>
+  </details>
+  <details>
+    <summary>갤럭시 업데이트 후 되돌릴 수 있나요?</summary>
+    <div class="faq-a">갤럭시는 소프트웨어 업데이트 후 5G 단독모드가 자동 적용되며 끄는 기능이 없습니다. 업데이트 후 이전 버전으로 되돌릴 수 없으니 업데이트 전에 한 번 더 확인하세요. 아이폰은 설정에서 끌 수 있습니다.</div>
+  </details>
+</section>
+
+<div class="post-cta">
+  <p><strong>내 폰이 5G 단독모드 지원 기종인지 헷갈리신다면</strong> 기종명과 지금 쓰는 요금제(5G·LTE), 유심 종류(eSIM·실물 유심)만 알려 주세요. 확인 순서를 바로 안내해 드립니다. 5G 요금제와 셀프개통 페이지도 함께 확인해 보세요.</p>
+  <div class="post-cta-btns">
+    <a class="btn btn-kakao" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">💬 카톡 상담</a>
+    <button type="button" class="btn btn-open" onclick="if(window.__chBooted&amp;&amp;window.ChannelIO){window.ChannelIO('showMessenger');}else{window.open('https://pf.kakao.com/_DBGeX/chat','_blank','noopener');}">💬 채널톡 상담</button>
+    <a class="btn btn-sms" href="sms:01077034456?body=%5B%EC%83%88%EB%B4%84%ED%86%B5%EC%8B%A0%20%EA%B0%9C%ED%86%B5%EC%98%88%EC%95%BD%5D%0A%EC%9D%B4%EB%A6%84%3A%0A%EC%A7%80%EC%97%AD%3A%0A%EB%B0%A9%EC%8B%9D%28%EC%85%80%ED%94%84%2F%EB%B0%A9%EB%AC%B8%29%3A%0A%ED%86%B5%EC%8B%A0%EB%A7%9D%28KT%2FLG%29%3A">📱 문자 10초 예약</a>
+    <a class="btn btn-open" href="/plans">요금제 보기</a>
+    <a class="btn btn-open" href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">셀프개통 바로가기</a>
+  </div>
+  <p class="cta-note">새봄통신 상담·답변은 매일 09:00~23:59(주말·공휴일 포함)입니다. 전화·문자 문의 010-7703-4456 · 앤텔레콤 대표번호 114·1899-7700은 평일 09:30~18:00 운영합니다.</p>
+</div>
+    </div>
+
+  <section class="post-related">
+    <h2>함께 보면 좋은 글</h2>
+    <div class="related-links">
+        <a href="/blog/post-13-esim-activation">알뜰폰 eSIM 개통 조건과 12월 혜택 — L망 선불 eSIM 비용 지원·스타벅스 쿠폰 한눈에 정리<span>셀프개통</span></a>
+        <a href="/blog/post-06-msafer">엠세이퍼 가입제한 해제 — 개통이 막혔을 때 푸는 순서와 시간<span>보안·투폰</span></a>
+        <a href="/blog/post-11-iphone-se3-used">아이폰SE3중고, 알뜰폰으로 쓸 수 있을까? 사기 전 확인 5가지와 유심·eSIM 조건<span>셀프개통</span></a>
+    </div>
+  </section>
+
+  <nav class="post-nav" aria-label="다른 글">
+    <a href="/blog/post-13-esim-activation"><em>이전 글</em>알뜰폰 eSIM 개통 조건과 12월 혜택 — L망 선불 eSIM 비용 지원·스타벅스 쿠폰 한눈에 정리</a>
+    <a class="is-next" href="/plans"><em>요금제</em>새봄통신 요금제 21종 한눈에 보기</a>
+  </nav>
+
+    <p class="post-note">이 글의 5G 단독모드 지원 기종·조건·일정은 2026년 12월 22일 기준으로 통신사 안내와 보도를 정리한 것이며, 제조사 소프트웨어 업데이트·요금제·심사 결과에 따라 달라질 수 있습니다. 가입 전 신청 화면의 최종 안내를 한 번 더 확인하세요.</p>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="25" height="25" fill="none">
+          <path d="M16.6 27c-.5-7.6 3.2-13.2 9.4-14 .9 8.2-3.2 13.6-9.4 14z" fill="currentColor"/>
+          <path d="M15.4 27c.5-6.4-2.7-11.2-8.4-11.9-.8 7 2.7 11.6 8.4 11.9z" fill="currentColor" opacity=".5"/>
+        </svg>
+      </span>
+      <div>
+        <strong>새봄통신</strong>
+        <p>새로운 연결, 새로운 시작</p>
+        <p class="footer-brand-sub">앤텔레콤 인증 온라인 판매점</p>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>바로 연결</h4>
+      <ul>
+        <li><a href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">카카오톡 1:1 상담 <span class="tiny">(새봄모바일)</span></a></li>
+        <li><a href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">비대면 개통 페이지</a></li>
+        <li><a href="sms:01077034456?body=%5B%EC%83%88%EB%B4%84%ED%86%B5%EC%8B%A0%20%EA%B0%9C%ED%86%B5%EC%98%88%EC%95%BD%5D%0A%EC%9D%B4%EB%A6%84%3A%0A%EC%A7%80%EC%97%AD%3A%0A%EB%B0%A9%EC%8B%9D%28%EC%85%80%ED%94%84%2F%EB%B0%A9%EB%AC%B8%29%3A%0A%ED%86%B5%EC%8B%A0%EB%A7%9D%28KT%2FLG%29%3A">📱 문자 10초 예약</a></li>
+        <li><a href="/blog">홈페이지 블로그</a></li>
+        <li><a href="https://blog.naver.com/saebomtelecom" target="_blank" rel="noopener">네이버 블로그</a></li>
+        <li><a href="/partner">창업·파트너 안내</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>상담 시간</h4>
+      <ul class="plain">
+        <li>문자·카톡 · 24시간 접수</li>
+        <li>상담·답변 · 매일 09:00~23:59</li>
+        <li>연중무휴</li>
+        <li>개통 접수 · 신규 08:00~21:50</li>
+        <li>개통 접수 · 번호이동 월~토 10:00~19:50</li>
+      </ul>
+    </div>
+  </div>
+
+                <!-- GUIDE-HUB-2026-12-18 START -->
+  <div class="wrap guide-hub" aria-label="가이드 모음">
+    <p class="gh-title"><span aria-hidden="true">📚</span> 가이드 모음</p>
+    <ul class="gh-list">
+      <li><a href="/guide/self-open">셀프개통 13단계</a></li>
+      <li><a href="../guide/errors/">개통 오류 해결 42종</a></li>
+      <li><a href="../guide/face-auth/">안면인증 7단계</a></li>
+      <li><a href="../guide/line-limit/">180일 회선제한·가입제한</a></li>
+      <li><a href="../guide/prepaid-cancel/">선불폰 해지·일시정지</a></li>
+      <li><a href="../guide/extra-services/">선불 부가서비스</a></li>
+      <li><a href="../guide/esim/">eSIM 셀프개통</a></li>
+    </ul>
+  </div>
+  <!-- GUIDE-HUB-2026-12-18 END -->
+  <div class="wrap footer-bottom">
+    <div class="footer-identity">
+      <p class="fi-owner">새봄통신 <span>|</span> 앤텔레콤 정식 등록 온라인 판매점 <span>·</span> 문의 010-7703-4456</p>
+      <ul class="fi-links">
+        <li><a href="/centers">방문센터 75곳</a></li>
+        <li><a href="/terms">이용약관</a></li>
+        <li><a href="/privacy">개인정보처리방침</a></li>
+        <li><a href="/refund">환불규정</a></li>
+      </ul>
+    </div>
+
+    <p class="disclaimer">
+      이 페이지의 요금·이벤트·개통 조건은 2026년 12월 앤텔레콤 인증 온라인 판매점(<a href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">n-telecom.co.kr/saebom</a>) 기준으로 정리한 안내입니다. 실제 가입 가능 여부·요금·제공량은 접수 시점의 심사와 앤텔레콤 약관에 따르며 페이지 내용과 다를 수 있습니다. 개통은 앤텔레콤 비대면 개통 페이지에서 진행됩니다. 새봄통신은 상담 단계에서 신분증 사본·인증번호·주민등록번호를 먼저 요구하지 않습니다.
+    </p>
+    <p class="editor-note">📝 <b>편집 정보</b> · 작성·검토 <b>새봄통신 편집팀</b> · 기준일 <time datetime="2026-12-20">2026-12-20</time> · 근거: 앤텔레콤 공개 안내 및 개통 화면</p>
+    <p class="copyright">© 2026 새봄통신 · 앤텔레콤 인증 온라인 판매점</p>
+  </div>
+  <p class="wrap footer-license" style="margin-top:12px;font-size:11.5px;line-height:1.7">본 사이트는 앤텔레콤과 계약된 회원이 운영하는 온라인 인증 판매점(독립 채널)입니다.</p>
+</footer>
+
+<div class="mobile-bar" id="mobileBar">
+  <a class="mb-btn mb-kakao" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.4-9.4 7.6 0 2.7 1.7 5 4.2 6.4l-1 3.3c-.1.3.2.6.5.4l3.9-2.4c.6.1 1.2.1 1.8.1 5.2 0 9.4-3.4 9.4-7.8S17.2 3.2 12 3.2z" fill="currentColor"/></svg>
+    카톡
+  </a>
+  <a class="mb-btn mb-sms" href="sms:01077034456?body=%5B%EC%83%88%EB%B4%84%ED%86%B5%EC%8B%A0%20%EA%B0%9C%ED%86%B5%EC%98%88%EC%95%BD%5D%0A%EC%9D%B4%EB%A6%84%3A%0A%EC%A7%80%EC%97%AD%3A%0A%EB%B0%A9%EC%8B%9D%28%EC%85%80%ED%94%84%2F%EB%B0%A9%EB%AC%B8%29%3A%0A%ED%86%B5%EC%8B%A0%EB%A7%9D%28KT%2FLG%29%3A">📱 문자</a>
+  <a class="mb-btn mb-open" href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">⚡ 셀프개통</a>
+  <a class="mb-btn mb-blog" href="/blog">📚 블로그</a>
+</div>
+
+<script src="../script.js"></script>
+<!-- CHANNELIO 2026-12-20 START -->
+<button type="button" id="ch-custom-launcher" class="ch-launcher" aria-label="채널톡 상담 열기">
+  <span class="ch-launcher-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.4-9.4 7.6 0 2.7 1.7 5 4.2 6.4l-1 3.3c-.1.3.2.6.5.4l3.9-2.4c.6.1 1.2.1 1.8.1 5.2 0 9.4-3.4 9.4-7.8S17.2 3.2 12 3.2z"/></svg></span>
+  <span class="ch-launcher-label">채널톡 상담</span>
+</button>
+<script>
+/* CHANNELIO 2026-12-20 — Channel.io official web plugin loader + boot (brand: saebom) */
+(function () {
+  var w = window;
+  if (w.ChannelIO) { return w.console.error("ChannelIO script included twice."); }
+  var ch = function () { ch.c(arguments); };
+  ch.q = []; ch.c = function (args) { ch.q.push(args); };
+  w.ChannelIO = ch;
+  function l() {
+    if (w.ChannelIOInitialized) { return; }
+    w.ChannelIOInitialized = true;
+    var s = document.createElement("script");
+    s.type = "text/javascript"; s.async = true;
+    s.src = "https://cdn.channel.io/plugin/ch-plugin-web.js";
+    var x = document.getElementsByTagName("script")[0];
+    if (x.parentNode) { x.parentNode.insertBefore(s, x); }
+  }
+  if (document.readyState === "complete") { l(); } else { w.addEventListener("DOMContentLoaded", l); w.addEventListener("load", l); }
+})();
+window.__chBooted = false;
+ChannelIO('boot', {
+  "pluginKey": "2bf04a14-edb0-441d-9606-b6f98138f238",
+  "language": "ko",
+  "hideChannelButtonOnBoot": true,
+  "profile": { "brand": "saebom" }
+}, function (err) { window.__chBooted = !err; });
+(function () {
+  function el() { return document.getElementById("ch-custom-launcher"); }
+  function fit() {
+    var b = el(); if (!b) return;
+    var h = 0, bars = document.querySelectorAll(".mobile-bar,.sticky-cta");
+    for (var i = 0; i < bars.length; i++) {
+      var cs = window.getComputedStyle(bars[i]); var r = bars[i].getBoundingClientRect();
+      if (cs.display !== "none" && cs.visibility !== "hidden" && cs.position === "fixed" && r.height > 0 && Math.abs(parseFloat(cs.bottom || "0")) < 1) h = Math.max(h, r.height);
+    }
+    b.style.bottom = "calc(" + (h > 0 ? h + 14 : 24) + "px + env(safe-area-inset-bottom, 0px))";
+    var y = window.pageYOffset || document.documentElement.scrollTop || window.scrollY || 0;
+    b.classList.toggle("is-shown", y > 40);
+  }
+  function init() {
+    var b = el(); if (!b) return;
+    if (!b.__chBound) { b.__chBound = true; b.addEventListener("click", function () {
+      if (window.__chBooted && window.ChannelIO) { window.ChannelIO("showMessenger"); }
+      else { window.open("https://pf.kakao.com/_DBGeX/chat", "_blank", "noopener"); }
+    }); }
+    fit(); setTimeout(fit, 400); setTimeout(fit, 1200); setTimeout(fit, 2500);
+    window.addEventListener("resize", fit);
+    window.addEventListener("scroll", fit, { passive: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- CHANNELIO 2026-12-20 END -->
+</body>
+</html>
