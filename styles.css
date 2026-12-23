@@ -4962,3 +4962,18 @@ body.menu-open { overflow: hidden; }
   color: inherit;
 }
 .rml-chips a:hover { border-color: currentColor; }
+
+/* =========================================================
+   QA-FIX 2026-12-24 — 히어로 CTA 위계: 1순위 ⚡ 셀프개통 바로가기
+   ========================================================= */
+.hero-actions .hero-cta-open{
+  background-image:linear-gradient(180deg,#0F6B41 0%,#0A3F27 100%);
+  font-weight:800;
+  box-shadow:0 16px 30px -14px rgba(11,70,43,.78),0 0 0 3px rgba(167,231,200,.55);
+}
+.hero-actions .hero-cta-open:hover{
+  box-shadow:0 20px 36px -14px rgba(11,70,43,.82),0 0 0 4px rgba(167,231,200,.7);
+}
+@media (max-width:720px){
+  .hero-actions .hero-cta-open{flex:1 1 100%}
+}

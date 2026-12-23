@@ -1603,3 +1603,50 @@
   window.SaebomMobileMenu = { open: open, close: close, isOpen: isOpen };
 })();
 /* ===== MOBILE MENU END ===== */
+
+/* ===== QA-FIX 2026-12-24 START: 모바일·인앱 브라우저 n-telecom 새 탭(_blank) 차단 방지 ===== */
+(function () {
+  'use strict';
+  var UA_RE = /Mobi|Android|iPhone|iPad|KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line|WebView|wv/i;
+  var LINK_SEL = 'a[href*="n-telecom.co.kr"]';
+
+  function isMobileOrInApp() {
+    if (UA_RE.test(navigator.userAgent || '')) return true;
+    return (window.innerWidth || document.documentElement.clientWidth || 0) <= 900;
+  }
+
+  function toSelf(a) {
+    var t = (a.getAttribute('target') || '').toLowerCase();
+    if (t && t !== '_self') a.setAttribute('target', '_self');
+  }
+
+  function patchAll() {
+    if (!isMobileOrInApp()) return;
+    var links = document.querySelectorAll(LINK_SEL);
+    for (var i = 0; i < links.length; i++) toSelf(links[i]);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', patchAll);
+  } else {
+    patchAll();
+  }
+  window.addEventListener('load', patchAll);
+  window.addEventListener('resize', patchAll);
+  window.addEventListener('orientationchange', patchAll);
+
+  /* 동적인 href/target 변경(퀴즈 결과 CTA 등)까지 클릭 시점 캡처 단계에서 _self로 보정 */
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (typeof e.button === 'number' && e.button !== 0) return;
+    if (!isMobileOrInApp()) return;
+    var t = e.target;
+    var a = t && t.closest ? t.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('n-telecom.co.kr') === -1) return;
+    toSelf(a);
+  }, true);
+})();
+/* ===== QA-FIX 2026-12-24 END ===== */
