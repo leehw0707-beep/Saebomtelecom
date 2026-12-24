@@ -4939,7 +4939,7 @@ body.menu-open { overflow: hidden; }
   text-align: left;
   word-break: keep-all;
 }
-.editor-note b { font-weight: 700; }
+.editor-note b { font-weight: 700; color: #e7f3ed; }
 .region-more-links {
   margin: 22px 0 6px;
   padding: 16px 18px;
