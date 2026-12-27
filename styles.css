@@ -2463,6 +2463,7 @@ section[id], span[id] { scroll-margin-top: var(--scroll-offset); }
   padding: 11px 13px;
   border-right: 1px solid rgba(255, 255, 255, .18);
 }
+.post-body table.tbl-fit { min-width: 0; }
 .post-body thead th:last-child { border-right: 0; }
 .post-body tbody td {
   padding: 11px 13px;
