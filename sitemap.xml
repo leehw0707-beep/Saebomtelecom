@@ -68,9 +68,135 @@
   </url>
   <url>
     <loc>https://saebomtelecom.pages.dev/plans</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/prepaid-keep-300mb-k/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/prepaid-sub-500mb-k/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/postpaid-milli-7gb-k/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/postpaid-coupang-7gb-k/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/postpaid-cu-10gb-k/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/postpaid-oliveyoung-15gb-k/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/postpaid-100min-15gb-k/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/postpaid-300min-15gb-k/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/postpaid-daily2gb-11gb-k/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/prepaid-unlimited-10gb-k/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/postpaid-100gb-k/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/prepaid-keep-300mb-l/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/prepaid-2-5gb-l/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/postpaid-7gb-l/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/prepaid-300min-l/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/postpaid-100min-15gb-l/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/postpaid-300min-15gb-l/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/postpaid-daily2gb-11gb-l/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/prepaid-unlimited-10gb-l/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/postpaid-daily-5gb-l/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/prepaid-5g-20gb-l/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://saebomtelecom.pages.dev/guide/errors/</loc>
@@ -176,7 +302,7 @@
   </url>
   <url>
     <loc>https://saebomtelecom.pages.dev/blog/notice-self-open</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
