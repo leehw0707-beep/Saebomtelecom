@@ -22,3 +22,6 @@
 
 # REGION-ANSAN-2026-12-28 — 도시 확장 D1 안산 지역 페이지 추가 (clean URL 자동 서빙)
 #   /ansan → ansan.html
+
+# REGION-POHANG-2026-12-29 — 도시 확장 D2 포항 지역 페이지 추가 (clean URL 자동 서빙)
+#   /pohang → pohang.html
