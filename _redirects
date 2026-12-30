@@ -25,3 +25,6 @@
 
 # REGION-POHANG-2026-12-29 — 도시 확장 D2 포항 지역 페이지 추가 (clean URL 자동 서빙)
 #   /pohang → pohang.html
+
+# REGION-GANGNAM-2026-12-30 — 도시 확장 D3 강남 지역 페이지 추가 (clean URL 자동 서빙)
+#   /gangnam → gangnam.html
