@@ -342,15 +342,6 @@
     var empty = wrap.querySelector('[data-lr-empty]');
     var src = wrap.getAttribute('data-src') || './reviews.json';
 
-    /* 오픈 기념 첫 후기 10% 안내 — 한국 시간 2026-12-31 23:59:59까지만 노출.
-       2027-01-01 00:00 (KST)부터는 10% 문구 없이 일반 후기 안내로 자동 전환 (bp-finder.js 의 연말 D-day 와 같은 KST 날짜 계산). */
-    var EV_END = '2026-12-31';
-    var nowKst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-    var evOn = nowKst <= EV_END;
-    var evNodes = wrap.querySelectorAll('[data-lr-event]');
-    var offNodes = wrap.querySelectorAll('[data-lr-event-off]');
-    for (var e = 0; e < evNodes.length; e++) evNodes[e].hidden = !evOn;
-    for (var o = 0; o < offNodes.length; o++) offNodes[o].hidden = evOn;
 
     function showEmpty() {
       var g = wrap.querySelector('.lr-review-grid');
@@ -386,7 +377,7 @@
 
       var hasReview = false;
       for (var h = 0; h < items.length; h++) { if (!items[h].isInq) hasReview = true; }
-      /* 실제 '개통 후기'가 아직 없고 상담 사례만 있으면 첫 후기 안내(오픈 첫 후기 10% 문구 포함)는 그대로 함께 보여줌 */
+      /* 실제 '개통 후기'가 아직 없고 상담 사례만 있으면 첫 후기 안내를 함께 보여줌 */
       if (empty) empty.hidden = hasReview;
 
       var rbrand = wrap.getAttribute('data-lr-brand') || '';
