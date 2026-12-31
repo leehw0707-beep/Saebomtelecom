@@ -193,17 +193,17 @@ body.fa-open{overflow:hidden}
    인라인 양(🐑) SVG + 골드 알약 + 가벼운 골드 스윕 (외부 이미지 0)
    ============================================================ */
 .ann-bar.is-ny{overflow:hidden;padding:8px 50px 8px 14px;
-  background:linear-gradient(100deg,#07301D 0%,#0F5132 46%,#0B462B 100%);
+  background:linear-gradient(100deg,#3A0C18 0%,#5E1526 46%,#4A1220 100%);
   box-shadow:inset 0 2px 0 rgba(255,226,122,.34),inset 0 -2px 0 rgba(3,25,15,.5)}
 .ann-bar.is-ny::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(420px 80px at 18% 0%,rgba(255,214,102,.26),transparent 70%),
-             radial-gradient(420px 90px at 82% 100%,rgba(167,231,200,.16),transparent 70%)}
+             radial-gradient(420px 90px at 82% 100%,rgba(244,198,87,.20),transparent 70%)}
 .ann-bar.is-ny::after{content:"";position:absolute;top:-10%;bottom:-10%;left:-40%;width:40%;pointer-events:none;
   background:linear-gradient(100deg,transparent 0%,rgba(255,226,140,.08) 30%,rgba(255,236,170,.46) 50%,rgba(255,226,140,.08) 70%,transparent 100%);
   transform:translateX(0) skewX(-14deg);animation:nybSweep 4.6s ease-in-out infinite}
 .ann-bar.is-ny .ann-link{position:relative;z-index:1}
-.ann-bar.is-ny .ann-close{z-index:2;background:rgba(3,25,15,.45);border:1px solid rgba(245,196,81,.6)}
-.ann-bar.is-ny .ann-close:hover{background:rgba(3,25,15,.75)}
+.ann-bar.is-ny .ann-close{z-index:2;background:rgba(26,4,10,.45);border:1px solid rgba(245,196,81,.6)}
+.ann-bar.is-ny .ann-close:hover{background:rgba(26,4,10,.78)}
 .ann-sheep{display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:0;
   filter:drop-shadow(0 0 5px rgba(255,214,102,.5));animation:nybSheepBob 3.2s ease-in-out infinite}
 .ann-sheep svg{display:block}
@@ -211,8 +211,8 @@ body.fa-open{overflow:hidden}
   border:1px solid #FDE68A;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 10px rgba(251,191,36,.45);
   font-weight:900;letter-spacing:.02em}
 .ann-bar.is-ny .ann-text,.ann-bar.is-ny .ann-text b{color:#fff}
-.ann-bar.is-ny .ann-gold{color:#FFE27A;text-shadow:0 1px 0 rgba(3,25,15,.5)}
-.ann-bar.is-ny .ann-go{background:rgba(3,25,15,.35);border:1px solid #F5C451;color:#FFE9A8}
+.ann-bar.is-ny .ann-gold{color:#FFE27A;text-shadow:0 1px 0 rgba(26,4,10,.5)}
+.ann-bar.is-ny .ann-go{background:rgba(26,4,10,.35);border:1px solid #F5C451;color:#FFE9A8}
 @keyframes nybSweep{0%{transform:translateX(0) skewX(-14deg)}60%,100%{transform:translateX(360%) skewX(-14deg)}}
 @keyframes nybSheepBob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-1.5px) rotate(-3deg)}}
 @media (max-width:640px){

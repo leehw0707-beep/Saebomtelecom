@@ -5306,3 +5306,73 @@ body.menu-open { overflow: hidden; }
     vertical-align: 1px;
   }
 }
+
+
+/* ============================================================
+   NEWYEAR2027 V2 (2026-12-31) — 새봄통신 배너·카드
+   ============================================================ */
+
+/* ============================================================
+   NEWYEAR2027 V2 (2026-12-31) — 정미년(붉은 양) 보색 리디자인
+   1) 배너 3단: 양 마스코트 | 3줄 슬로건 | 금빛 숫자 배지 카드
+   2) .nyb 폭 = 아래 혜택 카드 그리드와 1:1 (max-width 966px 제거)
+   3) 모바일: 배지는 CTA 위 컴팩트 가로 띠 3칸
+   ============================================================ */
+.nyb{max-width:none;margin:0 0 clamp(22px,3vw,30px);
+  box-shadow:0 24px 50px -30px var(--nyb-shadow),0 2px 6px rgba(0,0,0,.05)}
+.nyb-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px 26px;padding:24px 26px 22px 30px}
+.nyb-sheep{filter:drop-shadow(0 10px 14px var(--nyb-shadow))}
+.nyb-badges{display:flex;flex-direction:column;min-width:224px;padding:13px 16px;border-radius:18px;
+  background:linear-gradient(155deg,var(--nyb-badge1) 0%,var(--nyb-badge2) 100%);
+  border:1.5px solid var(--nyb-badge-line);
+  box-shadow:0 18px 30px -20px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.14)}
+.nyb-bd{display:flex;flex-direction:column;gap:1px;padding:6px 2px}
+.nyb-bd + .nyb-bd{border-top:1px dashed var(--nyb-badge-div)}
+.nyb-bd-k{font-size:11px;font-weight:800;letter-spacing:.05em;line-height:1.3;color:var(--nyb-badge-k)}
+.nyb-bd-v{font-size:clamp(21px,1.85vw,28px);font-weight:900;line-height:1.12;letter-spacing:-.03em;color:var(--nyb-badge-v);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:1080px){
+  .nyb-top{grid-template-columns:auto minmax(0,1fr);gap:14px 20px;padding:22px 22px 20px}
+  .nyb-badges{grid-column:1 / -1;flex-direction:row;min-width:0;width:100%;padding:8px 10px;border-radius:14px}
+  .nyb-bd{flex:1 1 0;align-items:center;text-align:center;padding:4px 6px;min-width:0}
+  .nyb-bd + .nyb-bd{border-top:0;border-left:1px dashed var(--nyb-badge-div)}
+  .nyb-bd-k{font-size:10.5px}
+  .nyb-bd-v{font-size:clamp(15px,2.4vw,20px)}
+}
+@media (max-width:720px){
+  .nyb-top{grid-template-columns:1fr;justify-items:center;gap:6px;padding:16px 14px 14px;text-align:center}
+  .nyb-badges{padding:7px 6px;border-radius:13px;gap:2px}
+  .nyb-bd{padding:3px 2px}
+  .nyb-bd-k{font-size:9.5px;letter-spacing:.01em;white-space:normal}
+  .nyb-bd-v{font-size:clamp(13px,3.9vw,16px);letter-spacing:-.04em}
+}
+/* 팔레트 V2 — 새봄통신: 딥 버건디·와인 + 일출 아이보리·크림 + 일출 골드 (초록 페이지 위 보색) */
+.nyb.saebom{--nyb-ink:#4A1220;--nyb-acc:#8E1F35;--nyb-sub:#5A3A40;--nyb-line:#E7C7B3;
+  --nyb-bg:linear-gradient(135deg,#FFF8EE 0%,#FDEBD6 100%);--nyb-glow2:rgba(244,198,87,.40);--nyb-mark:rgba(244,198,87,.62);
+  --nyb-band:linear-gradient(100deg,#3A0C18 0%,#5E1526 55%,#4A1220 100%);--nyb-shadow:rgba(74,18,32,.34);
+  --nyb-badge1:#4A1220;--nyb-badge2:#6E1B2E;--nyb-badge-line:rgba(244,198,87,.62);--nyb-badge-div:rgba(244,198,87,.30);
+  --nyb-badge-k:#F4E3D2;--nyb-badge-v:#FFD86B}
+/* 혜택 카드 02 친구 추천 — 틸 블루 (신뢰감 분리) */
+.bn-card.bn-card-ref::before{background:linear-gradient(90deg,#0E5C6B,#2E93A6)}
+.bn-card.bn-card-ref{background:linear-gradient(180deg,#fff 0%,#F1F9FB 100%);border-color:#C3DFE5}
+.bn-card.bn-card-ref .bn-tag{background:#0E5C6B}
+.bn-card.bn-card-ref .bn-num{color:#0E5C6B}
+.bn-card.bn-card-ref h3{color:#123B48}
+.bn-card.bn-card-ref .bn-desc b{color:#0E5C6B}
+.bn-card.bn-card-ref .bn-points li::before{background:#0E5C6B}
+.bn-card.bn-card-ref .bn-steps li::before{background:#DFF1F5;color:#0E5C6B}
+.bn-card.bn-card-ref .bn-note{border-top-color:#C3DFE5}
+.bn-card.bn-card-ref .bn-cta{background:#0E5C6B}
+.bn-card.bn-card-ref .bn-cta:hover{background:#0B4A57}
+/* 혜택 카드 03 2027 신년 공식 혜택 — 딥 버건디 + 골드 (배너와 같은 세트, 주인공 카드) */
+.bn-card.bn-card-review::before{background:linear-gradient(90deg,#4A1220 0%,#8E1F35 55%,#F4C657 100%)}
+.bn-card.bn-card-review{background:linear-gradient(180deg,#FFFDF9 0%,#FBF0E4 100%);border-color:rgba(142,31,53,.42);
+  box-shadow:0 22px 44px -26px rgba(74,18,32,.5),0 2px 6px rgba(74,18,32,.06)}
+.bn-card.bn-card-review .bn-tag{background:#5E1526}
+.bn-card.bn-card-review .bn-num{color:#8E1F35}
+.bn-card.bn-card-review h3{color:#4A1220}
+.bn-card.bn-card-review .bn-limit{background:#FFF3D6;color:#5A3600;border:1px solid #F2D692}
+.bn-card.bn-card-review .bn-desc b{color:#7A1628}
+.bn-card.bn-card-review .bn-points li::before{background:#C9962B}
+.bn-card.bn-card-review .bn-note{border-top-color:#E7CDB5;color:#6B5357}
+.bn-card.bn-card-review .bn-cta{background:linear-gradient(180deg,#FFE08A 0%,#F4C657 100%);color:#3D2600;box-shadow:0 10px 20px -12px rgba(142,31,53,.55)}
+.bn-card.bn-card-review .bn-cta:hover{background:linear-gradient(180deg,#FFE9A8 0%,#F7CE66 100%);color:#3D2600}
