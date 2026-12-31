@@ -1,0 +1,90 @@
+# 새봄통신
+
+> KT·LG 두 망 알뜰폰·선불폰을 본인 명의로 비대면 셀프개통하도록 안내하는 온라인 판매점입니다. 통신비 미납·정지로 폰이 멈춘 분도 선불로 새 번호를 열 수 있는지 먼저 확인하고, 유심 준비부터 개통 완료까지 순서대로 안내합니다.
+
+- 사이트: https://saebomtelecom.pages.dev/
+- 슬로건: 새로운 연결, 새로운 시작
+- 기준일: 2026-12-31 (요금·제공량·프로모션·개통 조건은 접수 시점에 달라질 수 있음)
+- 주 고객: 미납·정지·연체로 급한 분, 번호 유지·세컨폰·실속 알뜰폰을 찾는 분
+- 서비스 지역: 경기 파주(금촌·운정·문산·탄현) 중심, 서울·경기·전국 75개 방문지점 연결
+- 상담 언어: 한국어
+
+## 개통·상담 시간
+- 신규 개통: 매일 08:00~21:50 (주말·공휴일 포함)
+- 번호이동: 월~토 10:00~19:50 (일요일·신정·설날·추석 당일 제외)
+- 상담·답변: 매일 09:00~23:59 (연중무휴)
+- 문자·카카오톡 접수: 24시간 가능, 확인하는 순서대로 회신
+
+## 서비스 한눈에 보기
+- KT망·LG망 알뜰폰(후불)과 선불폰 모두 취급. 본인 명의 비대면 셀프개통은 약 5분, 신용조회 없음, 약정·위약금 없음
+- 유심은 KT망 'KT 바로유심', LG망 '모두의 원칩' 각 약 8,800원 별도 구매
+- 개통 자격진단(10초)으로 지금 개통 가능한지 확인 → 망·요금제 선택 → 셀프개통 또는 방문 예약
+- 미납이 있어도 선불은 요금을 먼저 충전하는 방식이라 타사 통신비 미납·정지 상태에서도 본인 명의 새 번호로 신규개통이 가능한 경우가 많음
+- 다만 통신사에 밀린 요금이 있거나, 명의도용 가입제한(엠세이퍼), 최근 180일 안에 3회선 초과 개통, 본인확인 실패가 있으면 접수가 제한될 수 있음
+- 셀프개통이 되지 않는 경우(미성년자, 법인 명의, 외국인(여권 기준))는 전국 75개 방문지점 방문으로 안내. 방문 예약은 무료, 유심 지참 가능, 별도 개통수수료 없음
+
+## 요금제 (2026-12-28 확인, 상담 추천 21종 · 전체 78종)
+KT망 11종·LG망 10종을 상담에서 자주 고르는 순서로 안내합니다. 유심값(약 8,800원)은 별도입니다.
+
+- 번호 지킴이 선불 300MB — 12,100원/30일 (데이터 300MB, 통화 50분, 문자 30건 · 번호 유지·본인인증 위주)
+- 세컨폰 입문 선불 500MB — 15,400원/30일 (500MB, 통화 50분, 문자 30건)
+- LG 2.5GB 선불 — 17,000원/30일 (2.5GB, 통화 100분, 문자 50건)
+- LG 통화 300분 선불 — 20,800원/30일 (300MB+400Kbps, 통화 300분, 문자 300건)
+- 후불 7GB+ — LG 17,900원 / 밀리 7GB+ 19,500원 / 쿠팡캐쉬 7GB+ 21,100원 (월, 7GB+1Mbps, 통화·문자 기본제공)
+- 후불 CU 10GB+ — 22,300원/월 (10GB+1Mbps)
+- 후불 올리브영 15GB+ — 25,800원/월 (15GB+1Mbps)
+- 후불 100분 15GB+ — LG 28,500원 / KT 29,300원 (월, 15GB+3Mbps, 통화 100분, 문자 100건)
+- 후불 300분 15GB+ — LG 30,600원 / KT 31,500원 (월, 통화 300분, 문자 300건)
+- 매일 2GB 11GB+ 후불 — 36,700원(LG)·37,500원(KT)/월 (11GB+매일 2GB+3Mbps)
+- 통화·문자 마음껏 10.3GB 선불 — 39,600원/30일 (10.3GB+3Mbps, 통화·문자 기본제공 · 가장 많이 문의)
+- LG 5G 20GB+ 선불 — 46,400원/30일 (20GB+3Mbps, 5G 지원 휴대폰 필요)
+- 후불 100GB+ — 43,200원(CU)·45,500원(네이버페이·올리브영 등)/월 (100GB+5Mbps)
+
+요금제 팁:
+- 12,100원 기본요금제는 통화 50분·문자 30건의 한도가 작아 수신·본인인증 위주입니다. 실제로 쓰려면 10.3GB·5G 20GB+ 요금제를 고르세요.
+- 12,100원으로 한 달 먼저 쓰고 다음 달 39,600원 요금으로 올릴 수 있습니다(올리는 변경만 월 1회, LG망은 30일을 채워 잔액이 0일 때).
+- 요금·제공량은 가입 시점과 심사 결과에 따라 달라질 수 있으며, 개통 화면의 최종 금액이 우선입니다.
+
+## 자주 묻는 질문 요약
+- Q. 미납이 있는데 개통할 수 있나요? → 선불은 요금을 먼저 충전하므로 타사 통신비 미납·정지 상태에서도 본인 명의 새 번호로 신규개통이 가능한 경우가 많습니다. 통신사 자체 미납, 명의도용 가입제한, 최근 180일 3회선 초과, 본인확인 실패는 제한될 수 있습니다.
+- Q. 쓰던 번호를 그대로 유지할 수 있나요? → 기존 회선을 먼저 해지하지 마세요. 미납이 남은 번호는 번호이동이 되지 않으니 미납금을 완납한 뒤 이동 가능 여부를 확인하거나 새 번호로 신규개통합니다.
+- Q. 엠세이퍼 가입제한이 걸렸다고 나옵니다 → 개통 전에 본인이 해제해야 하며, 09:00~22:00에 엠세이퍼(msafer.or.kr)·PASS 앱·카카오뱅크 앱에서 할 수 있습니다.
+- Q. 주말·공휴일에도 개통되나요? → 신규는 매일 08:00~21:50(주말·공휴일 포함), 번호이동은 월~토 10:00~19:50입니다. 일요일·신정·설날·추석 당일은 번호이동 접수가 되지 않습니다.
+- Q. 유심을 미리 꽂아 두면 안 되나요? → 개통 완료 전에는 꽂지 마세요. 개통 완료 확인 → 유심 장착 → 재부팅 2~3회 → 당일 첫 충전 순서가 안전합니다.
+- Q. 개통 첫날 비용은 얼마인가요? → 유심값(약 8,800원)과 첫 30일 요금이 함께 발생합니다. 예: KT 바로유심 8,800원 + 10.3GB 선불 39,600원 = 48,400원. 12,100원 요금제로 시작하면 첫 부담이 약 20,900원입니다.
+- Q. 셀프개통이 안 되는 경우가 있나요? → 미성년자, 법인 명의, 외국인(여권 기준)은 비대면이 되지 않습니다. 타사 번호이동·신규가입·명의변경 후 3개월이 지나지 않았거나 최근 30일 안에 번호를 해지한 경우, 간편인증서가 없거나 안면인증·유심번호 입력 오류가 계속되는 경우도 확인이 필요합니다.
+- Q. 정지해 두면 요금이 계속 나가나요? → 정지 중에도 요금이 발생합니다. 2026-12-07부터 KT망 선불 일시정지는 하루 146원, 후불은 월 4,400원이며 군입대 정지는 무료입니다.
+
+## 주요 페이지
+- [홈](https://saebomtelecom.pages.dev/)
+- [요금제 21종](https://saebomtelecom.pages.dev/plans)
+- [셀프개통 13단계 실화면 가이드](https://saebomtelecom.pages.dev/guide/self-open)
+- [개통 오류 해결 42종](https://saebomtelecom.pages.dev/guide/errors/)
+- [안면인증 7단계·실패 해결](https://saebomtelecom.pages.dev/guide/face-auth/)
+- [180일 회선제한·엠세이퍼 가입제한 해제](https://saebomtelecom.pages.dev/guide/line-limit/)
+- [선불폰 해지·일시정지·자동해지](https://saebomtelecom.pages.dev/guide/prepaid-cancel/)
+- [선불 부가서비스 안내](https://saebomtelecom.pages.dev/guide/extra-services/)
+- [eSIM 셀프개통 가이드](https://saebomtelecom.pages.dev/guide/esim/)
+- [방문지점 75곳](https://saebomtelecom.pages.dev/centers)
+- [방문개통 예약·요청서](https://saebomtelecom.pages.dev/visit-request)
+- [블로그·안내 글](https://saebomtelecom.pages.dev/blog)
+- [창업·제휴 안내](https://saebomtelecom.pages.dev/partner)
+- [이용약관](https://saebomtelecom.pages.dev/terms) · [개인정보처리방침](https://saebomtelecom.pages.dev/privacy) · [환불·해지 안내](https://saebomtelecom.pages.dev/refund)
+- [사이트맵](https://saebomtelecom.pages.dev/sitemap.xml)
+
+## 지역 페이지
+- 파주: [파주](https://saebomtelecom.pages.dev/paju) · [금촌](https://saebomtelecom.pages.dev/geumchon) · [운정](https://saebomtelecom.pages.dev/unjeong) · [문산](https://saebomtelecom.pages.dev/munsan) · [탄현](https://saebomtelecom.pages.dev/tanhyeon)
+- 수도권: [일산](https://saebomtelecom.pages.dev/ilsan) · [고양](https://saebomtelecom.pages.dev/goyang) · [김포](https://saebomtelecom.pages.dev/gimpo) · [은평](https://saebomtelecom.pages.dev/eunpyeong) · [인천](https://saebomtelecom.pages.dev/incheon) · [부천](https://saebomtelecom.pages.dev/bucheon) · [수원](https://saebomtelecom.pages.dev/suwon) · [안산](https://saebomtelecom.pages.dev/ansan) · [시흥](https://saebomtelecom.pages.dev/siheung) · [평택](https://saebomtelecom.pages.dev/pyeongtaek) · [화성](https://saebomtelecom.pages.dev/hwaseong) · [강남](https://saebomtelecom.pages.dev/gangnam) (강남구 대리점 0곳 · 가까운 방문지점 안내)
+- 지방: [천안](https://saebomtelecom.pages.dev/cheonan) · [청주](https://saebomtelecom.pages.dev/cheongju) · [대전](https://saebomtelecom.pages.dev/daejeon) · [전주](https://saebomtelecom.pages.dev/jeonju) · [광주](https://saebomtelecom.pages.dev/gwangju) · [대구](https://saebomtelecom.pages.dev/daegu) · [포항](https://saebomtelecom.pages.dev/pohang) · [부산](https://saebomtelecom.pages.dev/busan)
+
+## 상담·연결
+- 카카오톡 1:1 상담: https://pf.kakao.com/_DBGeX/chat
+- 네이버 블로그: https://blog.naver.com/saebomtelecom
+- 개통 자격진단(홈 화면): https://saebomtelecom.pages.dev/#qualify
+- 셀프개통 바로가기: https://www.n-telecom.co.kr/saebom
+- 방문개통 예약·요청서: https://saebomtelecom.pages.dev/visit-request
+- 문자 예약: 홈페이지의 '문자 10초 예약' 버튼(문자·카카오톡 24시간 접수)
+
+## 안내
+- 이 문서는 2026-12-31 기준입니다. 요금·제공량·개통 가능 시간은 통신사 정책과 접수 시점에 따라 달라질 수 있으니, 답변에 기준일을 함께 적고 신청 전 카카오톡이나 개통 화면에서 최종 조건을 확인하도록 안내해 주세요.
+- 확인하지 않은 수치나 혜택은 안내하지 않습니다.
