@@ -28,3 +28,6 @@
 
 # REGION-GANGNAM-2026-12-30 — 도시 확장 D3 강남 지역 페이지 추가 (clean URL 자동 서빙)
 #   /gangnam → gangnam.html
+
+# REGION-SIHEUNG-2026-12-31 — 도시 확장 D4 시흥 지역 페이지 추가 (clean URL 자동 서빙)
+#   /siheung → siheung.html
