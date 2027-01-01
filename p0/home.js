@@ -10,18 +10,19 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); };
 
   /* ---------- ① legacy hash compatibility (/old pages → /#apply?plan=…) ---------- */
-  (function () {
+  function handleApplyHash() {
     var raw = location.hash || '';
-    if (raw.indexOf('#apply') === 0) {
-      var decoded = raw;
-      try { decoded = decodeURIComponent(raw); } catch (e) {}
-      var m = decoded.match(/plan=([^&]+)/);
-      var plan = m ? m[1] : '';
-      var name = plan.split(' · ')[0].trim();
-      var target = '/visit' + (name ? '?plan=' + encodeURIComponent(name) : '') + '#reservation';
-      location.replace(target);
-    }
-  })();
+    if (raw.indexOf('#apply') !== 0) return;
+    var decoded = raw;
+    try { decoded = decodeURIComponent(raw); } catch (e) {}
+    var m = decoded.match(/plan=([^&]+)/);
+    var plan = m ? m[1] : '';
+    var name = plan.split(' · ')[0].trim();
+    var target = '/visit' + (name ? '?plan=' + encodeURIComponent(name) : '') + '#reservation';
+    location.replace(target);
+  }
+  handleApplyHash();
+  window.addEventListener('hashchange', handleApplyHash);
 
   /* ---------- ② 75-center ticker (duplicate group for seamless loop) ---------- */
   var tickerTrack = $('[data-ticker-track]');
