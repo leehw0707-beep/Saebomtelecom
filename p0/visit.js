@@ -90,14 +90,7 @@
     cList.addEventListener('click', function (e) {
       var row = e.target.closest ? e.target.closest('[data-center-slug]') : null;
       if (!row) return;
-      var name = row.getAttribute('data-center-name');
-      var area = row.getAttribute('data-center-area');
-      var slug = row.getAttribute('data-center-slug');
-      var display = name + ' (' + area + ')';
-      if ($('#visitCenterName')) $('#visitCenterName').value = display;
-      if ($('#visitCenterValue')) $('#visitCenterValue').value = display;
-      if ($('#visitCenterSlug')) $('#visitCenterSlug').value = slug;
-      setError('visitCenter', '');
+      selectCenterBySlug(row.getAttribute('data-center-slug'), { scroll: false });
       window.P0.closeModal(centerModal);
     });
   }
@@ -110,6 +103,108 @@
       window.P0.openModal(centerModal, btn);
     });
   });
+
+  /* ---------- 75개 방문지점 : 페이지에 바로 보이는 카드 목록 (2027-01-01 복원) ----------
+     지역 칩(서울·경기·인천·부산…) + 검색 + 지점 카드. 카드를 누르면 아래 예약 요청서에
+     방문 지점이 바로 담기고 예약서로 이동한다. 모달 목록과 같은 데이터(CENTERS)를 쓴다. */
+  var vcGrid = $('#vcGrid'), vcChips = $('#vcChips'), vcSearch = $('#vcSearch'),
+      vcCount = $('#vcCount'), vcEmpty = $('#vcEmpty'), vcChosen = $('#vcChosen');
+  var selectedSlug = '';
+  var CITY_RULES = [
+    ['서울특별시', '서울'], ['경기도', '경기'], ['인천광역시', '인천'], ['부산광역시', '부산'], ['대구광역시', '대구'],
+    ['광주광역시', '광주'], ['대전광역시', '대전'], ['울산광역시', '울산'], ['세종특별자치시', '세종'],
+    ['강원도', '강원'], ['충청북도', '충북'], ['충청남도', '충남'], ['전라북도', '전북'], ['전라남도', '전남'],
+    ['경상북도', '경북'], ['경상남도', '경남'], ['제주특별자치도', '제주']
+  ];
+  var CITY_ORDER = ['서울', '경기', '인천', '부산', '대구', '광주', '대전', '울산', '세종', '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주'];
+  function cityOf(c) {
+    var area = c.area || '';
+    for (var i = 0; i < CITY_RULES.length; i++) { if (area.indexOf(CITY_RULES[i][0]) === 0) return CITY_RULES[i][1]; }
+    return REGION[c.group] || '기타';
+  }
+  function applyCenter(name, area, slug) {
+    var display = name + ' (' + area + ')';
+    if ($('#visitCenterName')) $('#visitCenterName').value = display;
+    if ($('#visitCenterValue')) $('#visitCenterValue').value = display;
+    if ($('#visitCenterSlug')) $('#visitCenterSlug').value = slug;
+    setError('visitCenter', '');
+  }
+  var vcState = { city: 'all', q: '' };
+  var vcCityCount = {};
+  CENTERS.forEach(function (c) { var k = cityOf(c); vcCityCount[k] = (vcCityCount[k] || 0) + 1; });
+  function renderVcChips() {
+    if (!vcChips) return;
+    var html = '<button type="button" class="vc-chip" data-vc-city="all" aria-pressed="' + (vcState.city === 'all' ? 'true' : 'false') + '">전체 <b>' + CENTERS.length + '</b></button>';
+    CITY_ORDER.forEach(function (city) {
+      if (!vcCityCount[city]) return;
+      html += '<button type="button" class="vc-chip" data-vc-city="' + esc(city) + '" aria-pressed="' + (vcState.city === city ? 'true' : 'false') + '">' + esc(city) + ' <b>' + vcCityCount[city] + '</b></button>';
+    });
+    vcChips.innerHTML = html;
+  }
+  function vcRows() {
+    var q = norm(vcState.q);
+    return CENTERS.filter(function (c) {
+      var city = cityOf(c);
+      if (vcState.city !== 'all' && city !== vcState.city) return false;
+      if (!q) return true;
+      return norm(c.name + ' ' + c.area + ' ' + city + ' ' + (REGION[c.group] || '')).indexOf(q) !== -1;
+    });
+  }
+  function renderVc() {
+    if (!vcGrid) return;
+    var rows = vcRows();
+    if (vcCount) vcCount.textContent = (vcState.city === 'all' ? '전국' : vcState.city) + ' · ' + rows.length + '곳';
+    if (vcEmpty) vcEmpty.hidden = rows.length > 0;
+    vcGrid.innerHTML = rows.map(function (c) {
+      var on = c.slug === selectedSlug;
+      return '<button type="button" class="vc-card' + (on ? ' is-selected' : '') + '" data-vc-slug="' + esc(c.slug) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="vc-card-head"><span class="vc-dot" aria-hidden="true"></span><strong>' + esc(c.name) + '</strong></span>' +
+        '<span class="vc-card-area">' + esc(c.area) + '</span>' +
+        '<span class="vc-card-pick">' + (on ? '선택됨 ✓' : '선택하기 →') + '</span></button>';
+    }).join('');
+    if (vcChosen) {
+      var sel = null;
+      for (var i = 0; i < CENTERS.length; i++) { if (CENTERS[i].slug === selectedSlug) sel = CENTERS[i]; }
+      if (sel) {
+        vcChosen.hidden = false;
+        vcChosen.innerHTML = '선택한 지점: <b>' + esc(sel.name) + '</b> (' + esc(sel.area) + ') — 아래 예약 요청서에 담았어요.';
+      } else { vcChosen.hidden = true; }
+    }
+  }
+  function selectCenterBySlug(slug, opts) {
+    var c = null;
+    for (var i = 0; i < CENTERS.length; i++) { if (CENTERS[i].slug === slug) c = CENTERS[i]; }
+    if (!c) return;
+    selectedSlug = slug;
+    applyCenter(c.name, c.area, c.slug);
+    renderVc();
+    if (opts && opts.scroll) {
+      var target = $('#reservation');
+      if (target) {
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
+    }
+  }
+  if (vcChips) {
+    vcChips.addEventListener('click', function (e) {
+      var chip = e.target.closest ? e.target.closest('[data-vc-city]') : null;
+      if (!chip) return;
+      vcState.city = chip.getAttribute('data-vc-city');
+      renderVcChips();
+      renderVc();
+    });
+  }
+  if (vcSearch) vcSearch.addEventListener('input', function () { vcState.q = vcSearch.value; renderVc(); });
+  if (vcGrid) {
+    vcGrid.addEventListener('click', function (e) {
+      var card = e.target.closest ? e.target.closest('[data-vc-slug]') : null;
+      if (!card) return;
+      selectCenterBySlug(card.getAttribute('data-vc-slug'), { scroll: true });
+    });
+  }
+  renderVcChips();
+  renderVc();
 
   /* ---------- PLAN modal ---------- */
   var pPay = $('#planPay'), pNet = $('#planNet'), pSearch = $('#planSearch'), pList = $('#planList'), pCount = $('#planCount');

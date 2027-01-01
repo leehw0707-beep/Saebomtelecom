@@ -116,7 +116,7 @@
       </a>
       <!-- 사전승낙 온라인 판매점 씰 슬롯(42×42) — 사업자등록·사전승낙 확보 후 채움 -->
     </div>
-    <nav class="primary-nav" id="primaryNav" aria-label="주요 메뉴">      <ul class="nav-list"><li class="nav-item"><a class="nav-link" href="/">홈</a></li><li class="nav-item"><a class="nav-link" href="/centers">지역 지점 찾기</a></li><li class="nav-item"><a class="nav-link" href="#prepare">준비물</a></li><li class="nav-item"><a class="nav-link" href="#process">진행절차</a></li><li class="nav-item"><a class="nav-link" href="#customer-type">고객유형</a></li><li class="nav-item"><a class="nav-link" href="/blog">블로그</a></li><li class="nav-item"><a class="nav-link" href="/faq">FAQ</a></li></ul>
+    <nav class="primary-nav" id="primaryNav" aria-label="주요 메뉴">      <ul class="nav-list"><li class="nav-item"><a class="nav-link" href="/">홈</a></li><li class="nav-item"><a class="nav-link" href="/centers">지역 지점 찾기</a></li><li class="nav-item"><a class="nav-link" href="#centers">지점 목록</a></li><li class="nav-item"><a class="nav-link" href="#prepare">준비물</a></li><li class="nav-item"><a class="nav-link" href="#process">진행절차</a></li><li class="nav-item"><a class="nav-link" href="#customer-type">고객유형</a></li><li class="nav-item"><a class="nav-link" href="/blog">블로그</a></li><li class="nav-item"><a class="nav-link" href="/faq">FAQ</a></li></ul>
     </nav>
     <div class="header-actions">
       <a class="header-cta" href="#reservation">방문 예약</a>
@@ -150,8 +150,10 @@
 <section class="visit-hero">
   <div class="container">
     <p class="eyebrow">RESERVATION GUIDE</p>
-    <h1>방문 개통 예약 신청 안내</h1>
-    <p class="lead">가까운 방문지점에서 유심 준비부터 개통까지 한 번에 안내받으세요. 전국 75개 방문지점을 지역·지점명으로 바로 찾을 수 있습니다.</p>
+    <h1>혼자 하기 막막하면,<br>가까운 지점에서 <br class="br-m" /><em>같이 열어 드려요</em></h1>
+    <p class="lead">가까운 방문지점에서 유심 준비부터 개통까지 한 번에 같이해요. 전국 75개 방문지점을 지역·지점명으로 바로 찾을 수 있어요. 예약서를 보내면 담당자가 가능한 시간을 확인해 연락드립니다.</p>
+    <p class="hero-sign">내 편 들어 주는 통신 파트너, 새봄통신</p>
+    <div class="visit-hero-actions"><a class="btn btn-primary" href="#centers">가까운 방문지점 고르기 →</a><a class="btn btn-outline" href="#reservation">예약 요청서 바로 쓰기</a></div>
   </div>
 </section>
 
@@ -211,7 +213,7 @@
         <li>외국인등록증 또는 여권 원본 (체류자격 확인)</li>
         <li>본인 명의 휴대폰 — 해피콜 받을 번호</li>
         <li>비대면(셀프) 개통은 불가하며 방문 예약으로 진행합니다</li>
-        <li>외국인은 180일 안에 신규 개통 2회선까지 가능합니다</li>
+        <li>외국인은 180일 안에 신규 개통 1회선(해지 포함)까지 가능합니다</li>
       </ul>
     </div>
     <div class="cust-panel" data-tab-panel="minor" role="tabpanel" hidden>
@@ -233,6 +235,28 @@
     </div>
   </div>
 </section>
+
+<!-- 75-CENTERS-DIRECTORY 2027-01-01 START — 전국 75개 방문지점을 페이지에서 바로 보고 고른다 -->
+<section class="visit-block visit-block--tint visit-centers" id="centers" aria-labelledby="vc-title">
+  <div class="container">
+    <header class="vb-head">
+      <p class="eyebrow">FIND YOUR CENTER · 75</p>
+      <h2 id="vc-title">가까운 방문지점을 먼저 골라 보세요</h2>
+      <p>전국 75개 방문지점이에요. 지역을 누르거나 지점명·지역명으로 찾아 고르면, 아래 예약 요청서에 방문 지점이 바로 담깁니다.</p>
+    </header>
+    <div class="vc-tools">
+      <label class="sr-only" for="vcSearch">방문지점 검색</label>
+      <input class="input" id="vcSearch" type="search" placeholder="지점명·지역 검색 (예: 파주, 부산우정, 구로)" autocomplete="off" />
+      <p class="vc-count" id="vcCount" aria-live="polite">전국 · 75곳</p>
+    </div>
+    <div class="vc-chips" id="vcChips" role="group" aria-label="지역 선택"></div>
+    <div class="vc-grid" id="vcGrid" role="group" aria-label="방문지점 목록"></div>
+    <p class="vc-empty" id="vcEmpty" hidden>조건에 맞는 지점이 없어요. 다른 지역을 누르거나 지점명 일부(예: 파주, 부산)로 다시 검색해 보세요.</p>
+    <p class="vc-chosen" id="vcChosen" hidden></p>
+    <p class="vc-note">지점 위치는 시·구 단위까지만 표시합니다. 운영 시간은 지점마다 달라, 예약을 보내면 담당자가 가능한 시간을 확인해 연락드립니다.</p>
+  </div>
+</section>
+<!-- 75-CENTERS-DIRECTORY 2027-01-01 END -->
 
 <section class="reserve-section" id="reservation" aria-labelledby="reserve-title">
   <div class="container">
@@ -262,7 +286,7 @@
       <form class="reserve-form" id="visitForm" novalidate autocomplete="on">
         <div class="rf-head">
           <h3>예약 요청서</h3>
-          <p><span class="req">필수</span> 표시는 꼭 입력해 주세요. 허니팟 확인 후 예약증이 생성됩니다.</p>
+          <p><span class="req">필수</span> 표시는 꼭 입력해 주세요. 입력 후 버튼만 누르면 예약증이 바로 만들어집니다.</p>
         </div>
         <p class="sr-only" id="formStatus" role="status" aria-live="polite"></p>
 
@@ -326,7 +350,7 @@
                 <input type="hidden" id="visitCenterSlug" value="" />
                 <button class="picker-btn" type="button" data-open-centers>지역센터 선택하기</button>
               </div>
-              <p class="hint" id="visitCenterHint">지점 위치는 동 단위까지만 표시됩니다. 전국 75개 방문지점을 즉시 불러옵니다.</p>
+              <p class="hint" id="visitCenterHint">지점 위치는 시·구 단위까지만 표시됩니다. 전국 75개 방문지점을 바로 불러옵니다.</p>
               <p class="err"></p>
             </div>
           </div>
@@ -416,6 +440,16 @@
     <div class="sfaq-list"><details class="sfaq-item"><summary>유심이 없어도 방문 개통을 예약할 수 있나요?</summary><div class="faq-a">방문지점에는 개통용 유심이 준비되어 있어 별도로 구매하지 않아도 됩니다. 다만 eSIM·특정 요금제는 사전 확인이 필요할 수 있으니 예약 시 요청사항에 남겨 주세요.</div></details><details class="sfaq-item"><summary>예약 요청만으로 확정되나요?</summary><div class="faq-a">아니요. 예약 요청은 접수일 뿐이며, 담당자가 지점 가능 시간을 확인해 연락드린 뒤 최종 확정됩니다. 담당자의 예약 확정 안내를 받은 뒤 방문해 주세요.</div></details><details class="sfaq-item"><summary>예약은 어떻게 접수하나요?</summary><div class="faq-a">이 페이지에서 예약 요청서를 작성하면 예약증이 만들어집니다. 예약증의 [문자로 예약 접수 보내기]를 눌러 010-7703-4456으로 보내거나, [예약 내용 복사] 후 카카오톡 채널에 붙여넣어 주세요. 상담은 매일 09:00~23:59(주말·공휴일 포함)입니다.</div></details><details class="sfaq-item"><summary>방문할 때 어떤 서류를 가져가야 하나요?</summary><div class="faq-a">성인은 실물 신분증(사본 불가)과 본인 명의 휴대폰이 필요합니다. 외국인은 외국인등록증 또는 여권, 미성년자는 법정대리인 동의, 법인은 사업자등록증·법인 인감증명서 등 서류가 필요합니다. 위 고객유형 탭에서 확인하세요.</div></details></div>
     <div class="related-links"><a href="/centers">전국 방문지점 75곳 보기 →</a><a href="/faq">자주 묻는 질문 전체 →</a><a href="/usim">유심 구매 안내 →</a></div>
     <p class="updated-line"><b>정보 업데이트: 2027-01-01</b> · 방문 예약 시간과 운영 조건은 지점 사정에 따라 달라질 수 있습니다.</p>
+    <div class="faq-help visit-closing">
+      <p class="eyebrow eyebrow--light">ALWAYS ON YOUR SIDE</p>
+      <h2>예약, 어렵지 않아요. 편한 쪽으로 보내 주세요.</h2>
+      <p>문자·카카오톡으로 이름·지역·방문 희망 시간을 보내 주시면, 담당자가 가능한 시간을 확인해 연락드립니다.</p>
+      <div class="help-actions">
+        <a class="btn btn-kakao" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">카카오톡 상담</a>
+        <a class="btn final-solid" href="/visit#reservation">예약 요청서 쓰기</a>
+        <a class="btn final-line" href="/centers">전국 방문지점 75곳</a>
+      </div>
+    </div>
   </div>
 </section>
 </main>
