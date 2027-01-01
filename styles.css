@@ -4432,18 +4432,6 @@ section[id], span[id] { scroll-margin-top: var(--scroll-offset); }
   transition: transform .18s ease, background .18s ease;
 }
 .bn-cta:hover { background: var(--emerald); transform: translateY(-1px); }
-/* 창업·제휴 페이지 — 고객 추천과 딜러 수수료 구분 안내 */
-.bn-partner-wrap { padding-top: 0; }
-.bn-partner-note {
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px;
-  margin: 0 0 clamp(14px, 2vw, 24px); padding: 16px 20px;
-  background: var(--cream); border: 1.5px solid var(--line-strong); border-left: 6px solid var(--emerald);
-  border-radius: var(--radius-sm); font-size: 13.5px; color: var(--body); line-height: 1.7;
-}
-.bn-pn-tag { flex: none; padding: 3px 9px; border-radius: 999px; background: var(--forest); color: #fff; font-size: 11.5px; font-weight: 800; }
-.bn-partner-note p { flex: 1 1 320px; margin: 0; min-width: 0; }
-.bn-partner-note strong { color: var(--forest-deep); }
-.bn-partner-note a { color: var(--emerald); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 980px) {
   .bn-grid { grid-template-columns: minmax(0, 1fr); }
 }
