@@ -34,7 +34,7 @@
   var CAT_RANK = { basic: 0, mid: 1, large: 2 };
 
   function priceOf(p) { return parseInt(String(p.price).replace(/[^0-9]/g, ''), 10) || 0; }
-  /* 상세 페이지가 아직 없는 요금제(대용량 선불 5종 등)는 p.url(=/plans)로 보내 404를 막는다 */
+  /* 상세 페이지가 없는 요금제는 p.url 로 보내고, 없으면 slug 경로(/plans/{slug}/)로 보낸다 */
   function planUrl(p) { return p.url || ('/plans/' + p.slug + '/'); }
   function isFeatured(p) { return p.badge === '인기' || p.badge === '가장 많이 문의'; }
   function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }

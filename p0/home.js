@@ -116,7 +116,7 @@
     var PAY_LABEL = { pre: '선불', post: '후불' };
     var CAT_RANK = { basic: 0, mid: 1, large: 2 };
     var priceOf = function (p) { return parseInt(String(p.price).replace(/[^0-9]/g, ''), 10) || 0; };
-    /* 상세 페이지가 아직 없는 요금제(대용량 선불 5종 등)는 p.url(=/plans)로 보내 404를 막는다 */
+    /* 상세 페이지가 없는 요금제는 p.url 로 보내고, 없으면 slug 경로(/plans/{slug}/)로 보낸다 */
     var planUrl = function (p) { return p.url || ('/plans/' + p.slug + '/'); };
     var isFeatured = function (p) { return p.badge === '인기' || p.badge === '가장 많이 문의'; };
     var hasBonus = function (p) { return (p.net === 'kt' && p.type === 'post' && /\+10GB/.test(p.specs[0][1])); };

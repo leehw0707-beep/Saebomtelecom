@@ -115,15 +115,17 @@
 /* ---------- ③ 75-CENTER TICKER ---------- */
 .center-ticker { background: #F5F6F5; border-top: 1px solid #E1E6E3; border-bottom: 1px solid #E1E6E3; }
 .ticker-inner { display: flex; align-items: center; gap: 12px; height: 76px; }
-.ticker-label { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; padding-right: 14px; border-right: 1px solid var(--line); }
+/* 고정 라벨은 배경을 깔고 z-index로 올려, 흐르는 알약이 라벨 밑을 지나며 걸려 보이지 않게 한다 */
+.ticker-label { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; padding: 4px 16px 4px 0; background: #F5F6F5; border-right: 1px solid var(--line); }
 .ticker-label .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(11, 59, 46, .14); animation: pulse-dot 2.2s infinite; }
 @keyframes pulse-dot { 0%,100% { box-shadow: 0 0 0 3px rgba(11,59,46,.16); } 50% { box-shadow: 0 0 0 7px rgba(11,59,46,.05); } }
 .ticker-label strong { display: block; font-size: 13.5px; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; line-height: 1.25; }
 .ticker-label small { display: block; font-size: 10.5px; color: var(--muted); line-height: 1.3; }
-.ticker-viewport { flex: 1 1 auto; overflow: hidden; mask-image: linear-gradient(90deg, #000 0, #000 96%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 0, #000 96%, transparent); }
+/* 왼쪽 40px 여백 + 좌우 페이드: 첫 알약이 고정 라벨에 붙지 않고, 흐르는 지점명이 가장자리에서 잘리지 않고 사라진다 */
+.ticker-viewport { position: relative; flex: 1 1 auto; min-width: 0; overflow: hidden; padding-left: 40px; mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 64px), transparent 100%); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 64px), transparent 100%); }
 .ticker-track { display: flex; width: max-content; animation: ticker 90s linear 1.6s infinite; will-change: transform; }
 .ticker-viewport:hover .ticker-track { animation-play-state: paused; }
-.ticker-group { display: flex; align-items: center; gap: 8px; padding-right: 8px; padding-left: 2px; }
+.ticker-group { display: flex; align-items: center; gap: 8px; padding-right: 8px; padding-left: 0; }
 .tick {
   display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 99px;
   background: #fff; border: 1px solid #DCE3DF; white-space: nowrap;
@@ -141,14 +143,14 @@
 .ticker-more:hover { background: var(--blue-dark); }
 @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (max-width: 760px) {
-  .ticker-inner { height: 64px; gap: 8px; }
-  .ticker-label { padding-right: 8px; }
+  .ticker-inner { height: 64px; gap: 10px; }
+  .ticker-label { padding-right: 10px; }
   .ticker-label small { display: none; }
   .ticker-label strong { font-size: 12px; }
   .ticker-more { display: none; }
   .tick { padding: 6px 9px; }
   /* 모바일: 자동 흐름 대신 정지 + 옆으로 밀어보기 (첫 '전 지역' 칩이 잘리지 않게) */
-  .ticker-viewport { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .ticker-viewport { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-left: 0; mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent 100%); -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent 100%); }
   .ticker-viewport::-webkit-scrollbar { display: none; }
   .ticker-track { animation: none; }
 }

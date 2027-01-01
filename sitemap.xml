@@ -199,6 +199,36 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://saebomtelecom.pages.dev/plans/prepaid-459-20gb-k/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/prepaid-770-daily2gb-k/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/prepaid-video-100gb-k/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/prepaid-770-daily2gb-l/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saebomtelecom.pages.dev/plans/prepaid-daily-5gb-l/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://saebomtelecom.pages.dev/guide/errors/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
