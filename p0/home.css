@@ -14,10 +14,6 @@
   background: linear-gradient(180deg, #F5F6F5 0%, #F2F4F3 55%, #EFF2F1 100%);
   border-bottom: 1px solid var(--line);
 }
-.home-hero::before {
-  content: ""; position: absolute; right: -140px; top: -180px; width: 520px; height: 520px; border-radius: 50%;
-  border: 1px solid rgba(11, 59, 46, .08); pointer-events: none;
-}
 .home-hero__grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 18px; align-items: center; }
 .home-hero__copy { max-width: 620px; }
 
