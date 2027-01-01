@@ -466,6 +466,8 @@ section[id], span[id] { scroll-margin-top: var(--scroll-offset); }
   text-wrap: balance;
 }
 .section-sub strong { color: var(--forest); font-weight: 700; }
+@media (max-width: 760px) { .section-sub .br-d { display: none; } }
+.section-sub .nw { white-space: nowrap; }
 
 /* =========================================================
    30-SECOND CHECK
