@@ -111,6 +111,16 @@ em { font-style: normal; }
 .btn-sm { min-height: 38px; padding: 0 14px; font-size: 13px; border-radius: 9px; }
 .btn-lg { min-height: 54px; padding: 0 26px; font-size: 16px; border-radius: 12px; }
 .btn-block { width: 100%; }
+.final-solid { background: #fff; color: var(--navy); }
+.final-solid:hover { background: #EAF7F0; }
+.final-line { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .42); }
+.final-line:hover { background: rgba(255, 255, 255, .12); border-color: #fff; }
+
+/* shared section rhythm (used on home & sub pages) */
+.home-section { padding: 44px 0; }
+.home-section--tight { padding: 32px 0; }
+.home-section--tint { background: var(--surface); }
+.home-section--tint2 { background: var(--surface-2); }
 
 .text-link { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 800; color: var(--blue-dark); }
 .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
