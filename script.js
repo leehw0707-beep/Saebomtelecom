@@ -1,6 +1,9 @@
 /* =========================================================
    새봄통신 — interactions
    ========================================================= */
+/* 2027-01-01 유입 꼬리표 — /inflow-tag.js (window.InflowTag) 가 문자·예약 본문 첫 줄에
+   [새봄통신 · 언어 · 페이지] 를 붙인다. 스크립트가 없으면 원문 그대로 통과. */
+function inflowTag(text) { return window.InflowTag ? window.InflowTag.apply(text) : text; }
 (function () {
   'use strict';
 
@@ -219,7 +222,7 @@
 
   /* ---------- 10초 개통 자가진단기 ---------- */
   var SMS_DEFAULT = 'sms:01077034456?body=' + encodeURIComponent(
-    '[새봄통신 개통예약]\n이름:\n지역:\n방식(셀프/방문):\n통신망(KT/LG):'
+    inflowTag('[새봄통신 개통예약]\n이름:\n지역:\n방식(셀프/방문):\n통신망(KT/LG):')
   );
 
   var KAKAO_BTN = { label: '💬 카톡 상담', href: KAKAO, blank: true, style: 'outline' };
@@ -544,7 +547,7 @@
     });
     lines.push('');
     lines.push('지금 조건으로 개통 가능한지 확인 부탁드립니다.');
-    return lines.join('\n');
+    return inflowTag(lines.join('\n'));
   }
 
   function update() {
@@ -905,10 +908,10 @@
     });
 
     if (smsEl) {
-      var body = '[새봄통신 개통예약]\n' +
+      var body = inflowTag('[새봄통신 개통예약]\n' +
         '지역:' + region + '\n' +
         '방식(셀프/방문):\n' +
-        '통신망(KT/LG):';
+        '통신망(KT/LG):');
       smsEl.setAttribute('href', 'sms:' + useTel + '?body=' + encodeURIComponent(body));
       smsEl.textContent = tel.length >= 10 ? '📱 문자로 개통예약' : '📱 문자로 개통예약 (번호 입력 전)';
     }
@@ -1293,7 +1296,7 @@
     num = String(num || '').replace(/[^0-9+]/g, '');
     if (!num) num = DEFAULT_TEL;
     if (!body) body = DEFAULT_BODY;
-    return { tel: num, body: body };
+    return { tel: num, body: inflowTag(body) };
   }
 
   function formatTel(tel) {

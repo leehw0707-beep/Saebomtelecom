@@ -11,6 +11,10 @@
 (function () {
   'use strict';
 
+  /* 2027-01-01 유입 꼬리표 — /inflow-tag.js (window.InflowTag) 가 문자·복사 본문 첫 줄에
+     [브랜드 · 언어 · 페이지] 를 붙인다. 스크립트가 없으면 원문 그대로 통과. */
+  function inflowTag(text) { return window.InflowTag ? window.InflowTag.apply(text) : text; }
+
   var USIM_WON = 8800;
 
   function comma(n) {
@@ -299,7 +303,7 @@
       if (noteEl) noteEl.textContent = state.usim === 'none' ? cfg.usimNone : cfg.usimHave;
       if (warnEl) warnEl.textContent = c.warn;
 
-      var text = cfg.summary(state, c);
+      var text = inflowTag(cfg.summary(state, c));
       if (smsBtn) smsBtn.setAttribute('href', smsHref(text));
     }
 
@@ -317,7 +321,7 @@
       kakaoBtn.addEventListener('click', function () {
         var c = current();
         if (!c.ready) return;
-        var text = cfg.summary(state, c);
+        var text = inflowTag(cfg.summary(state, c));
         copyText(text, function (ok) {
           if (status) status.textContent = ok ? cfg.copied : cfg.copyFail;
         });
@@ -329,7 +333,7 @@
         var c = current();
         if (!c.ready) return;
         /* 클릭 시점의 결과로 href 를 다시 맞춤 (다른 스크립트가 sms: 링크를 바꿨더라도 결과 본문 유지) */
-        smsBtn.setAttribute('href', smsHref(cfg.summary(state, c)));
+        smsBtn.setAttribute('href', smsHref(inflowTag(cfg.summary(state, c))));
       });
     }
 

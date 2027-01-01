@@ -7,6 +7,9 @@
 
   var CFG = window.VR_CONFIG;
   if (!CFG) return;
+  /* 2027-01-01 유입 꼬리표 — /inflow-tag.js (window.InflowTag) 가 문자·미리보기·복사 본문 첫 줄에
+     [브랜드 · 언어 · 페이지] 를 붙인다. 스크립트가 없으면 원문 그대로 통과. */
+  function inflowTag(text) { return window.InflowTag ? window.InflowTag.apply(text) : text; }
   var CENTERS = window.VISIT_CENTERS || [];
   var FONT = '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans", sans-serif';
   var W = 1080;
@@ -573,7 +576,7 @@
     if (d.memo) out.push(L.memo + ": " + d.memo);
     if (CFG.simNoteSms) out.push(CFG.simNoteSms);
     if (CFG.smsFooter) out.push(CFG.smsFooter);
-    return out.join("\n");
+    return inflowTag(out.join("\n"));
   }
 
   function fileSafe(s) {
