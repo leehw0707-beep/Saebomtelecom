@@ -4,10 +4,10 @@
    3) 안면인증 도우미    4) 온라인 개통 판매점 신뢰 엠블럼
    ============================================================ */
 :root{
-  --kit-1:#07301D; --kit-2:#0B462B; --kit-acc:#A7E7C8;
-  --kit-soft:#E7F7EE; --kit-cream:#F4FAF7;
-  --kit-ink:#0F172A; --kit-body:#35443D; --kit-line:rgba(11,70,43,.14);
-  --kit-btn1:#1B7F5C; --kit-btn2:#0B462B;
+  --kit-1:#06241C; --kit-2:#0B3B2E; --kit-acc:#9AD0BC;
+  --kit-soft:#EFF3F1; --kit-cream:#F5F6F5;
+  --kit-ink:#111614; --kit-body:#3C4642; --kit-line:rgba(11,59,46,.14);
+  --kit-btn1:#165947; --kit-btn2:#0B3B2E;
 }
 
 /* ---------- 1. 상단 슬림 공지 바 ---------- */
@@ -47,7 +47,7 @@ body[data-ann-shift="1"] .site-header{top:var(--ann-h,44px)}
 /* ---------- 4. 신뢰 엠블럼 (온라인 개통 판매점 · 앤텔레콤 파트너) ---------- */
 .kit-emblem{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:8px 14px 8px 10px;
   border-radius:16px;background:#fff;border:1.5px solid var(--kit-line);
-  box-shadow:0 8px 20px -14px rgba(15,23,42,.4);color:var(--kit-1);text-align:left;line-height:1.25}
+  box-shadow:0 8px 20px -14px rgba(17,22,20,.4);color:var(--kit-1);text-align:left;line-height:1.25}
 .kit-emblem svg{flex:none;display:block}
 .kit-emblem .ke-text{display:flex;flex-direction:column;min-width:0}
 .kit-emblem .ke-text b{font-size:14.5px;font-weight:800;letter-spacing:-.01em;color:var(--kit-1)}
@@ -76,7 +76,7 @@ body[data-ann-shift="1"] .site-header{top:var(--ann-h,44px)}
              linear-gradient(160deg,#FFFFFF 0%,var(--kit-cream) 100%);
   border-bottom:1px solid var(--kit-line)}
 .vs-inner{max-width:980px;margin:0 auto;text-align:center}
-.vs-inner .kit-emblem{display:flex;width:fit-content;margin:0 auto 14px;box-shadow:0 10px 24px -18px rgba(15,23,42,.45)}
+.vs-inner .kit-emblem{display:flex;width:fit-content;margin:0 auto 14px;box-shadow:0 10px 24px -18px rgba(17,22,20,.45)}
 .vs-kicker{display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;font-size:13px;font-weight:800;
   letter-spacing:.1em;color:var(--kit-2);text-transform:uppercase}
 .vs-title{margin:0 0 14px;font-size:clamp(42px,8.2vw,86px);line-height:1.06;letter-spacing:-.045em;font-weight:900;
@@ -96,7 +96,7 @@ body[data-ann-shift="1"] .site-header{top:var(--ann-h,44px)}
 .vs-btn .vs-arr{font-size:1.05em;line-height:1}
 .vs-cta-note{margin:12px 0 0;font-size:13.5px;font-weight:600;color:var(--kit-body);opacity:.8}
 .vs-hours{margin:26px auto 0;max-width:780px;padding:4px 22px 8px;border-radius:22px;background:#fff;
-  border:2px solid var(--kit-line);box-shadow:0 16px 34px -26px rgba(15,23,42,.45);text-align:left}
+  border:2px solid var(--kit-line);box-shadow:0 16px 34px -26px rgba(17,22,20,.45);text-align:left}
 .vs-hours-title{display:flex;align-items:center;gap:8px;margin:12px 0 2px;font-size:14.5px;font-weight:800;
   letter-spacing:.05em;color:var(--kit-2)}
 .vs-hours ul{list-style:none;margin:0;padding:0}
@@ -123,7 +123,7 @@ body[data-ann-shift="1"] .site-header{top:var(--ann-h,44px)}
 .vs-qna-sub .vs-en{display:block;margin-top:5px;font-size:.92em;opacity:.9}
 .vs-q-list{max-width:920px;margin:0 auto;display:grid;gap:10px}
 .vs-q{background:#fff;border:1.5px solid var(--kit-line);border-radius:16px;overflow:hidden;transition:border-color .15s ease,box-shadow .15s ease}
-.vs-q[open]{border-color:var(--kit-2);box-shadow:0 12px 26px -22px rgba(15,23,42,.45)}
+.vs-q[open]{border-color:var(--kit-2);box-shadow:0 12px 26px -22px rgba(17,22,20,.45)}
 .vs-q summary{position:relative;display:flex;align-items:center;gap:11px;padding:17px 50px 17px 18px;
   font-size:clamp(16.5px,2.2vw,19px);font-weight:800;line-height:1.45;color:var(--kit-ink);cursor:pointer;
   list-style:none;word-break:keep-all}
@@ -141,13 +141,13 @@ body[data-ann-shift="1"] .site-header{top:var(--ann-h,44px)}
 
 /* 기존 vr-hero 제목(h1→h2) 호환 */
 .vr-hero h2.vr-hero-h2{margin:8px 0 12px;font-size:clamp(25px,3.8vw,38px);line-height:1.28;letter-spacing:-.03em;
-  font-weight:800;color:var(--vr-ink,#0F172A);word-break:keep-all}
+  font-weight:800;color:var(--vr-ink,#111614);word-break:keep-all}
 
 /* ---------- 3. 안면인증 도우미 버튼 + 모달 ---------- */
 .fa-helper{position:fixed;left:16px;bottom:24px;z-index:94;display:inline-flex;align-items:center;gap:7px;
   padding:11px 15px 11px 12px;border-radius:999px;border:1.5px solid var(--kit-line);background:#fff;
   color:var(--kit-1);font-family:inherit;font-size:13.5px;font-weight:800;line-height:1.2;letter-spacing:-.01em;
-  cursor:pointer;text-align:left;box-shadow:0 12px 26px -10px rgba(15,23,42,.42),0 2px 6px rgba(15,23,42,.14);
+  cursor:pointer;text-align:left;box-shadow:0 12px 26px -10px rgba(17,22,20,.42),0 2px 6px rgba(17,22,20,.14);
   transition:transform .15s ease,box-shadow .15s ease}
 .fa-helper:hover{transform:translateY(-2px)}
 .fa-helper:focus-visible{outline:3px solid var(--kit-acc);outline-offset:2px}
@@ -156,10 +156,10 @@ body[data-ann-shift="1"] .site-header{top:var(--ann-h,44px)}
 body.fa-open{overflow:hidden}
 .fa-modal[hidden]{display:none!important}
 .fa-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center}
-.fa-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.62)}
+.fa-backdrop{position:absolute;inset:0;background:rgba(17,22,20,.62)}
 .fa-panel{position:relative;width:100%;max-width:640px;max-height:90vh;overflow-y:auto;background:#fff;
   border-radius:24px 24px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom,0px));
-  box-shadow:0 30px 70px -30px rgba(15,23,42,.6)}
+  box-shadow:0 30px 70px -30px rgba(17,22,20,.6)}
 .fa-x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--kit-line);
   background:#fff;color:var(--kit-ink);font-size:17px;line-height:1;cursor:pointer;padding:0;
   display:flex;align-items:center;justify-content:center;font-family:inherit}
@@ -175,7 +175,7 @@ body.fa-open{overflow:hidden}
   background:var(--kit-1);color:#fff;font-size:12.5px;font-weight:900;display:flex;align-items:center;justify-content:center}
 .fa-steps li b{display:block;margin-bottom:2px;font-size:15.5px;font-weight:800;color:var(--kit-ink)}
 .fa-steps li .fa-en{display:block;margin-top:3px;font-size:14px;opacity:.95}
-.fa-steps li.fa-key{border-color:var(--kit-2);background:#fff;box-shadow:0 10px 24px -20px rgba(15,23,42,.5)}
+.fa-steps li.fa-key{border-color:var(--kit-2);background:#fff;box-shadow:0 10px 24px -20px rgba(17,22,20,.5)}
 .fa-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fa-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:14px 12px;border-radius:14px;
   font-family:inherit;font-size:15px;font-weight:800;line-height:1.3;text-decoration:none;border:0;cursor:pointer;text-align:center}
@@ -194,7 +194,7 @@ body.fa-open{overflow:hidden}
    ============================================================ */
 .ann-bar.is-ny{overflow:hidden;padding:8px 50px 8px 14px;
   background:linear-gradient(100deg,#3A0C18 0%,#5E1526 46%,#4A1220 100%);
-  box-shadow:inset 0 2px 0 rgba(255,226,122,.34),inset 0 -2px 0 rgba(3,25,15,.5)}
+  box-shadow:inset 0 2px 0 rgba(255,226,122,.34),inset 0 -2px 0 rgba(6,36,28,.5)}
 .ann-bar.is-ny::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(420px 80px at 18% 0%,rgba(255,214,102,.26),transparent 70%),
              radial-gradient(420px 90px at 82% 100%,rgba(244,198,87,.20),transparent 70%)}

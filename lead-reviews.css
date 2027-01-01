@@ -5,9 +5,9 @@
    Scoped: .lr-*  (기존 스타일과 충돌 없음)
    ============================================================ */
 :root{
-  --lr-1:#0B462B; --lr-2:#1B7F5C; --lr-solid:#0B462B;
-  --lr-ink:#0F172A; --lr-body:#35443D; --lr-muted:#6C7C74;
-  --lr-soft:#F4FAF7; --lr-tint:#E7F7EE; --lr-line:rgba(11,70,43,.14);
+  --lr-1:#0B3B2E; --lr-2:#165947; --lr-solid:#0B3B2E;
+  --lr-ink:#111614; --lr-body:#3C4642; --lr-muted:#5F6B66;
+  --lr-soft:#F5F6F5; --lr-tint:#EFF3F1; --lr-line:rgba(11,59,46,.14);
   --lr-acc:#FFE7A8; --lr-acc-ink:#6B4A00;
   --lr-kakao:#FEE500; --lr-kakao-ink:#3B1E00;
 }
@@ -57,7 +57,7 @@
 /* ---- 10초 체크: 결과 카드 ---- */
 .lr-result .lr-kr{color:rgba(255,255,255,.82)}
 .lr-result{padding:clamp(16px,2.2vw,24px);border-radius:22px;background:var(--lr-solid);color:#fff;
-  box-shadow:0 24px 50px -34px rgba(15,23,42,.55);min-width:0}
+  box-shadow:0 24px 50px -34px rgba(17,22,20,.55);min-width:0}
 .lr-ph{font-size:14.5px;font-weight:600;line-height:1.65;color:rgba(255,255,255,.88)}
 .lr-ph b{color:#fff;font-weight:800}
 .lr-res-body[hidden]{display:none}
@@ -93,7 +93,7 @@
 /* ---- 실제 후기 슬롯 ---- */
 .lr-reviews{max-width:1020px}
 .lr-empty{padding:clamp(18px,2.6vw,28px);border-radius:22px;background:var(--lr-soft);border:1.5px solid var(--lr-line);
-  box-shadow:0 20px 44px -36px rgba(15,23,42,.42)}
+  box-shadow:0 20px 44px -36px rgba(17,22,20,.42)}
 .lr-empty[hidden]{display:none}
 .lr-empty-badge{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;background:var(--lr-tint);
   border:1px solid var(--lr-line);color:var(--lr-1);font-size:12px;font-weight:800;line-height:1.45}
@@ -108,7 +108,7 @@
 /* reviews.json 에 실제 후기가 들어오면 렌더링되는 카드 */
 .lr-review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .lr-review-card{padding:18px;border-radius:20px;background:#fff;border:1.5px solid var(--lr-line);
-  box-shadow:0 16px 36px -32px rgba(15,23,42,.45);min-width:0}
+  box-shadow:0 16px 36px -32px rgba(17,22,20,.45);min-width:0}
 .lr-review-top{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
 .lr-review-name{font-size:15px;font-weight:800;color:var(--lr-ink)}
 .lr-review-date{font-size:12px;font-weight:700;color:var(--lr-muted)}
@@ -136,7 +136,7 @@
 .lr-examples-head p{margin-top:6px;font-size:13.5px;line-height:1.62;color:var(--lr-muted)}
 .lr-ex-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .lr-ex-card{display:flex;flex-direction:column;padding:18px;border-radius:20px;background:#fff;border:1.5px solid var(--lr-line);
-  box-shadow:0 16px 36px -32px rgba(15,23,42,.4);min-width:0}
+  box-shadow:0 16px 36px -32px rgba(17,22,20,.4);min-width:0}
 .lr-ex-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .lr-ex-no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;
   background:var(--lr-solid);color:#fff;font-size:12px;font-weight:900;line-height:1}

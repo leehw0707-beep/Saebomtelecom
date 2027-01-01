@@ -3,27 +3,27 @@
    브랜드 팔레트는 .vr-page 범위 변수로만 적용합니다.
    ========================================================= */
 .vr-page {
-  --vr-p1: #0B462B;
-  --vr-p2: #07301D;
-  --vr-accent: #1B7F5C;
-  --vr-soft: #DCF3E7;
-  --vr-cream: #F4FAF7;
-  --vr-ink: #0F172A;
-  --vr-bodytext: #35443D;
-  --vr-muted: #6C7C74;
-  --vr-line: rgba(11,70,43,.12);
-  --vr-line-strong: rgba(11,70,43,.24);
+  --vr-p1: #0B3B2E;
+  --vr-p2: #06241C;
+  --vr-accent: #165947;
+  --vr-soft: #E8EFEC;
+  --vr-cream: #F5F6F5;
+  --vr-ink: #111614;
+  --vr-bodytext: #3C4642;
+  --vr-muted: #5F6B66;
+  --vr-line: rgba(11,59,46,.12);
+  --vr-line-strong: rgba(11,59,46,.24);
   --vr-notice-bg: #FFF7E6;
   --vr-notice-line: #F0C36A;
   --vr-notice-ink: #6B4100;
   --vr-pill-bg: #FDEBC8;
   --vr-pill-ink: #6B4100;
-  --vr-info-bg: #F4FAF7;
-  --vr-sim-bg: #E7F7EE;
-  --vr-sim-line: #8FD3B0;
-  --vr-sim-ink: #0B462B;
-  --vr-hero1: #F4FAF7;
-  --vr-hero2: #E7F5EE;
+  --vr-info-bg: #F5F6F5;
+  --vr-sim-bg: #EFF3F1;
+  --vr-sim-line: #9AD0BC;
+  --vr-sim-ink: #0B3B2E;
+  --vr-hero1: #F5F6F5;
+  --vr-hero2: #EFF3F1;
   --vr-card: #FFFFFF;
 }
 
@@ -101,7 +101,7 @@
   border: 1px solid var(--vr-line);
   border-radius: 24px;
   padding: clamp(18px, 2.4vw, 30px);
-  box-shadow: 0 16px 40px -32px rgba(15, 23, 42, 0.35);
+  box-shadow: 0 16px 40px -32px rgba(17,22,20, 0.35);
 }
 .vr-panel-title {
   display: flex;
@@ -244,7 +244,7 @@
   border-radius: 16px;
   overflow: hidden;
   background: var(--vr-cream);
-  box-shadow: 0 22px 48px -34px rgba(15, 23, 42, 0.5);
+  box-shadow: 0 22px 48px -34px rgba(17,22,20, 0.5);
 }
 .vr-shot img { display: block; width: 100%; height: auto; }
 .vr-saved-note { margin: 0; font-size: 12.5px; color: var(--vr-muted); text-align: center; }
@@ -395,7 +395,7 @@
 .vr-cta-actions .btn { white-space: nowrap; }
 
 /* ---------- 방문센터 페이지 안내 밴드 (centers.html에 인라인으로도 사용) ---------- */
-.vr-promo { padding: 28px 0; background: var(--vr-cream, #F4FAF7); }
+.vr-promo { padding: 28px 0; background: var(--vr-cream, #F5F6F5); }
 .vr-promo-box {
   display: flex;
   flex-wrap: wrap;
@@ -405,12 +405,12 @@
   padding: clamp(20px, 3vw, 32px);
   border-radius: 24px;
   background: var(--vr-card, #fff);
-  border: 1.5px solid var(--vr-line, rgba(11, 70, 43, .14));
-  box-shadow: 0 20px 44px -36px rgba(15, 23, 42, .45);
+  border: 1.5px solid var(--vr-line, rgba(11,59,46, .14));
+  box-shadow: 0 20px 44px -36px rgba(17,22,20, .45);
 }
 .vr-promo-copy { flex: 1 1 420px; min-width: 0; }
-.vr-promo-copy h2 { margin: 6px 0 8px; font-size: clamp(20px, 2.8vw, 27px); font-weight: 800; letter-spacing: -0.02em; color: var(--vr-ink, #0F172A); word-break: keep-all; }
-.vr-promo-copy p { margin: 0; font-size: 14.5px; line-height: 1.7; color: var(--vr-bodytext, #35443D); word-break: keep-all; }
+.vr-promo-copy h2 { margin: 6px 0 8px; font-size: clamp(20px, 2.8vw, 27px); font-weight: 800; letter-spacing: -0.02em; color: var(--vr-ink, #111614); word-break: keep-all; }
+.vr-promo-copy p { margin: 0; font-size: 14.5px; line-height: 1.7; color: var(--vr-bodytext, #3C4642); word-break: keep-all; }
 .vr-promo-copy .vr-sim-strip { margin-top: 12px; }
 .vr-promo-actions { display: flex; flex-wrap: wrap; gap: 9px; }
 .vr-promo-actions .btn { white-space: normal; }
