@@ -216,6 +216,12 @@
     if (init) select(init.getAttribute('data-tab'));
   });
 
+  /* ---------- dismissible notice (공지 닫기) ---------- */
+  $$('[data-plan-notice]').forEach(function (notice) {
+    var closeBtn = $('[data-dismiss-notice]', notice);
+    if (closeBtn) closeBtn.addEventListener('click', function () { notice.hidden = true; });
+  });
+
   /* ---------- back-to-top ---------- */
   var topBtn = $('#backToTop');
   if (topBtn) {

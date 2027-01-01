@@ -1,43 +1,42 @@
 /* =========================================================
-   새봄통신 P0 — Design Tokens (2027-01-01)
-   1:1 structural scale from the 2027-01-01 deep re-audit,
-   re-mapped to 새봄통신's own palette:
-     Deep Forest / Emerald / Fresh Mint / Warm Amber
-   Functional colours (KT blue / LG U+ pink / warning yellow)
-   stay reserved for network distinction only.
+   새봄통신 P0 — Design Tokens (2027-01-01 · Luxury British Racing Green)
+   Pure white + cool stone gray canvas, British Racing Green accent,
+   deep charcoal ink. Functional colours (KT blue / LG U+ pink /
+   caution yellow) stay reserved for network distinction only.
    ========================================================= */
 
 :root {
-  /* ---- brand: Deep Forest / Emerald / Mint ---- */
-  --navy: #064E3B;            /* primary dark (hero ink, active tab, pill) */
-  --navy-2: #0B462B;          /* deep forest */
-  --navy-3: #0F5A42;          /* forest mid */
-  --navy-deepest: #042F24;    /* footer */
+  /* ---- brand: British Racing Green ---- */
+  --navy: #0B3B2E;            /* primary brand accent (heading ink, active tab, pill) */
+  --navy-2: #06241C;          /* hover / darkest */
+  --navy-3: #0E4636;          /* mid */
+  --navy-deepest: #06241C;    /* footer */
 
-  --blue: #1B7F5C;            /* primary action — Emerald */
-  --blue-dark: #0F6A4A;       /* hover */
-  --blue-darker: #0B5A3F;
-  --blue-light: #F2FAF6;      /* soft surface */
-  --blue-border: #B7E1CD;     /* soft border */
+  --blue: #0B3B2E;            /* primary action — British Racing Green */
+  --blue-dark: #06241C;       /* hover */
+  --blue-darker: #06241C;
+  --blue-light: #F1F4F3;      /* subtle surface */
+  --blue-border: #D4DCD8;     /* hairline border */
 
-  --mint: #25C6B1;            /* fresh accent (decorative / fills) */
-  --mint-soft: #E6F8F3;
-  --mint-strong: #34D399;
+  --accent: #165947;          /* soft accent / highlight word (AA on white 6.7) */
+  --mint: #165947;            /* restrained accent (decorative / fills) */
+  --mint-soft: #E8EFEC;
+  --mint-strong: #9AD0BC;     /* on dark surfaces only */
 
-  --amber: #F59E0B;           /* warm accent — decorative fill */
-  --amber-dark: #B45309;      /* amber text on light (AA 5.0) */
-  --amber-soft: #FEF3C7;
+  --amber: #C8A24E;           /* restrained champagne — decorative fill only */
+  --amber-dark: #7A5B1E;      /* amber text on light (AA 5.4) */
+  --amber-soft: #F7F1E3;
 
   /* ---- neutral ink & surfaces ---- */
-  --ink: #10201A;             /* headings */
-  --ink-2: #14213D;           /* deep ink (body emphasis) */
-  --text: #46564E;            /* body copy  (AA 7.8 on white) */
-  --muted: #5E6E66;           /* secondary  (AA 5.4 on white) */
-  --faint: #6B7A72;           /* captions on white only (AA 4.5) */
-  --line: #DCE8E2;
-  --line-strong: #C6D8D0;
-  --surface: #F7FAF8;
-  --surface-2: #F1F7F3;
+  --ink: #111614;             /* headings (deep charcoal) */
+  --ink-2: #111614;           /* deep ink (body emphasis) */
+  --text: #3C4642;            /* body copy  (AA 9.3 on white) */
+  --muted: #5F6B66;           /* secondary  (AA 5.5 on white) */
+  --faint: #6B7671;           /* captions on white only */
+  --line: #DBE1DE;
+  --line-strong: #C5CFCA;
+  --surface: #F5F6F5;         /* ultra-clean cool stone gray */
+  --surface-2: #EFF3F1;
   --white: #FFFFFF;
 
   /* ---- functional: network distinction ONLY ---- */
@@ -59,23 +58,23 @@
   --warn-text: #654912;
   --warn-strong: #8A5200;
 
-  --ok: #0E7C70;              /* accessible teal (AA 5.1 white) */
-  --ok-soft: #EAF7F4;
-  --ok-line: #A7DDD4;
-  --ok-text: #0B6157;
+  --ok: #165947;              /* accessible deep green (AA 6.7 white) */
+  --ok-soft: #E9F0ED;
+  --ok-line: #BBD3CA;
+  --ok-text: #0B3B2E;
 
   --danger: #C62828;
 
   /* ---- dark bands ---- */
-  --cta-dark: #0A3B2C;
-  --cta-darker: #062A1F;
-  --footer-bg: #042F24;
+  --cta-dark: #0B3B2E;
+  --cta-darker: #06241C;
+  --footer-bg: #06241C;
 
   /* ---- shadows / radii / layout ---- */
-  --shadow-s: 0 8px 20px rgba(16, 32, 26, .06);
-  --shadow-m: 0 5px 24px rgba(10, 35, 25, .11);
-  --shadow-l: 0 18px 52px rgba(8, 32, 22, .10);
-  --shadow-xl: 0 24px 70px rgba(8, 32, 22, .14);
+  --shadow-s: 0 8px 20px rgba(10, 18, 15, .05);
+  --shadow-m: 0 5px 24px rgba(10, 18, 15, .10);
+  --shadow-l: 0 18px 52px rgba(10, 18, 15, .09);
+  --shadow-xl: 0 24px 70px rgba(10, 18, 15, .13);
 
   --radius-xs: 8px;
   --radius-sm: 12px;
