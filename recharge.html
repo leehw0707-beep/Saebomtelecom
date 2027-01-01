@@ -163,6 +163,27 @@
   </div>
 </section>
 
+<!-- STEPBAR 2027-01-01 START -->
+<section class="stepbar-band" aria-label="개통 진행 체크">
+  <div class="container">
+    <ol class="stepbar" data-stepbar data-step-current="4">
+      <li class="stepbar-item"><button type="button" class="stepbar-btn" data-step-item="1" data-step-name="조건 확인"><span class="sb-num" aria-hidden="true">1</span><span class="sb-label"><small>STEP 1</small><strong>조건 확인</strong></span></button><span class="stepbar-arrow" aria-hidden="true">›</span></li>
+      <li class="stepbar-item"><button type="button" class="stepbar-btn" data-step-item="2" data-step-name="유심 준비"><span class="sb-num" aria-hidden="true">2</span><span class="sb-label"><small>STEP 2</small><strong>유심 준비</strong></span></button><span class="stepbar-arrow" aria-hidden="true">›</span></li>
+      <li class="stepbar-item"><button type="button" class="stepbar-btn" data-step-item="3" data-step-name="개통"><span class="sb-num" aria-hidden="true">3</span><span class="sb-label"><small>STEP 3</small><strong>개통</strong></span></button><span class="stepbar-arrow" aria-hidden="true">›</span></li>
+      <li class="stepbar-item"><button type="button" class="stepbar-btn" data-step-item="4" data-step-name="첫 충전"><span class="sb-num" aria-hidden="true">4</span><span class="sb-label"><small>STEP 4</small><strong>첫 충전</strong></span></button><span class="stepbar-arrow" aria-hidden="true">›</span></li>
+    </ol>
+    <div class="stepbar-foot">
+      <p class="stepbar-hint">지금 보고 있는 단계는 <b data-step-now aria-live="polite">④ 첫 충전</b> 단계예요. 이 단계에서 막혔다면 그대로 문자로 알려 주세요.</p>
+      <a class="stepbar-stuck" data-step-stuck href="sms:01077034456?body=%5B%EC%83%88%EB%B4%84%ED%86%B5%EC%8B%A0%20%C2%B7%20KO%20%C2%B7%20%2Frecharge%5D%0A%EC%97%AC%EA%B8%B0%EC%84%9C%20%EB%A7%89%ED%98%94%EC%96%B4%EC%9A%94%20%E2%80%94%20%E2%91%A3%20%EC%B2%AB%20%EC%B6%A9%EC%A0%84%20%EB%8B%A8%EA%B3%84%EC%97%90%EC%84%9C%20%EB%A7%89%ED%98%94%EC%96%B4%EC%9A%94.%0A%EC%9D%B4%EB%A6%84%3A%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%0A%ED%86%B5%EC%8B%A0%EB%A7%9D%28KT%2FLG%29%3A%0A%EC%95%88%20%EB%90%98%EB%8A%94%20%ED%99%94%EB%A9%B4%C2%B7%EB%AC%B8%EA%B5%AC%3A%0A">
+        <span class="ss-ico" aria-hidden="true">✎</span>
+        <span class="ss-txt"><small>10초 문자</small><strong>여기서 막혔어요</strong></span>
+        <span class="ss-step" data-step-stuck-label>④ 첫 충전</span>
+      </a>
+    </div>
+  </div>
+</section>
+<!-- STEPBAR 2027-01-01 END -->
+
 <section class="home-section home-section--tight">
   <div class="container">
     <div class="rc-top">
@@ -185,6 +206,15 @@
           <li><b>2</b><span><strong>충전 금액</strong>1·3·5·10·20·30만원 버튼 또는 직접 입력. 부가서비스를 쓴다면 그만큼 더.</span></li>
           <li><b>3</b><span><strong>통신망(KT·LG U+ 중 선택)</strong>가입한 망에 맞는 멤버십 앱을 고르세요. K망용·L망용이 따로 있습니다.</span></li>
         </ul>
+        <div class="rc-check-timeline" aria-label="충전 시기 빠른 안내">
+          <p class="rct-title">잔액이 0원이 되면 <span>이 순서로 진행돼요</span></p>
+          <ol class="rct-steps">
+            <li><span class="rct-day">0일</span><span class="rct-txt">발신·데이터 정지</span></li>
+            <li><span class="rct-day">+15일</span><span class="rct-txt">수신까지 종료</span></li>
+            <li><span class="rct-day">+45일</span><span class="rct-txt">직권해지·번호 회수</span></li>
+          </ol>
+          <p class="rct-auto"><b>자동충전(지능리필)</b>을 걸어 두면 잔액이 떨어질 때 자동으로 충전돼요. <a href="#ways">4가지 방법 보기 →</a></p>
+        </div>
       </aside>
     </div>
   </div>
@@ -208,6 +238,23 @@
         <span class="rw-num" aria-hidden="true">02</span>
         <h3>멤버십 앱</h3>
         <p>가입한 망에 맞는 <b>멤버십 앱</b>에서 잔액·유효기간을 확인하고 충전합니다. <b>K망용·L망용</b> 앱이 따로 있습니다.</p>
+        <div class="rc-store" aria-label="멤버십 앱 다운로드">
+          <div class="rc-store-row">
+            <p class="rsr-net"><span class="rcs-net rcs-net--k">K망</span> 앤텔레콤 멤버십 K망</p>
+            <div class="rc-store-btns">
+              <a class="store-btn store-btn--gp" href="https://play.google.com/store/apps/details?id=nrcom.ntelecom.nrcmembership" target="_blank" rel="noopener" aria-label="앤텔레콤 멤버십 K망 — Google Play에서 받기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19.2 12z"/></svg>Google Play</a>
+              <a class="store-btn store-btn--as" href="https://apps.apple.com/kr/app/id1295585489" target="_blank" rel="noopener" aria-label="앤텔레콤 멤버십 K망 — App Store에서 받기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-3.6-3.6M12 14l3.6-3.6M5 19h14"/></svg>App Store</a>
+            </div>
+          </div>
+          <div class="rc-store-row">
+            <p class="rsr-net"><span class="rcs-net rcs-net--l">L망</span> 앤텔레콤 멤버십 L망</p>
+            <div class="rc-store-btns">
+              <a class="store-btn store-btn--gp" href="https://play.google.com/store/apps/details?id=nrcom.ntelecomlg.nrcmembershiplg" target="_blank" rel="noopener" aria-label="앤텔레콤 멤버십 L망 — Google Play에서 받기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19.2 12z"/></svg>Google Play</a>
+              <a class="store-btn store-btn--as" href="https://apps.apple.com/kr/app/id1568423904" target="_blank" rel="noopener" aria-label="앤텔레콤 멤버십 L망 — App Store에서 받기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-3.6-3.6M12 14l3.6-3.6M5 19h14"/></svg>App Store</a>
+            </div>
+          </div>
+          <p class="rc-store-note">앱 이름·제공자(앤알커뮤니케이션)를 확인하세요. K·L망 앱을 바꿔 설치하면 인증이 안 돼요.</p>
+        </div>
         <p class="rw-tag">잔액·유효기간 확인에 편해요</p>
       </article>
       <article class="rc-way">
@@ -305,6 +352,7 @@
       <a href="/faq">충전·잔액 FAQ 전체 보기 →</a>
       <a href="/plans">요금제 보기 →</a>
       <a href="/guide/self-open">온라인 개통 안내 →</a>
+      <a href="/addons">부가서비스 보기 →</a>
     </div>
     <p class="updated-line"><b>정보 업데이트: 2027-01-01</b> · 충전 금액·유효기간·일시정지 요금은 통신사 정책에 따라 달라질 수 있습니다.</p>
   </div>
@@ -322,7 +370,7 @@
         <strong>상담 매일 09:00~23:59</strong>
         <span>주말·공휴일 포함 · 문자·카카오톡 24시간 접수 · 신규 개통 08:00~21:50</span>
       </div>
-      <nav class="footer-services" aria-label="주요 서비스"><a href="/plans">요금제</a><a href="/usim">유심 구매</a><a href="/esim">eSIM 안내</a><a href="/recharge">선불요금 충전</a><a href="/guide/self-open">온라인 개통</a><a href="/blog/post-10-mnp-checklist">번호이동 안내</a><a href="/visit">방문개통 예약</a><a href="/guide/extra-services">부가서비스</a><a href="/blog">블로그</a><a href="/card">전자명함</a></nav>
+      <nav class="footer-services" aria-label="주요 서비스"><a href="/plans">요금제</a><a href="/usim">유심 구매</a><a href="/esim">eSIM 안내</a><a href="/recharge">선불요금 충전</a><a href="/guide/self-open">온라인 개통</a><a href="/blog/post-10-mnp-checklist">번호이동 안내</a><a href="/visit">방문개통 예약</a><a href="/addons">부가서비스</a><a href="/blog">블로그</a><a href="/card">전자명함</a></nav>
     </div>
 
     <div class="footer-col">
@@ -366,6 +414,7 @@
       <a href="/refund">환불규정</a>
       <a href="https://www.msafer.or.kr" target="_blank" rel="noopener">명의도용방지서비스 ↗</a>
       <a href="https://spam.kisa.or.kr" target="_blank" rel="noopener">불법스팸대응센터 ↗</a>
+      <a href="https://hello-usim.pages.dev/" target="_blank" rel="noopener">Foreigner? HelloUSIM ↗</a>
     </div>
     <p class="footer-notice">새봄통신은 통신 서비스 이용을 돕는 안내 사이트입니다. 실제 요금제, 개통 조건 및 혜택은 신청 시점의 통신사 정책에 따라 달라질 수 있습니다. 새봄통신은 상담 단계에서 신분증 사본·인증번호를 먼저 요구하지 않습니다.</p>
     <div class="footer-bottom">
@@ -374,12 +423,14 @@
     </div>
   </div>
 </footer>
-<aside class="contact-dock is-expanded" aria-label="빠른 상담"><a class="dock-item dock-call" href="tel:01077034456"><span class="di-ico" aria-hidden="true">☎</span><span class="di-txt"><small>담당자 연결</small><strong>전화 상담</strong></span></a><a class="dock-item dock-kakao" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener"><span class="di-ico" aria-hidden="true">K</span><span class="di-txt"><small>빠른 문의</small><strong>카카오 상담</strong></span></a><a class="dock-item dock-sms" href="sms:01077034456?body=%EB%B0%A9%EB%AC%B8%C2%B7%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EA%B0%9C%ED%86%B5%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%EC%9D%B4%EB%A6%84%3A%0A%EC%A7%80%EC%97%AD%3A%0A%ED%86%B5%EC%8B%A0%EB%A7%9D%28KT%2FLG%29%3A%0A%EA%B6%81%EA%B8%88%ED%95%9C%20%EC%A0%90%3A"><span class="di-ico" aria-hidden="true">✎</span><span class="di-txt"><small>10초 예약</small><strong>문자 예약</strong></span></a></aside>
+<aside class="contact-dock is-expanded" aria-label="빠른 상담"><button class="dock-item dock-chat" type="button" data-ch-open aria-label="바로 상담 열기"><span class="di-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.4-9.4 7.6 0 2.7 1.7 5 4.2 6.4l-1 3.3c-.1.3.2.6.5.4l3.9-2.4c.6.1 1.2.1 1.8.1 5.2 0 9.4-3.4 9.4-7.8S17.2 3.2 12 3.2z"/></svg></span><span class="di-txt"><small>실시간 채팅</small><strong>바로 상담</strong></span></button><a class="dock-item dock-kakao" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener"><span class="di-ico" aria-hidden="true">K</span><span class="di-txt"><small>빠른 문의</small><strong>카카오 상담</strong></span></a><a class="dock-item dock-sms" href="sms:01077034456?body=%EB%B0%A9%EB%AC%B8%C2%B7%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EA%B0%9C%ED%86%B5%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%EC%9D%B4%EB%A6%84%3A%0A%EC%A7%80%EC%97%AD%3A%0A%ED%86%B5%EC%8B%A0%EB%A7%9D%28KT%2FLG%29%3A%0A%EA%B6%81%EA%B8%88%ED%95%9C%20%EC%A0%90%3A"><span class="di-ico" aria-hidden="true">✎</span><span class="di-txt"><small>10초 예약</small><strong>문자 예약</strong></span></a></aside>
 <button class="back-to-top" id="backToTop" type="button" aria-label="맨 위로 이동" aria-hidden="true" tabindex="-1">↑</button>
 
 
+<script src="/channelio.js"></script>
 <script src="/inflow-tag.js"></script>
 <script src="/p0/shell.js"></script>
+<script src="/p0/stepbar.js"></script>
 <script src="/p0/usim.js"></script>
 </body>
 </html>

@@ -1,31 +1,66 @@
 /* ============================================================
-   CHANNELIO 2026-12-20 — Channel Talk custom launcher (saebom)
-   모바일 하단 고정 CTA 바 위로 자동 배치(인라인 스크립트가 bottom 계산)
-   2026-12-21: 첫 화면(스크롤 상단)에서는 숨기고 스크롤하면 나타나도록 is-shown 토글
-   → 히어로·첫 화면 텍스트/CTA 를 플로팅 런처가 가리는 문제 제거
+   CHANNELIO 2026-12-20 → 2027-01-01 Step3
+   레거시 158페이지 공용 — 플로팅 3버튼 독 (바로 상담 · 카카오 상담 · 문자 예약)
+   · 스크롤 전(첫 화면)에는 숨김(is-shown 토글) → 히어로 CTA 를 가리지 않음
+   · 모바일 하단 고정바(.mobile-bar) 위로 channelio.js 가 bottom 계산
+   · 모바일에서는 하단바에 카톡·문자 예약이 이미 있어 '바로 상담'만 남긴다
    ============================================================ */
 #ch-custom-launcher.ch-launcher{
   position:fixed; right:16px; bottom:24px; z-index:95;
-  display:inline-flex; align-items:center; gap:7px;
-  padding:11px 15px 11px 13px; border:1.5px solid rgba(255,255,255,.35); border-radius:999px;
-  background:#0B3B2E; color:#fff; cursor:pointer; font-family:inherit;
-  font-size:13.5px; font-weight:800; line-height:1.2; letter-spacing:-.01em;
-  box-shadow:0 12px 28px -10px rgba(11,59,46,.55), 0 2px 6px rgba(17,22,20,.16);
+  display:flex; align-items:center; gap:6px;
   opacity:0; visibility:hidden; transform:translateY(10px);
-  transition:opacity .2s ease, transform .2s ease, box-shadow .15s ease, filter .15s ease, visibility 0s linear .2s;
-  -webkit-tap-highlight-color:transparent; text-align:left;
+  transition:opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+  -webkit-tap-highlight-color:transparent;
 }
 #ch-custom-launcher.ch-launcher.is-shown{opacity:1; visibility:visible; transform:none;
-  transition:opacity .2s ease, transform .2s ease, box-shadow .15s ease, filter .15s ease, visibility 0s}
-#ch-custom-launcher.ch-launcher.is-shown:hover{transform:translateY(-2px); filter:brightness(1.07)}
-#ch-custom-launcher.ch-launcher.is-shown:active{transform:translateY(0)}
-#ch-custom-launcher.ch-launcher:focus-visible{outline:3px solid #FFE7A8; outline-offset:2px}
-.ch-launcher-ico{display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; flex:none}
-.ch-launcher-ico svg{display:block; width:20px; height:20px}
+  transition:opacity .2s ease, transform .2s ease, visibility 0s}
+
+.ch-btn{
+  flex:0 0 auto;
+  display:inline-flex; align-items:center; gap:6px; height:44px; padding:0 15px;
+  border-radius:999px; border:1px solid transparent; cursor:pointer;
+  font-family:inherit; font-size:13.5px; font-weight:800; line-height:1.2; letter-spacing:-.01em;
+  white-space:nowrap; text-decoration:none; text-align:left;
+  transition:transform .16s ease, filter .16s ease, box-shadow .16s ease;
+}
+.ch-btn:hover{transform:translateY(-2px)}
+.ch-btn:active{transform:translateY(0)}
+.ch-btn:focus-visible{outline:3px solid #FFE7A8; outline-offset:2px}
+.ch-btn-chat{
+  background:#0B3B2E; color:#fff; border-color:rgba(255,255,255,.35);
+  box-shadow:0 12px 28px -10px rgba(11,59,46,.55), 0 2px 6px rgba(17,22,20,.16);
+}
+.ch-btn-chat:hover{filter:brightness(1.08)}
+.ch-btn-kakao{
+  background:#FEE500; color:#251F00; border-color:#E6CF00;
+  box-shadow:0 10px 22px -12px rgba(120,100,0,.45);
+}
+.ch-btn-kakao:hover{filter:brightness(1.03)}
+.ch-btn-sms{
+  background:#fff; color:#0B3B2E; border-color:#C5CFCA;
+  box-shadow:0 10px 22px -12px rgba(11,59,46,.35);
+}
+.ch-btn-sms:hover{background:#F1F4F3}
+.ch-launcher-ico{display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; flex:none}
+.ch-launcher-ico svg{display:block; width:18px; height:18px}
 .ch-launcher-label{white-space:nowrap}
+
 @media (max-width:560px){
-  #ch-custom-launcher.ch-launcher{right:12px; padding:10px 13px 10px 11px; font-size:12.5px; gap:6px}
-  .ch-launcher-ico{width:20px; height:20px}
-  .ch-launcher-ico svg{width:18px; height:18px}
+  #ch-custom-launcher.ch-launcher{right:12px; gap:5px}
+  .ch-btn{height:40px; padding:0 13px; font-size:12.5px; gap:5px}
+  .ch-btn-kakao, .ch-btn-sms{display:none}
+  .ch-launcher-ico{width:18px; height:18px}
+  .ch-launcher-ico svg{width:16px; height:16px}
 }
 @media print{ #ch-custom-launcher.ch-launcher{display:none!important} }
+
+/* 카카오 대체 안내 토스트 (channelio.js) */
+.ch-fallback-toast{
+  position:fixed; left:50%; bottom:calc(96px + env(safe-area-inset-bottom, 0px));
+  transform:translate(-50%, 8px); z-index:3000;
+  max-width:calc(100vw - 28px); padding:11px 18px; border-radius:99px;
+  background:#06241C; color:#fff; font-family:inherit; font-size:13px; font-weight:700; line-height:1.4;
+  text-align:center; box-shadow:0 14px 34px rgba(10,18,15,.28);
+  opacity:0; visibility:hidden; transition:opacity .2s ease, transform .2s ease, visibility .2s;
+}
+.ch-fallback-toast.is-visible{opacity:1; visibility:visible; transform:translate(-50%, 0)}

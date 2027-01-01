@@ -483,3 +483,26 @@ body.dock-expanded .back-to-top { bottom: 202px; }
   .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
   .js .reveal.is-visible { opacity: 1; transform: none; }
 }
+
+/* =========================================================
+   STEP 3 (2027-01-01) — 바로 상담(Channel.io) 독 · 대체 안내 토스트
+   ========================================================= */
+.dock-chat {
+  background: linear-gradient(135deg, #0E4636, #0B3B2E); color: #fff;
+  font-family: inherit; text-align: left; cursor: pointer; -webkit-appearance: none; appearance: none;
+}
+.dock-chat .di-txt strong { color: #fff; }
+.dock-chat .di-ico svg { display: block; width: 17px; height: 17px; }
+.contact-dock.is-expanded .dock-chat .di-ico { background: rgba(255, 255, 255, .24); color: #fff; }
+.renewal-contact .dock-chat { width: 100%; }
+.renewal-contact .dock-chat .di-ico { color: var(--blue-dark); }
+
+.ch-fallback-toast {
+  position: fixed; left: 50%; bottom: calc(118px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 8px); z-index: 3000;
+  max-width: calc(100vw - 28px); padding: 11px 18px; border-radius: 99px;
+  background: #06241C; color: #fff; font-size: 13px; font-weight: 700; line-height: 1.4;
+  text-align: center; box-shadow: 0 14px 34px rgba(10, 18, 15, .28);
+  opacity: 0; visibility: hidden; transition: opacity .2s ease, transform .2s ease, visibility .2s;
+}
+.ch-fallback-toast.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }

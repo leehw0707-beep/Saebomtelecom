@@ -5394,3 +5394,51 @@ body.menu-open { overflow: hidden; }
 .eyebrow--light { color: #9AD0BC; }
 .nav a.nav-recharge { color: var(--forest); font-weight: 700; }
 /* ===== BRG UNIFY 2027-01-01 END ===== */
+
+/* =========================================================
+   STEP 3 — 2027-01-01 · 4단계 진행 체크 바 (레거시 styles.css 공용)
+   ① 조건 확인 → ② 유심 준비 → ③ 개통 → ④ 첫 충전
+   /guide/self-open 등에서 p0/stepbar.js 와 함께 쓴다.
+   ========================================================= */
+.stepbar-band { background: #fff; border-bottom: 1px solid #DBE1DE; padding: 14px 0 15px; }
+.stepbar-band .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+.stepbar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; list-style: none; margin: 0; padding: 0; }
+.stepbar-item { position: relative; min-width: 0; }
+.stepbar-arrow { position: absolute; right: -7px; top: 50%; transform: translateY(-50%); z-index: 1; width: 14px; height: 14px; display: grid; place-items: center; font-size: 10px; font-weight: 900; color: #8C9A94; background: #fff; border-radius: 50%; pointer-events: none; }
+.stepbar-item:last-child .stepbar-arrow { display: none; }
+.stepbar-btn { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 56px; padding: 8px 12px; border-radius: 14px; border: 1px solid #DBE1DE; background: #fff; font-family: inherit; text-align: left; cursor: pointer; transition: border-color .16s, background .16s, box-shadow .16s, transform .16s; }
+.stepbar-btn:hover { border-color: #0B3B2E; transform: translateY(-1px); }
+.stepbar-btn:focus-visible { outline: 3px solid #FFE7A8; outline-offset: 2px; }
+.sb-num { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #EFF3F1; color: #0B3B2E; font-size: 12.5px; font-weight: 900; line-height: 1; }
+.sb-label { display: flex; flex-direction: column; min-width: 0; }
+.sb-label small { font-size: 10px; font-weight: 800; letter-spacing: .02em; color: #5F6B66; line-height: 1.3; }
+.sb-label strong { font-size: 14.5px; font-weight: 850; letter-spacing: -.03em; color: #111614; white-space: nowrap; line-height: 1.3; }
+.stepbar-item.is-done .stepbar-btn { border-color: #BBD3CA; background: #F5F8F7; }
+.stepbar-item.is-done .sb-num { background: #0B3B2E; color: #fff; }
+.stepbar-item.is-done .sb-label small { color: #0B3B2E; }
+.stepbar-item.is-current .stepbar-btn { background: #0B3B2E; border-color: #0B3B2E; box-shadow: 0 10px 22px rgba(11, 59, 46, .22); }
+.stepbar-item.is-current .sb-num { background: rgba(255, 255, 255, .22); color: #fff; }
+.stepbar-item.is-current .sb-label small { color: #9AD0BC; }
+.stepbar-item.is-current .sb-label strong { color: #fff; }
+.stepbar-item.is-stuck .stepbar-btn { box-shadow: 0 0 0 2px #C8A24E, 0 10px 22px rgba(11, 59, 46, .22); }
+.stepbar-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin-top: 10px; }
+.stepbar-hint { margin: 0; font-size: 13px; line-height: 1.5; color: #3C4642; }
+.stepbar-hint b { color: #0B3B2E; font-weight: 850; }
+.stepbar-stuck { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 5px 14px 5px 12px; border-radius: 12px; background: #FFF9E9; border: 1px solid #F0CE75; color: #654912; font-family: inherit; text-decoration: none; cursor: pointer; transition: transform .16s, background .16s, border-color .16s; }
+.stepbar-stuck:hover { background: #FFF3CF; border-color: #D9A93A; transform: translateY(-1px); }
+.stepbar-stuck .ss-ico { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: #fff; color: #8A5200; font-size: 12px; font-weight: 900; flex: none; }
+.stepbar-stuck .ss-txt { display: flex; flex-direction: column; line-height: 1.2; text-align: left; }
+.stepbar-stuck .ss-txt small { font-size: 9.5px; font-weight: 800; color: #8A5200; }
+.stepbar-stuck .ss-txt strong { font-size: 13.5px; font-weight: 900; color: #654912; letter-spacing: -.03em; }
+.stepbar-stuck .ss-step { margin-left: 4px; padding: 3px 8px; border-radius: 99px; background: #fff; border: 1px solid #F0CE75; font-size: 11.5px; font-weight: 850; color: #8A5200; white-space: nowrap; }
+@media (max-width: 760px) {
+  .stepbar-band .wrap { padding: 0 16px; }
+  .stepbar { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .stepbar-arrow { display: none; }
+  .stepbar-btn { min-height: 50px; padding: 7px 10px; gap: 8px; }
+  .sb-num { width: 24px; height: 24px; font-size: 11.5px; }
+  .sb-label small { font-size: 9.5px; }
+  .sb-label strong { font-size: 13.5px; }
+  .stepbar-foot { align-items: stretch; flex-direction: column; }
+  .stepbar-stuck { justify-content: center; }
+}

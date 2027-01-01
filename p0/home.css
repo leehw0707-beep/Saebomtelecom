@@ -418,3 +418,38 @@
   .home-final__actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
   .home-final__actions .btn { width: 100%; min-height: 48px; font-size: 14px; padding: 0 10px; }
 }
+
+/* ---------- ① HERO: 떠 있는 반투명 미니 카드 1장 (2027-01-01 Step3) ----------
+   오른쪽 3D 폰+유심 그래픽의 오른쪽 위 흰 여백에만 띄운다.
+   · 560px 그래픽에서 폰 오른쪽 최대 x ≈ 350px → 카드 왼쪽 356px(폭 204)부터 시작 → 겹침 0
+   · 460px 그래픽(1021~1180)에서는 폭 158px → 폰 최대 x ≈ 287px → 겹침 0
+   · ≤1020px 은 .home-hero__visual 자체가 숨겨지므로 카드도 함께 숨는다 */
+.hero-float-card {
+  position: absolute; top: 8px; right: 0; z-index: 2;
+  display: flex; flex-direction: column; gap: 4px;
+  width: 204px; padding: 12px 14px 13px; border-radius: 16px;
+  background: rgba(255, 255, 255, .78);
+  border: 1px solid rgba(255, 255, 255, .92);
+  box-shadow: 0 18px 40px -18px rgba(11, 59, 46, .35), 0 2px 8px rgba(17, 22, 20, .06);
+  backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  animation: heroCardFloat 5.5s ease-in-out infinite;
+}
+.hfc-top { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; letter-spacing: -.02em; color: #0B3B2E; white-space: nowrap; }
+.hfc-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0B3B2E; box-shadow: 0 0 0 4px rgba(11, 59, 46, .12); }
+.hfc-line { font-size: 13px; font-weight: 800; letter-spacing: -.035em; line-height: 1.35; color: #111614; white-space: nowrap; }
+@keyframes heroCardFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .hero-float-card { animation: none; } }
+@media (max-width: 1180px) {
+  .hero-float-card { width: 158px; top: 2px; padding: 10px 11px 11px; border-radius: 14px; }
+  .hfc-top { font-size: 10px; gap: 5px; white-space: normal; line-height: 1.3; }
+  .hfc-line { font-size: 11.5px; white-space: normal; line-height: 1.32; }
+}
+
+/* ---------- ⑤ SMART MATCH → 7문항 정밀 자가진단 띠 ---------- */
+.match-precision { display: flex; align-items: center; justify-content: space-between; gap: 12px 18px; flex-wrap: wrap; margin-top: 16px; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--blue-border); background: linear-gradient(135deg, #F1F4F3 0%, #fff 75%); }
+.match-precision .mp-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.match-precision .mp-kicker { font-size: 11px; font-weight: 850; letter-spacing: .04em; color: var(--blue-dark); }
+.match-precision strong { font-size: 16.5px; font-weight: 850; letter-spacing: -.04em; color: var(--ink); line-height: 1.35; }
+.match-precision small { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.match-precision .btn { flex: 0 0 auto; min-height: 46px; padding: 0 18px; border-radius: 12px; font-size: 14px; }
+@media (max-width: 620px) { .match-precision { padding: 14px 14px; } .match-precision .btn { width: 100%; } }
