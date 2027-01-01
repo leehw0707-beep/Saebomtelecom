@@ -1,0 +1,103 @@
+/* =========================================================
+   새봄통신 P0 — Design Tokens (2027-01-01)
+   1:1 structural scale from the 2027-01-01 deep re-audit,
+   re-mapped to 새봄통신's own palette:
+     Deep Forest / Emerald / Fresh Mint / Warm Amber
+   Functional colours (KT blue / LG U+ pink / warning yellow)
+   stay reserved for network distinction only.
+   ========================================================= */
+
+:root {
+  /* ---- brand: Deep Forest / Emerald / Mint ---- */
+  --navy: #064E3B;            /* primary dark (hero ink, active tab, pill) */
+  --navy-2: #0B462B;          /* deep forest */
+  --navy-3: #0F5A42;          /* forest mid */
+  --navy-deepest: #042F24;    /* footer */
+
+  --blue: #1B7F5C;            /* primary action — Emerald */
+  --blue-dark: #0F6A4A;       /* hover */
+  --blue-darker: #0B5A3F;
+  --blue-light: #F2FAF6;      /* soft surface */
+  --blue-border: #B7E1CD;     /* soft border */
+
+  --mint: #25C6B1;            /* fresh accent (decorative / fills) */
+  --mint-soft: #E6F8F3;
+  --mint-strong: #34D399;
+
+  --amber: #F59E0B;           /* warm accent — decorative fill */
+  --amber-dark: #B45309;      /* amber text on light (AA 5.0) */
+  --amber-soft: #FEF3C7;
+
+  /* ---- neutral ink & surfaces ---- */
+  --ink: #10201A;             /* headings */
+  --ink-2: #14213D;           /* deep ink (body emphasis) */
+  --text: #46564E;            /* body copy  (AA 7.8 on white) */
+  --muted: #5E6E66;           /* secondary  (AA 5.4 on white) */
+  --faint: #6B7A72;           /* captions on white only (AA 4.5) */
+  --line: #DCE8E2;
+  --line-strong: #C6D8D0;
+  --surface: #F7FAF8;
+  --surface-2: #F1F7F3;
+  --white: #FFFFFF;
+
+  /* ---- functional: network distinction ONLY ---- */
+  --kt: #1C78DC;
+  --kt-bg: #DCEBFF;
+  --kt-sheet: #F5FAFF;
+  --kt-line: #B9D8FA;
+  --kt-text: #0B5FBD;
+
+  --lg: #DB2E78;
+  --lg-bg: #FFE0EF;
+  --lg-sheet: #FFF7FB;
+  --lg-line: #F6B7D3;
+  --lg-text: #A51D60;
+
+  /* ---- warning / success / danger ---- */
+  --warn-bg: #FFF9E9;
+  --warn-line: #F0CE75;
+  --warn-text: #654912;
+  --warn-strong: #8A5200;
+
+  --ok: #0E7C70;              /* accessible teal (AA 5.1 white) */
+  --ok-soft: #EAF7F4;
+  --ok-line: #A7DDD4;
+  --ok-text: #0B6157;
+
+  --danger: #C62828;
+
+  /* ---- dark bands ---- */
+  --cta-dark: #0A3B2C;
+  --cta-darker: #062A1F;
+  --footer-bg: #042F24;
+
+  /* ---- shadows / radii / layout ---- */
+  --shadow-s: 0 8px 20px rgba(16, 32, 26, .06);
+  --shadow-m: 0 5px 24px rgba(10, 35, 25, .11);
+  --shadow-l: 0 18px 52px rgba(8, 32, 22, .10);
+  --shadow-xl: 0 24px 70px rgba(8, 32, 22, .14);
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius: 16px;
+  --radius-lg: 22px;
+
+  --container: 1180px;
+  --gutter: 22px;
+  --header-h: 76px;
+
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", Arial, sans-serif;
+
+  --z-header: 1000;
+  --z-dock: 900;
+  --z-top: 910;
+  --z-modal: 2000;
+}
+
+@media (max-width: 1020px) {
+  :root { --header-h: 68px; --gutter: 16px; }
+}
+@media (max-width: 480px) {
+  :root { --gutter: 14px; }
+}
