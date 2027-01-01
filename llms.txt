@@ -93,7 +93,8 @@ KT망 14종·LG망 12종을 상담에서 자주 고르는 순서로 안내합니
 - 수도권: [일산](https://saebomtelecom.pages.dev/ilsan) · [고양](https://saebomtelecom.pages.dev/goyang) · [김포](https://saebomtelecom.pages.dev/gimpo) · [은평](https://saebomtelecom.pages.dev/eunpyeong) · [인천](https://saebomtelecom.pages.dev/incheon) · [부천](https://saebomtelecom.pages.dev/bucheon) · [수원](https://saebomtelecom.pages.dev/suwon) · [안산](https://saebomtelecom.pages.dev/ansan) · [시흥](https://saebomtelecom.pages.dev/siheung) · [평택](https://saebomtelecom.pages.dev/pyeongtaek) · [화성](https://saebomtelecom.pages.dev/hwaseong) · [강남](https://saebomtelecom.pages.dev/gangnam) (강남구 대리점 0곳 · 가까운 방문지점 안내) · [성남](https://saebomtelecom.pages.dev/seongnam) (성남시 대리점 0곳 · 가까운 송파·수원BP)
 - 지방: [천안](https://saebomtelecom.pages.dev/cheonan) · [청주](https://saebomtelecom.pages.dev/cheongju) · [대전](https://saebomtelecom.pages.dev/daejeon) · [전주](https://saebomtelecom.pages.dev/jeonju) · [광주](https://saebomtelecom.pages.dev/gwangju) · [대구](https://saebomtelecom.pages.dev/daegu) · [포항](https://saebomtelecom.pages.dev/pohang) · [부산](https://saebomtelecom.pages.dev/busan)
 
-## 블로그 글 (20편)
+## 블로그 글 (21편)
+- [전주 선불폰 비대면 셀프개통 — 유심 8,800원·약 5분·매장 방문 비교](https://saebomtelecom.pages.dev/blog/jeonju-prepaid)
 - [우체국 알뜰폰 요금제 완전 비교 — 1,100원의 함정·온라인전용 3,900원·창구 09~11시](https://saebomtelecom.pages.dev/blog/post-20-postoffice-mvno)
 - [통신비 미환급금 조회 — 스마트초이스 5단계·알뜰폰은 안 뜨는 이유·번호이동 전 체크](https://saebomtelecom.pages.dev/blog/post-19-unclaimed-refund)
 - [유심 트레이 여는 법 — 마이크 구멍 구분·유심핀 대신 쓸 도구·유심 방향과 셀프개통 순서](https://saebomtelecom.pages.dev/blog/post-18-usim-tray-removal)
