@@ -31,3 +31,6 @@
 
 # REGION-SIHEUNG-2026-12-31 — 도시 확장 D4 시흥 지역 페이지 추가 (clean URL 자동 서빙)
 #   /siheung → siheung.html
+
+# REGION-SEONGNAM-2027-01-01 — 도시 확장 D5 성남 지역 페이지 추가 (clean URL 자동 서빙)
+#   /seongnam → seongnam.html
