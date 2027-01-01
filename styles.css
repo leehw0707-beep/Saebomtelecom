@@ -463,6 +463,7 @@ section[id], span[id] { scroll-margin-top: var(--scroll-offset); }
   font-size: 15.5px;
   color: var(--muted);
   line-height: 1.8;
+  text-wrap: balance;
 }
 .section-sub strong { color: var(--forest); font-weight: 700; }
 
