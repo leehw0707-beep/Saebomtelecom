@@ -116,6 +116,8 @@
     var PAY_LABEL = { pre: '선불', post: '후불' };
     var CAT_RANK = { basic: 0, mid: 1, large: 2 };
     var priceOf = function (p) { return parseInt(String(p.price).replace(/[^0-9]/g, ''), 10) || 0; };
+    /* 상세 페이지가 아직 없는 요금제(대용량 선불 5종 등)는 p.url(=/plans)로 보내 404를 막는다 */
+    var planUrl = function (p) { return p.url || ('/plans/' + p.slug + '/'); };
     var isFeatured = function (p) { return p.badge === '인기' || p.badge === '가장 많이 문의'; };
     var hasBonus = function (p) { return (p.net === 'kt' && p.type === 'post' && /\+10GB/.test(p.specs[0][1])); };
 
@@ -180,10 +182,10 @@
       if (smsEl) smsEl.textContent = p.specs[2][1];
       if (descEl) descEl.textContent = p.forx + ' — 이런 분께 잘 맞는 요금제입니다.';
       if (bonusEl) bonusEl.hidden = !hasBonus(p);
-      if (moreEl) moreEl.setAttribute('href', '/plans/' + p.slug + '/');
+      if (moreEl) moreEl.setAttribute('href', planUrl(p));
       if (altsEl) {
         altsEl.innerHTML = res.alts.map(function (a) {
-          return '<a class="fr-alt" href="/plans/' + esc(a.slug) + '/"><span>' + esc(a.name) + '</span><b>' + esc(a.price) + '원</b></a>';
+          return '<a class="fr-alt" href="' + esc(planUrl(a)) + '"><span>' + esc(a.name) + '</span><b>' + esc(a.price) + '원</b></a>';
         }).join('');
       }
       if (smsBtn) {
@@ -193,7 +195,7 @@
           '통신망: ' + NET_LABEL[p.net] + ' · ' + PAY_LABEL[p.type],
           '데이터: ' + p.specs[0][1] + ' / 통화: ' + p.specs[1][1] + ' / 문자: ' + p.specs[2][1],
           '한 줄: ' + p.forx,
-          '상세: https://saebomtelecom.pages.dev/plans/' + p.slug + '/'
+          '상세: https://saebomtelecom.pages.dev' + planUrl(p)
         ].join('\n');
         var href = 'sms:01077034456?body=' + encodeURIComponent(body);
         smsBtn.setAttribute('href', href);

@@ -34,6 +34,8 @@
   var CAT_RANK = { basic: 0, mid: 1, large: 2 };
 
   function priceOf(p) { return parseInt(String(p.price).replace(/[^0-9]/g, ''), 10) || 0; }
+  /* 상세 페이지가 아직 없는 요금제(대용량 선불 5종 등)는 p.url(=/plans)로 보내 404를 막는다 */
+  function planUrl(p) { return p.url || ('/plans/' + p.slug + '/'); }
   function isFeatured(p) { return p.badge === '인기' || p.badge === '가장 많이 문의'; }
   function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
@@ -171,7 +173,7 @@
       if (pay) pay.innerHTML = (r.pay === 'pre')
         ? '개통 당일 첫 충전 <b>' + fmt(priceOf(p)) + '원 이상</b> (기본료만큼) — 부가서비스를 쓴다면 그만큼 더'
         : '첫 달 예상 납부 <b>' + fmt(priceOf(p)) + '원</b> (개통일 기준 일할 계산)';
-      q('[data-dg-r-planlink]').setAttribute('href', '/plans/' + p.slug + '/');
+      q('[data-dg-r-planlink]').setAttribute('href', planUrl(p));
     }
 
     var primary = q('[data-dg-r-primary]');
@@ -197,7 +199,7 @@
       ];
       if (p) {
         lines.push('추천 요금제: ' + p.name + ' (' + fmt(priceOf(p)) + '원 ' + p.period + ')');
-        lines.push('상세: https://saebomtelecom.pages.dev/plans/' + p.slug + '/');
+        lines.push('상세: https://saebomtelecom.pages.dev' + planUrl(p));
       }
       lines.push('이름:');
       lines.push('연락처:');
