@@ -216,6 +216,55 @@
     if (init) select(init.getAttribute('data-tab'));
   });
 
+  /* ---------- hash links → tabs (e.g. /plans header: #panel-kt-post) ----------
+     헤더·메뉴의 #panel-* 링크를 누르면 해당 요금제 탭을 켜고 목록으로 스크롤.
+     /plans#panel-kt-post 처럼 주소로 바로 들어와도 같은 탭이 열립니다. */
+  function tabPanelFor(hash) {
+    if (!hash || hash.charAt(0) !== '#' || hash.length < 2) return null;
+    var id = hash.slice(1);
+    var el = doc.getElementById(id);
+    if (el && el.hasAttribute('data-tab-panel')) return el;
+    /* 별칭 허용: /plans#kt-post · /plans#panel-kt-post 둘 다 같은 탭 */
+    var byVal = doc.querySelector('[data-tab-panel="' + id.replace(/[^a-z0-9-]/gi, '') + '"]');
+    if (byVal) return byVal;
+    el = doc.getElementById('panel-' + id);
+    return (el && el.hasAttribute('data-tab-panel')) ? el : null;
+  }
+  function syncHashNav(hash) {
+    $$('a[data-hash-target]').forEach(function (a) {
+      if (a.getAttribute('data-hash-target') === hash) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  function openHashTab(hash, smooth) {
+    var panel = tabPanelFor(hash);
+    if (!panel) return false;
+    var scope = panel.closest('[data-tabs]');
+    if (!scope) return false;
+    var val = panel.getAttribute('data-tab-panel');
+    var btn = scope.querySelector('[data-tab="' + val + '"]');
+    if (btn) btn.click();
+    syncHashNav(hash);
+    var bar = scope.querySelector('.plans-bar') || scope;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    bar.scrollIntoView({ behavior: (smooth && !reduce) ? 'smooth' : 'auto', block: 'start' });
+    return true;
+  }
+  $$('.primary-nav a[href^="#"], .mobile-nav a[href^="#"], .nav-menu a[href^="#"]').forEach(function (a) {
+    var hash = a.getAttribute('href');
+    if (!tabPanelFor(hash)) return;
+    a.setAttribute('data-hash-target', hash);
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (a.closest('.mobile-panel')) setMobile(false);
+      openHashTab(hash, true);
+      if (history.replaceState) history.replaceState(null, '', hash);
+      else location.hash = hash;
+    });
+  });
+  window.addEventListener('hashchange', function () { openHashTab(location.hash, true); });
+  if (location.hash && tabPanelFor(location.hash)) openHashTab(location.hash, false);
+
   /* ---------- dismissible notice (공지 닫기) ---------- */
   $$('[data-plan-notice]').forEach(function (notice) {
     var closeBtn = $('[data-dismiss-notice]', notice);
