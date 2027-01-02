@@ -5460,3 +5460,43 @@ body.menu-open { overflow: hidden; }
   .senva-br { display: none; }
   .senva-link { width: 100%; }
 }
+
+/* =========================================================
+   LOCAL-10 2027-01-02 — 지역 직답 블록 · A vs B 비교표
+   (금촌·운정·문산·교하·탄현면·주엽·대화·정발산·백석·화정)
+   ========================================================= */
+.qa-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.qa-card { position: relative; display: flex; flex-direction: column; padding: 20px 20px 20px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow-sm); }
+.qa-card::before { content: ""; position: absolute; left: -1px; top: 20px; bottom: 20px; width: 4px; border-radius: 0 4px 4px 0; background: var(--forest); }
+.qa-tag { align-self: flex-start; margin-bottom: 10px; padding: 3px 10px; border-radius: 99px; background: var(--mint-soft); color: var(--forest); font-size: 11px; font-weight: 800; letter-spacing: 0; line-height: 1.5; }
+.qa-ask { display: flex; align-items: flex-start; gap: 8px; font-size: 15.5px; font-weight: 800; letter-spacing: -.035em; line-height: 1.45; color: var(--forest-deep); word-break: keep-all; }
+.qa-mark { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 7px; background: var(--forest); color: #fff; font-size: 11.5px; font-weight: 900; letter-spacing: 0; line-height: 1; }
+.qa-answer { margin-top: 10px; font-size: 14.5px; line-height: 1.72; color: var(--body); word-break: keep-all; }
+.qa-answer b { color: var(--forest); font-weight: 800; }
+.qa-answer a { color: var(--emerald); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 900px) { .qa-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .qa-card { padding: 17px 15px 17px 19px; } .qa-ask { font-size: 15px; } .qa-answer { font-size: 14px; } }
+
+.loc-compare { min-width: 0; width: 100%; table-layout: fixed; font-size: 14.5px; }
+.loc-compare thead th { font-size: 13px; font-weight: 800; color: var(--forest-deep); letter-spacing: -.02em; }
+.loc-compare thead th:first-child { width: 23%; }
+.loc-compare tbody th { width: 23%; font-size: 13.5px; font-weight: 800; color: var(--forest-deep); background: #fff; letter-spacing: -.02em; word-break: keep-all; }
+.loc-compare td { color: var(--body); font-size: 14px; line-height: 1.68; word-break: keep-all; overflow-wrap: anywhere; }
+.loc-compare tbody tr:nth-child(even) th, .loc-compare tbody tr:nth-child(even) td { background: #FAFBFA; }
+.loc-compare .is-us { background: rgba(22, 89, 71, .06); }
+.loc-compare thead .is-us { background: linear-gradient(180deg, #EFF3F1, #E8EFEC); }
+.loc-compare-note { margin-top: 12px; font-size: 13px; line-height: 1.7; color: var(--muted); word-break: keep-all; }
+.loc-compare-note b { color: var(--forest); font-weight: 800; }
+@media (max-width: 640px) {
+  .table-wrap.loc-compare-wrap { border: 0; background: transparent; overflow: visible; margin-top: 16px; }
+  .loc-compare, .loc-compare tbody, .loc-compare tr, .loc-compare th, .loc-compare td { display: block; width: 100%; }
+  .loc-compare thead { display: none; }
+  .loc-compare tbody th, .loc-compare tbody td { width: 100%; }
+  .loc-compare tbody tr { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
+  .loc-compare tbody tr + tr { margin-top: 10px; }
+  .loc-compare tbody th { padding: 13px 14px 4px; background: #fff !important; font-size: 14.5px; border-top: 0; }
+  .loc-compare tbody td { padding: 6px 14px 12px; border-top: 0; background: #fff !important; }
+  .loc-compare tbody td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 11.5px; font-weight: 800; color: var(--emerald); letter-spacing: 0; }
+  .loc-compare tbody td.is-us { background: #F3F8F5 !important; border-radius: 10px; }
+  .loc-compare tbody tr td:last-child { padding-bottom: 13px; }
+}

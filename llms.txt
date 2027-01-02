@@ -7,7 +7,7 @@
 - 운영: SENVA (운영 스튜디오 · https://senva.pages.dev/)
 - 기준일: 2027-01-02 (요금·제공량·프로모션·개통 조건은 접수 시점에 달라질 수 있음)
 - 주 고객: 미납·정지·연체로 급한 분, 번호 유지·세컨폰·실속 알뜰폰을 찾는 분
-- 서비스 지역: 경기 파주(금촌·운정·문산·탄현) 중심, 서울·경기·전국 75개 방문지점 연결
+- 서비스 지역: 경기 파주(금촌·운정·문산·교하·탄현면)와 고양 일산(주엽·대화·정발산·백석·화정) 중심, 서울·경기·전국 75개 방문지점 연결
 - 상담 언어: 한국어
 
 ## 개통·상담 시간
@@ -89,12 +89,15 @@ KT망 14종·LG망 12종을 상담에서 자주 고르는 순서로 안내합니
 - [이용약관](https://saebomtelecom.pages.dev/terms) · [개인정보처리방침](https://saebomtelecom.pages.dev/privacy) · [환불·해지 안내](https://saebomtelecom.pages.dev/refund)
 - [사이트맵](https://saebomtelecom.pages.dev/sitemap.xml)
 
-## 지역 페이지 (26곳: 파주 5 · 수도권 13 · 지방 8)
-- 파주: [파주](https://saebomtelecom.pages.dev/paju) · [금촌](https://saebomtelecom.pages.dev/geumchon) · [운정](https://saebomtelecom.pages.dev/unjeong) · [문산](https://saebomtelecom.pages.dev/munsan) · [탄현](https://saebomtelecom.pages.dev/tanhyeon)
-- 수도권: [일산](https://saebomtelecom.pages.dev/ilsan) · [고양](https://saebomtelecom.pages.dev/goyang) · [김포](https://saebomtelecom.pages.dev/gimpo) · [은평](https://saebomtelecom.pages.dev/eunpyeong) · [인천](https://saebomtelecom.pages.dev/incheon) · [부천](https://saebomtelecom.pages.dev/bucheon) · [수원](https://saebomtelecom.pages.dev/suwon) · [안산](https://saebomtelecom.pages.dev/ansan) · [시흥](https://saebomtelecom.pages.dev/siheung) · [평택](https://saebomtelecom.pages.dev/pyeongtaek) · [화성](https://saebomtelecom.pages.dev/hwaseong) · [강남](https://saebomtelecom.pages.dev/gangnam) (강남구 대리점 0곳 · 가까운 방문지점 안내) · [성남](https://saebomtelecom.pages.dev/seongnam) (성남시 대리점 0곳 · 가까운 송파·수원BP)
+## 지역 페이지 (33곳: 파주 6 · 일산·고양 8 · 그 밖 수도권 11 · 지방 8)
+- 파주 6: [파주](https://saebomtelecom.pages.dev/paju) · [금촌](https://saebomtelecom.pages.dev/geumchon) · [운정](https://saebomtelecom.pages.dev/unjeong) · [문산](https://saebomtelecom.pages.dev/munsan) · [교하](https://saebomtelecom.pages.dev/gyoha) · [탄현면(파주)](https://saebomtelecom.pages.dev/tanhyeon-myeon) (고양 탄현동과 다른 곳)
+- 일산·고양 8: [일산](https://saebomtelecom.pages.dev/ilsan) · [고양](https://saebomtelecom.pages.dev/goyang) · [주엽](https://saebomtelecom.pages.dev/juyeop) · [대화](https://saebomtelecom.pages.dev/daehwa) · [정발산](https://saebomtelecom.pages.dev/jeongbalsan) · [백석](https://saebomtelecom.pages.dev/baekseok) · [화정](https://saebomtelecom.pages.dev/hwajeong) · [탄현(고양 탄현동)](https://saebomtelecom.pages.dev/tanhyeon)
+- 그 밖 수도권 11: [김포](https://saebomtelecom.pages.dev/gimpo) · [은평](https://saebomtelecom.pages.dev/eunpyeong) · [인천](https://saebomtelecom.pages.dev/incheon) · [부천](https://saebomtelecom.pages.dev/bucheon) · [수원](https://saebomtelecom.pages.dev/suwon) · [안산](https://saebomtelecom.pages.dev/ansan) · [시흥](https://saebomtelecom.pages.dev/siheung) · [평택](https://saebomtelecom.pages.dev/pyeongtaek) · [화성](https://saebomtelecom.pages.dev/hwaseong) · [강남](https://saebomtelecom.pages.dev/gangnam) (강남구 대리점 0곳 · 가까운 방문지점 안내) · [성남](https://saebomtelecom.pages.dev/seongnam) (성남시 대리점 0곳 · 가까운 송파·수원BP)
 - 지방: [천안](https://saebomtelecom.pages.dev/cheonan) · [청주](https://saebomtelecom.pages.dev/cheongju) · [대전](https://saebomtelecom.pages.dev/daejeon) · [전주](https://saebomtelecom.pages.dev/jeonju) · [광주](https://saebomtelecom.pages.dev/gwangju) · [대구](https://saebomtelecom.pages.dev/daegu) · [포항](https://saebomtelecom.pages.dev/pohang) · [부산](https://saebomtelecom.pages.dev/busan)
 
-## 블로그 글 (21편)
+## 블로그 글 (23편)
+- [파주·문산 선불폰 비대면 셀프개통 — 유심 8,800원·5분·동네별 유심 구매 동선](https://saebomtelecom.pages.dev/blog/paju-munsan-prepaid)
+- [일산·고양 선불폰 비대면 셀프개통 — 유심 8,800원·5분·주엽·대화·정발산·백석·화정 동선](https://saebomtelecom.pages.dev/blog/ilsan-goyang-prepaid)
 - [전주 선불폰 비대면 셀프개통 — 유심 8,800원·약 5분·매장 방문 비교](https://saebomtelecom.pages.dev/blog/jeonju-prepaid)
 - [우체국 알뜰폰 요금제 완전 비교 — 1,100원의 함정·온라인전용 3,900원·창구 09~11시](https://saebomtelecom.pages.dev/blog/post-20-postoffice-mvno)
 - [통신비 미환급금 조회 — 스마트초이스 5단계·알뜰폰은 안 뜨는 이유·번호이동 전 체크](https://saebomtelecom.pages.dev/blog/post-19-unclaimed-refund)
