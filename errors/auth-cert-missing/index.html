@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>간편인증서 없음·만료 — 3~5분 발급·재발급으로 셀프개통 | 새봄통신</title>
+<meta name="description" content="셀프개통 간편인증 단계에서 인증서가 없거나 만료돼 막혔다면 카카오·토스·PASS·KB국민·신한 앱에서 본인 명의 간편인증서를 3~5분이면 발급·재발급해 바로 다시 인증할 수 있습니다. 방문개통은 실물 신분증만으로 됩니다." />
+<meta name="theme-color" content="#0B3B2E" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://saebomtelecom.pages.dev/errors/auth-cert-missing/" />
+<meta name="naver-site-verification" content="ba8b66cd0b44ebe143015fb3717b16be2dc4415a" />
+<meta name="naver-site-verification" content="8e66e52285d52e3f5fe9b3eb41cd9e8edee7f299" />
+<meta name="google-site-verification" content="93lSqKahSKAftzVvS9qh0cc-LTsHopldof3S3ZnzXws" />
+<meta name="google-site-verification" content="DeJWRx2lU-KcfSn7Wek-RWPlHYSOkKoIqjcBaaKwg4k" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="간편인증서 없음·만료 — 3~5분 발급·재발급으로 셀프개통 | 새봄통신" />
+<meta property="og:description" content="간편인증서 없음·만료 — 카카오·토스·PASS·KB국민·신한 앱에서 3~5분 발급·재발급." />
+<meta property="og:url" content="https://saebomtelecom.pages.dev/errors/auth-cert-missing/" />
+<meta property="og:site_name" content="새봄통신" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B3B2E'/%3E%3Cpath d='M32 47V29' stroke='%239AD0BC' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 31c0-8 5.6-13 14-13 0 8-5.6 13-14 13z' fill='%239AD0BC'/%3E%3Cpath d='M32 38c-7.4 0-12-4.4-12-11 7.4 0 12 4.4 12 11z' fill='%23165947'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="/styles.css" />
+<link rel="stylesheet" href="/errors/errors.css" data-errors="2027-01-02" />
+<link rel="stylesheet" href="/channelio.css" data-channelio="2026-12-20" />
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "새봄통신",
+      "item": "https://saebomtelecom.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "오류 문구 해결 사전 17종",
+      "item": "https://saebomtelecom.pages.dev/errors/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "간편인증서 없음·만료",
+      "item": "https://saebomtelecom.pages.dev/errors/auth-cert-missing/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "간편인증서가 없어도 개통할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "온라인 셀프개통은 본인 명의 간편인증서가 있어야 합니다. 카카오·토스·PASS·KB국민·신한 앱에서 3~5분이면 발급할 수 있고, 인증서 없이 진행하려면 방문개통(실물 신분증 원본)을 이용하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "간편인증서는 어디서 발급하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "카카오·토스·PASS·KB국민·신한 앱 중 하나에서 본인 명의로 발급합니다. 한 곳에서 받은 인증서면 충분합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "인증서가 만료됐다는 안내가 떠요.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "해당 앱에서 인증서를 재발급(갱신)한 뒤 개통 화면으로 돌아와 다시 인증하면 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "가족 명의 인증서로 인증해도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "안 됩니다. 본인 명의 휴대폰과 본인 명의 인증서로만 통과됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "간편인증이 계속 실패해요.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이름·생년월일 8자리·전화번호(하이픈 없이)를 신분증과 똑같이 입력했는지 확인하고, 화면에 뜬 문구를 그대로 카톡으로 보내 주세요."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "간편인증서가 없거나 만료됐어요 ‘간편인증서 없음 · 만료’",
+  "description": "셀프개통 간편인증 단계에서 인증서가 없거나 만료돼 막혔다면 카카오·토스·PASS·KB국민·신한 앱에서 본인 명의 간편인증서를 3~5분이면 발급·재발급해 바로 다시 인증할 수 있습니다. 방문개통은 실물 신분증만으로 됩니다.",
+  "inLanguage": "ko",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "새봄통신",
+    "url": "https://saebomtelecom.pages.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "새봄통신",
+    "url": "https://saebomtelecom.pages.dev/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://saebomtelecom.pages.dev/errors/auth-cert-missing/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="새봄통신 홈으로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="25" height="25" fill="none">
+          <path d="M16.6 27c-.5-7.6 3.2-13.2 9.4-14 .9 8.2-3.2 13.6-9.4 14z" fill="currentColor"/>
+          <path d="M15.4 27c.5-6.4-2.7-11.2-8.4-11.9-.8 7 2.7 11.6 8.4 11.9z" fill="currentColor" opacity=".5"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>새봄통신</strong>
+        <em>내 편 들어 주는 통신 파트너</em>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/centers">방문센터</a>
+      <a href="/plans">요금제</a>
+      <a class="nav-recharge" href="/recharge">선불 충전</a>
+      <a href="/#qualify">개통 자격진단</a>
+      <a href="/guide/self-open">셀프개통</a>
+      <a class="is-active" href="/errors/" aria-current="page">오류해결</a>
+      <a href="/#regions">주요 지역</a>
+      <a href="/blog">블로그</a>
+      <a class="nav-partner" href="/partner">창업·제휴</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기"
+            aria-expanded="false" aria-controls="mobileMenu">
+      <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+
+
+    <div class="header-cta">
+      <a class="btn btn-outline btn-sm" href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">⚡ 셀프개통</a>
+      <a class="btn btn-primary btn-sm js-kakao" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.4-9.4 7.6 0 2.7 1.7 5 4.2 6.4l-1 3.3c-.1.3.2.6.5.4l3.9-2.4c.6.1 1.2.1 1.8.1 5.2 0 9.4-3.4 9.4-7.8S17.2 3.2 12 3.2z" fill="currentColor"/></svg>
+        카톡 상담
+      </a>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <div class="wrap mobile-menu-inner">
+      <p class="mm-title">메뉴</p>
+      <nav class="mm-nav" aria-label="모바일 메뉴">
+        <a href="/centers">방문센터</a>
+        <a href="/plans">요금제</a>
+        <a href="/recharge">선불 충전</a>
+        <a href="/card">전자명함</a>
+        <a href="/#qualify">개통 자격진단</a>
+        <a href="/guide/self-open">셀프개통</a>
+        <a class="is-active" href="/errors/">오류해결</a>
+        <a href="/#regions">주요 지역</a>
+        <a href="/blog">블로그</a>
+        <a class="nav-partner" href="/partner">창업·제휴</a>
+      </nav>
+      <div class="mm-cta">
+        <a class="btn btn-outline" href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">⚡ 셀프개통</a>
+        <a class="btn btn-primary" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">💬 카톡 상담</a>
+      </div>
+      <p class="mm-note">신규 <b>08:00~21:50</b> · 번호이동 <b>월~토 10:00~19:50</b><br />카카오톡 접수 24시간, 상담·답변은 매일 09:00~23:59</p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+<nav class="wrap crumbs" aria-label="현재 위치">
+  <ol>
+    <li><a href="/">새봄통신</a></li>
+    <li><a href="/errors/">오류 문구 해결 사전</a></li>
+    <li><span aria-current="page">간편인증서 없음·만료</span></li>
+  </ol>
+</nav>
+
+<section class="hero err-hero pl-hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow" style="margin-top:16px"><span class="dot" aria-hidden="true"></span>1단계 · 본인확인 — SIMPLE AUTH · 인증서 없음·만료</p>
+      <h1>간편인증서가 없거나 만료됐어요<span class="err-h1-sub hl">‘간편인증서 없음 · 만료’</span></h1>
+      <p class="hero-sub">온라인 셀프개통은 안면인증 뒤 본인 명의 간편인증서로 한 번 더 본인확인을 합니다. 인증서가 없거나 유효기간이 지났다면 발급·재발급 후 다시 인증하면 됩니다.</p>
+      <p class="gmeta"><span>기준일 2027-01-02</span><span>오류 문구 해결 사전 02/17</span></p>
+      <ul class="badge-row" aria-label="핵심 요약"><li class="badge">본인 명의 인증서만</li><li class="badge">카카오·토스·PASS·KB국민·신한</li><li class="badge">발급 3~5분</li><li class="badge">방문은 실물 신분증만</li></ul>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">화면 문구 그대로 카톡 상담</a>
+        <a class="btn btn-outline btn-lg" href="#causes">원인·조치 표 보기</a>
+        <a class="btn btn-outline btn-lg" href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">⚡ 셀프개통</a>
+      </div>
+      <p class="hero-note">막힌 화면은 사진 한 장이면 충분합니다. 어느 단계에서 멈췄는지 알려 주시면 다음 순서를 짚어 드립니다.</p>
+    </div>
+    <div class="hero-visual">
+      <div class="p-card">
+        <div class="p-card-head">
+          <span class="p-card-tag">이런 문구가 뜨면</span>
+          <span class="live-dot">17종 중 2번</span>
+        </div>
+        <p class="p-card-title">인증서가 없거나 만료됐다면</p>
+        <ul class="err-msgs" aria-label="화면에 뜨는 문구">
+          <li>간편인증서가 없습니다</li>
+          <li>인증서가 만료되었습니다</li>
+          <li>본인인증에 실패했습니다</li>
+        </ul>
+        <p class="err-msgs-note">이런 문구가 그대로 떴다면 이 페이지의 순서대로 확인하세요. 목록에 없는 문구는 <a href="/guide/errors/" style="color:var(--emerald);font-weight:700;text-decoration:underline;text-underline-offset:2px">개통 오류 해결 42종</a>에서 찾을 수 있습니다.</p>
+        <a class="p-card-cta" href="#causes">원인·조치 보기 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section err-direct-wrap">
+  <div class="wrap">
+    <div class="err-direct">
+      <span class="err-direct-kicker">✓ 한 문장 해결</span>
+      <p class="err-direct-line">간편인증서가 없으면 카카오·토스·PASS·KB국민·신한 앱 중 하나에서 본인 명의로 3~5분 만에 새로 발급하고, 만료됐다면 같은 앱에서 재발급한 뒤 다시 인증하면 됩니다.</p>
+      <p class="err-direct-note">온라인 인증이 계속 막히면 방문개통은 실물 신분증 원본만 있으면 진행됩니다.</p>
+      <div class="err-direct-actions">
+        <a class="btn btn-primary" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">💬 카톡으로 물어보기</a>
+        <a class="btn btn-outline" href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">⚡ 셀프개통 바로가기</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="sg-toc-wrap err-toc" aria-label="바로가기">
+  <div class="wrap">
+    <div class="sg-toc">
+      <a href="#causes"><b>01</b>원인과 조치</a>
+      <a href="#steps"><b>02</b>순서대로 하기</a>
+      <a href="#notes"><b>03</b>놓치기 쉬운 것</a>
+      <a href="#faq"><b>04</b>자주 묻는 질문</a>
+      <a href="#related"><b>05</b>같은 단계 오류</a>
+    </div>
+  </div>
+</nav>
+
+<section class="section" id="causes">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">CAUSE &amp; FIX</p>
+      <h2>원인과 조치 — 이렇게 하면 풀립니다</h2>
+      <p class="section-sub">왼쪽 <strong>원인</strong>에서 내 상황과 같은 줄을 찾고, 오른쪽 <strong>조치</strong>를 그대로 따라 하세요.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="compare err-table">
+        <caption class="sr-only">간편인증서 없음·만료 — 원인과 조치</caption>
+        <thead><tr><th scope="col">원인</th><th scope="col">조치</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">본인 명의 간편인증서가 없음</th><td>카카오·토스·PASS·KB국민·신한 앱 중 하나에서 본인 명의로 인증서를 발급합니다(3~5분). 하나만 있으면 됩니다.</td></tr>
+            <tr><th scope="row">인증서 유효기간이 지나 만료됨</th><td>해당 앱에서 인증서를 재발급(갱신)한 뒤 인증 화면으로 돌아와 다시 진행합니다.</td></tr>
+            <tr><th scope="row">가족 명의 폰·인증서로 인증함</th><td>본인 명의 휴대폰과 본인 명의 인증서로만 통과됩니다. 명의가 다르면 인증이 계속 실패합니다.</td></tr>
+            <tr><th scope="row">이름·생년월일·전화번호가 신분증과 다름</th><td>생년월일은 8자리로 붙여 쓰고, 전화번호는 하이픈 없이 입력합니다. 이름은 신분증과 똑같이 적습니다.</td></tr>
+            <tr><th scope="row">앱에서 최종 승인을 누르지 않음</th><td>인증 앱으로 넘어가 비밀번호·생체 확인을 마치고 ‘승인’까지 눌러야 개통 화면으로 돌아옵니다.</td></tr>
+            <tr><th scope="row">인증 수단이 맞지 않음 (PASS 앱 미설치 등)</th><td>설치된 인증 수단 아이콘 중 하나를 고르거나, 방문개통(실물 신분증만)으로 전환합니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="steps">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">STEP BY STEP</p>
+      <h2>이 순서대로 하세요</h2>
+      <p class="section-sub">위에서부터 그대로 따라 하면 됩니다.</p>
+    </div>
+    <div class="sg-steps">
+        <article class="sg-step">
+          <div class="sg-step-head">
+            <span class="sg-num" aria-hidden="true">01</span>
+            <div>
+              <span class="sg-kicker">STEP 01</span>
+              <h3>내 인증서 확인</h3>
+            </div>
+          </div>
+          <p class="sg-lead">카카오페이·토스·PASS·KB국민·신한 앱에 들어가 본인 명의 간편인증서가 있는지, 만료 안내가 떴는지 봅니다.</p>
+        </article>
+        <article class="sg-step">
+          <div class="sg-step-head">
+            <span class="sg-num" aria-hidden="true">02</span>
+            <div>
+              <span class="sg-kicker">STEP 02</span>
+              <h3>없으면 발급, 만료면 재발급</h3>
+            </div>
+          </div>
+          <p class="sg-lead">해당 앱의 인증서 발급·재발급 메뉴에서 3~5분 안에 다시 받습니다. 본인 명의 폰으로 진행합니다.</p>
+        </article>
+        <article class="sg-step">
+          <div class="sg-step-head">
+            <span class="sg-num" aria-hidden="true">03</span>
+            <div>
+              <span class="sg-kicker">STEP 03</span>
+              <h3>입력값 점검 후 다시 인증</h3>
+            </div>
+          </div>
+          <p class="sg-lead">이름·생년월일 8자리·전화번호(하이픈 없이)를 신분증과 똑같이 넣고, 앱에서 승인까지 누릅니다.</p>
+        </article>
+        <article class="sg-step">
+          <div class="sg-step-head">
+            <span class="sg-num" aria-hidden="true">04</span>
+            <div>
+              <span class="sg-kicker">STEP 04</span>
+              <h3>계속 막히면 방문 예약</h3>
+            </div>
+          </div>
+          <p class="sg-lead">비대면이 어려우면 방문개통 예약을 남깁니다. 방문은 실물 신분증 원본만 있으면 됩니다.</p>
+        </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="notes">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">BEFORE YOU GO</p>
+      <h2>놓치기 쉬운 것</h2>
+    </div>
+    <div class="sg-panel">
+      <ul class="sg-do">
+          <li>간편인증서는 본인 명의만 쓸 수 있습니다. 가족 명의 인증서로는 개통되지 않습니다.</li>
+          <li>미성년자·법인·외국인(여권 기준)은 온라인 셀프개통이 되지 않아 방문 예약이 필요합니다.</li>
+          <li>인증번호·비밀번호·주민등록번호는 상담에서 먼저 요청하지 않습니다.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section-faq" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="section-head">
+      <p class="eyebrow">FAQ</p>
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <section class="post-faq">
+      <details open>
+        <summary>간편인증서가 없어도 개통할 수 있나요?</summary>
+        <div class="faq-a">온라인 셀프개통은 본인 명의 간편인증서가 있어야 합니다. 카카오·토스·PASS·KB국민·신한 앱에서 3~5분이면 발급할 수 있고, 인증서 없이 진행하려면 방문개통(실물 신분증 원본)을 이용하세요.</div>
+      </details>
+      <details>
+        <summary>간편인증서는 어디서 발급하나요?</summary>
+        <div class="faq-a">카카오·토스·PASS·KB국민·신한 앱 중 하나에서 본인 명의로 발급합니다. 한 곳에서 받은 인증서면 충분합니다.</div>
+      </details>
+      <details>
+        <summary>인증서가 만료됐다는 안내가 떠요.</summary>
+        <div class="faq-a">해당 앱에서 인증서를 재발급(갱신)한 뒤 개통 화면으로 돌아와 다시 인증하면 됩니다.</div>
+      </details>
+      <details>
+        <summary>가족 명의 인증서로 인증해도 되나요?</summary>
+        <div class="faq-a">안 됩니다. 본인 명의 휴대폰과 본인 명의 인증서로만 통과됩니다.</div>
+      </details>
+      <details>
+        <summary>간편인증이 계속 실패해요.</summary>
+        <div class="faq-a">이름·생년월일 8자리·전화번호(하이픈 없이)를 신분증과 똑같이 입력했는지 확인하고, 화면에 뜬 문구를 그대로 카톡으로 보내 주세요.</div>
+      </details>
+    </section>
+  </div>
+</section>
+
+<section class="section err-section-pad-top0" id="related">
+  <div class="wrap">
+    <div class="section-head err-rel-head">
+      <p class="eyebrow">NEXT</p>
+      <h2>같은 단계의 다른 오류</h2>
+      <p class="section-sub">1단계 본인확인에서 함께 막히는 문구입니다.</p>
+    </div>
+    <div class="err-rel-grid">
+        <a class="err-rel-card" href="/errors/face-auth-fail/">
+          <small>01 · ‘재시도 횟수를 초과했습니다’</small>
+          <strong>안면인증 3회 실패</strong>
+        </a>
+        <a class="err-rel-card" href="/errors/id-scan/">
+          <small>03 · ‘사본 신분증입니다’</small>
+          <strong>신분증 촬영 인식 오류</strong>
+        </a>
+        <a class="err-rel-card" href="/errors/">
+          <small>전체 보기</small>
+          <strong>오류 문구 해결 사전 17종 — 5단계로 찾기</strong>
+        </a>
+    </div>
+
+    <div class="section-head err-rel-head" style="margin-top:40px">
+      <h2>같이 보면 좋은 안내</h2>
+    </div>
+    <div class="related-links">
+          <a href="/guide/self-open">셀프개통 13단계 실화면 가이드<span>13단계</span></a>
+          <a href="/guide/face-auth/">안면인증 7단계 완료 방법 · 실패 원인 8가지<span>가이드</span></a>
+          <a href="/guide/errors/">개통 오류 해결 42종 — 증상으로 찾기<span>42종</span></a>
+          <a href="/errors/">오류 문구 해결 사전 17종 전체<span>사전</span></a>
+    </div>
+
+    <nav class="err-pager" aria-label="이전·다음 오류">
+      <a class="is-prev" href="/errors/face-auth-fail/"><small>← 이전 오류 01</small><strong>안면인증 3회 실패</strong></a>
+      <a class="is-next" href="/errors/id-scan/"><small>다음 오류 03 →</small><strong>신분증 촬영 인식 오류</strong></a>
+    </nav>
+  </div>
+</section>
+
+<section class="section section-cta">
+  <div class="wrap">
+    <div class="how-cta">
+      <div>
+        <strong>문구만 보내 주시면 다음 순서를 짚어 드립니다.</strong>
+        <p>화면을 캡처해 카카오톡으로 보내 주세요. 상담·답변은 매일 09:00~23:59, 카카오톡 접수는 24시간 받습니다.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">💬 카톡 상담</a>
+        <a class="btn btn-outline" href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">⚡ 셀프개통</a>
+      </div>
+    </div>
+    <p class="section-note">이 페이지는 새봄통신이 2027-01-02 기준으로 안내 페이지(자주 묻는 질문·유심 구매·eSIM·자가진단)와 개통 화면 안내를 바탕으로 정리한 것입니다. 실제 접수 결과는 접수 시점의 심사와 통신사 정책에 따라 달라질 수 있으며, 개통 화면 안내가 우선합니다.</p>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="25" height="25" fill="none">
+          <path d="M16.6 27c-.5-7.6 3.2-13.2 9.4-14 .9 8.2-3.2 13.6-9.4 14z" fill="currentColor"/>
+          <path d="M15.4 27c.5-6.4-2.7-11.2-8.4-11.9-.8 7 2.7 11.6 8.4 11.9z" fill="currentColor" opacity=".5"/>
+        </svg>
+      </span>
+      <div>
+        <strong>새봄통신</strong>
+        <p>내 편 들어 주는 통신 파트너</p>
+        <p class="footer-brand-sub">온라인 알뜰폰·선불폰 판매점</p>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>바로 연결</h4>
+      <ul>
+        <li><a href="/errors/">오류 문구 해결 사전 17종</a></li>
+        <li><a href="/guide/errors/">개통 오류 해결 42종</a></li>
+        <li><a href="/guide/self-open">셀프개통 13단계 가이드</a></li>
+        <li><a href="/diagnosis">7문항 개통 자격진단</a></li>
+        <li><a href="/plans">요금제 26종 보기</a></li>
+        <li><a href="/usim">유심 구매 안내</a></li>
+        <li><a href="/esim">eSIM 안내</a></li>
+        <li><a href="/recharge">선불요금 충전</a></li>
+        <li><a href="/faq">자주 묻는 질문 47문항</a></li>
+        <li><a href="/blog">블로그</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>상담 시간</h4>
+      <ul class="plain">
+        <li>카카오톡 접수 · 24시간</li>
+        <li>상담·답변 · 매일 09:00~23:59</li>
+        <li>연중무휴</li>
+        <li>개통 접수 · 신규 08:00~21:50</li>
+        <li>개통 접수 · 번호이동 월~토 10:00~19:50</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap guide-hub" aria-label="가이드 모음">
+    <p class="gh-title"><span aria-hidden="true">📚</span> 가이드 모음</p>
+    <ul class="gh-list">
+      <li><a href="/errors/">오류 문구 해결 사전 17종</a></li>
+      <li><a href="/guide/self-open">셀프개통 13단계</a></li>
+      <li><a href="/guide/errors/">개통 오류 해결 42종</a></li>
+      <li><a href="/guide/face-auth/">안면인증 7단계</a></li>
+      <li><a href="/guide/line-limit/">180일 회선제한·가입제한</a></li>
+      <li><a href="/guide/prepaid-cancel/">선불폰 해지·일시정지</a></li>
+      <li><a href="/guide/extra-services/">선불 부가서비스</a></li>
+      <li><a href="/guide/esim/">eSIM 셀프개통</a></li>
+    </ul>
+  </div>
+  <div class="wrap footer-bottom">
+    <div class="footer-identity">
+      <p class="fi-owner">새봄통신 <span>|</span> 내 편 들어 주는 통신 파트너</p>
+      <ul class="fi-links">
+        <li><a href="/centers">방문센터 75곳</a></li>
+        <li><a href="/terms">이용약관</a></li>
+        <li><a href="/privacy">개인정보처리방침</a></li>
+        <li><a href="/refund">환불규정</a></li>
+      </ul>
+    </div>
+
+    <p class="disclaimer">
+      이 페이지의 요금·개통 조건은 2027-01-02 기준 새봄통신 안내 페이지(자주 묻는 질문·유심·eSIM·자가진단)와 개통 화면 안내를 바탕으로 정리했습니다. 실제 가입 가능 여부·요금·제공량은 접수 시점의 심사와 통신사 약관에 따르며 페이지 내용과 다를 수 있습니다. 개통은 비대면 개통 페이지(<a href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">n-telecom.co.kr/saebom</a>)에서 진행됩니다. 새봄통신은 상담 단계에서 신분증 사본·인증번호·주민등록번호를 먼저 요구하지 않습니다.
+    </p>
+    <p class="editor-note">📝 <b>편집 정보</b> · 작성·검토 <b>새봄통신 편집팀</b> · 기준일 <time datetime="2027-01-02">2027-01-02</time> · 근거: 새봄통신 안내 페이지와 개통 화면 안내</p>
+    <p class="copyright">© 2027 새봄통신 · 내 편 들어 주는 통신 파트너</p>
+  </div>
+  <!-- SENVA-BADGE 2027-01-02 -->
+<p class="wrap senva-credit"><a class="senva-credit-link" href="https://senva.pages.dev/" target="_blank" rel="noopener noreferrer"><svg class="senva-credit-mark" viewBox="0 0 32 32" width="12" height="12" fill="none" aria-hidden="true" focusable="false"><rect x="2.4" y="2.4" width="27.2" height="27.2" rx="8.2" stroke="currentColor" stroke-width="1.9"/><path d="M22 10.8H12.6L19.4 21.2H10" stroke="#3DD6C6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="10.8" r="1.75" fill="#3DD6C6"/><circle cx="10" cy="21.2" r="1.75" fill="#3DD6C6"/></svg><span class="senva-credit-text">Operated by <b>SENVA</b> ↗</span></a></p>
+</footer>
+
+<div class="mobile-bar" id="mobileBar">
+  <a class="mb-btn mb-kakao" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.4-9.4 7.6 0 2.7 1.7 5 4.2 6.4l-1 3.3c-.1.3.2.6.5.4l3.9-2.4c.6.1 1.2.1 1.8.1 5.2 0 9.4-3.4 9.4-7.8S17.2 3.2 12 3.2z" fill="currentColor"/></svg>
+    카톡 상담
+  </a>
+  <a class="mb-btn mb-open" href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">⚡ 셀프개통</a>
+  <a class="mb-btn mb-blog" href="/errors/">📘 오류 사전</a>
+</div>
+
+<div id="ch-custom-launcher" class="ch-launcher ch-dock" role="group" aria-label="빠른 상담">
+  <button type="button" class="ch-btn ch-btn-chat" data-ch-open aria-label="바로 상담 열기">
+    <span class="ch-launcher-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.4-9.4 7.6 0 2.7 1.7 5 4.2 6.4l-1 3.3c-.1.3.2.6.5.4l3.9-2.4c.6.1 1.2.1 1.8.1 5.2 0 9.4-3.4 9.4-7.8S17.2 3.2 12 3.2z"/></svg></span>
+    <span class="ch-launcher-label">바로 상담</span>
+  </button>
+  <a class="ch-btn ch-btn-kakao" href="https://pf.kakao.com/_DBGeX/chat" target="_blank" rel="noopener">카카오 상담</a>
+</div>
+
+<script src="/errors/errors.js" defer></script>
+<script src="/channelio.js" defer></script>
+</body>
+</html>

@@ -76,6 +76,7 @@ KT망 14종·LG망 12종을 상담에서 자주 고르는 순서로 안내합니
 - [부가서비스 — 투넘버·컬러링·해외로밍·착신전환](https://saebomtelecom.pages.dev/addons)
 - [셀프개통 13단계 실화면 가이드](https://saebomtelecom.pages.dev/guide/self-open)
 - [개통 오류 해결 42종](https://saebomtelecom.pages.dev/guide/errors/)
+- [오류 문구 해결 사전 17종](https://saebomtelecom.pages.dev/errors/)
 - [안면인증 7단계·실패 해결](https://saebomtelecom.pages.dev/guide/face-auth/)
 - [180일 회선제한·엠세이퍼 가입제한 해제](https://saebomtelecom.pages.dev/guide/line-limit/)
 - [선불폰 해지·일시정지·자동해지](https://saebomtelecom.pages.dev/guide/prepaid-cancel/)
