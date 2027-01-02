@@ -226,3 +226,63 @@
     });
   });
 })();
+
+/* =========================================================
+   ⑥ HERO 오늘 라이브 바 (2027-01-02) — 한국 시간(Asia/Seoul) 기준
+   08:00~21:50 접수 중 · 00:00~07:59 시작 전 · 21:50~23:59 마감
+   ========================================================= */
+(function () {
+  var box = document.querySelector('[data-hero-live]');
+  if (!box) return;
+  var stateEl = document.getElementById('hlState');
+  var leftWrap = box.querySelector('.hl-left');
+  var subText = document.getElementById('hlSubText');
+  var subBase = '신규 매일 08:00~21:50 · 번호이동 월~토 10:00~19:50';
+  var OPEN = 8 * 60;        // 08:00
+  var CLOSE = 21 * 60 + 50; // 21:50
+  var seoulFmt = null;
+  try {
+    seoulFmt = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Seoul', hourCycle: 'h23',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', weekday: 'short'
+    });
+  } catch (e) { seoulFmt = null; }
+
+  function seoulNow() {
+    if (seoulFmt) {
+      var p = {};
+      seoulFmt.formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+      var h = parseInt(p.hour, 10) % 24;
+      return { min: h * 60 + parseInt(p.minute, 10) + parseInt(p.second, 10) / 60, day: p.weekday };
+    }
+    var d = new Date();
+    return { min: d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60, day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] };
+  }
+  function dur(m) {
+    m = Math.max(0, Math.floor(m));
+    var h = Math.floor(m / 60), r = m % 60;
+    return h ? h + '시간 ' + r + '분' : r + '분';
+  }
+  function tick() {
+    var now = seoulNow(), m = now.min;
+    if (m >= OPEN && m < CLOSE) {
+      box.dataset.state = 'open';
+      stateEl.textContent = '오늘 신규 개통 접수 중';
+      leftWrap.hidden = false;
+      leftWrap.innerHTML = '마감까지 <b id="hlLeft">' + dur(CLOSE - m) + '</b> 남음';
+    } else if (m < OPEN) {
+      box.dataset.state = 'soon';
+      stateEl.textContent = '오늘 오전 8시 신규 접수 시작';
+      leftWrap.hidden = false;
+      leftWrap.innerHTML = '시작까지 <b id="hlLeft">' + dur(OPEN - m) + '</b>';
+    } else {
+      box.dataset.state = 'closed';
+      stateEl.textContent = '오늘 신규 접수 마감 — 내일 08:00 재개';
+      leftWrap.hidden = true;
+      leftWrap.innerHTML = '';
+    }
+    if (subText) subText.textContent = subBase + (now.day === 'Sun' ? ' (오늘 일요일은 신규만)' : '');
+  }
+  tick();
+  setInterval(tick, 30000);
+})();

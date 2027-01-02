@@ -447,3 +447,24 @@
 .match-precision small { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
 .match-precision .btn { flex: 0 0 auto; min-height: 46px; padding: 0 18px; border-radius: 12px; font-size: 14px; }
 @media (max-width: 620px) { .match-precision { padding: 14px 14px; } .match-precision .btn { width: 100%; } }
+
+/* ---------- ① HERO: 오늘 라이브 바 (2027-01-02 — 실시간 접수 상태, Asia/Seoul) ---------- */
+.hero-live { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 12px 14px; border: 1px solid #cfe3da; border-radius: 16px; background: #f3faf6; max-width: 560px; }
+.hero-live .hl-dot { width: 9px; height: 9px; border-radius: 50%; background: #12a150; margin-top: 6px; flex: none; box-shadow: 0 0 0 4px rgba(18, 161, 80, .14); }
+.hero-live[data-state="soon"] .hl-dot { background: #c78a00; box-shadow: 0 0 0 4px rgba(199, 138, 0, .16); }
+.hero-live[data-state="closed"] .hl-dot { background: #8a958f; box-shadow: none; }
+.hero-live .hl-copy { min-width: 0; }
+.hero-live .hl-main { margin: 0; font-size: 15px; font-weight: 700; color: #0f2a20; line-height: 1.45; }
+.hero-live .hl-main strong { font-weight: 800; }
+.hero-live .hl-left { font-weight: 600; color: #0b6b45; margin-left: 6px; white-space: nowrap; }
+.hero-live .hl-left b { font-weight: 800; }
+.hero-live .hl-left[hidden] { display: none; }
+.hero-live[data-state="soon"] .hl-left { color: #8a5f00; }
+.hero-live .hl-sub { margin: 3px 0 0; font-size: 12.5px; color: #4b5f57; line-height: 1.55; }
+.hero-live .hl-sub a { display: inline-block; color: #0b6b45; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.hero-live .hl-sub a:hover { color: #07281f; }
+@media (max-width: 480px) {
+  .hero-live { padding: 10px 12px; }
+  .hero-live .hl-main { font-size: 14px; }
+  .hero-live .hl-left { margin-left: 0; display: block; }
+}

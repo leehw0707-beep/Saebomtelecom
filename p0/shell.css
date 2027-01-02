@@ -375,13 +375,16 @@ body.nav-open .nav-bars i:nth-child(3) { transform: translateY(-7.4px) rotate(-4
 /* home: collapsed pill <details> */
 .renewal-contact { position: fixed; right: 20px; bottom: 20px; z-index: var(--z-dock); }
 .renewal-contact > summary {
-  list-style: none; display: inline-flex; align-items: center; gap: 6px;
-  height: 37px; padding: 0 15px; border-radius: 30px; background: var(--navy); color: #fff;
-  font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 3px 15px rgba(10, 18, 15, .20);
+  list-style: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 110px; min-height: 44px; padding: 0 18px; border-radius: 30px; background: var(--navy); color: #fff;
+  font-size: 14px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; line-height: 1;
+  cursor: pointer; box-shadow: 0 3px 15px rgba(10, 18, 15, .20);
   user-select: none;
 }
 .renewal-contact > summary::-webkit-details-marker { display: none; }
 .renewal-contact[open] > summary { background: var(--navy-2); }
+/* 펼침 패널이 맨 위로 버튼과 겹치지 않게: 패널 열려 있는 동안 ↑ 버튼 숨김 (2027-01-02) */
+.renewal-contact[open] ~ .back-to-top { opacity: 0; visibility: hidden; pointer-events: none; }
 .renewal-contact .contact-dock {
   position: absolute; right: 0; bottom: calc(100% + 8px); width: 168px; padding: 8px;
   background: #fff; border: 1px solid #D6E4DD; border-radius: 12px; box-shadow: var(--shadow-m);
