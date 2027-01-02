@@ -34,3 +34,6 @@
 
 # REGION-SEONGNAM-2027-01-01 — 도시 확장 D5 성남 지역 페이지 추가 (clean URL 자동 서빙)
 #   /seongnam → seongnam.html
+
+# REGION-WONJU-2027-01-02 — 도시 확장 D6 원주 지역 페이지 추가 (clean URL 자동 서빙)
+#   /wonju → wonju.html
